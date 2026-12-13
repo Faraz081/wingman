@@ -1,0 +1,276 @@
+/* Voice Message Player Styles */
+
+.wm-voice-player {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 8px 12px;
+  min-width: 210px;
+  max-width: 280px;
+  user-select: none;
+}
+
+.wm-voice-play-btn {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: none;
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: all 0.15s ease;
+}
+
+/* User (Mine) Outgoing Voice Player Button */
+.is-user .wm-voice-play-btn {
+  background: #ffffff;
+  color: #0284c7;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.25);
+}
+
+.is-user .wm-voice-play-btn:hover {
+  transform: scale(1.06);
+  background: #f0f9ff;
+}
+
+/* Counterpart (Mechanic / Customer) Incoming Voice Player Button */
+.is-mechanic .wm-voice-play-btn {
+  background: linear-gradient(135deg, #0284c7 0%, #0369a1 100%);
+  color: #ffffff;
+  box-shadow: 0 2px 10px rgba(2, 132, 199, 0.4);
+}
+
+.is-mechanic .wm-voice-play-btn:hover {
+  transform: scale(1.06);
+  box-shadow: 0 4px 14px rgba(2, 132, 199, 0.6);
+}
+
+.wm-voice-body {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+/* Waveform Track */
+.wm-voice-waveform {
+  display: flex;
+  align-items: center;
+  gap: 2.5px;
+  height: 24px;
+  cursor: pointer;
+  padding: 2px 0;
+}
+
+.wm-voice-bar {
+  flex: 1;
+  min-width: 2px;
+  max-width: 4px;
+  border-radius: 2px;
+  transition: background-color 0.1s ease, transform 0.1s ease;
+}
+
+/* Waveform colors for outgoing (is-user) */
+.is-user .wm-voice-bar.active {
+  background-color: #ffffff;
+  box-shadow: 0 0 4px rgba(255, 255, 255, 0.6);
+}
+
+.is-user .wm-voice-bar.inactive {
+  background-color: rgba(255, 255, 255, 0.35);
+}
+
+/* Waveform colors for incoming (is-mechanic) */
+.is-mechanic .wm-voice-bar.active {
+  background-color: #38bdf8;
+  box-shadow: 0 0 6px rgba(56, 189, 248, 0.6);
+}
+
+.is-mechanic .wm-voice-bar.inactive {
+  background-color: rgba(255, 255, 255, 0.22);
+}
+
+.wm-voice-waveform:hover .wm-voice-bar {
+  transform: scaleY(1.1);
+}
+
+/* Footer: Time & Speed */
+.wm-voice-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 11px;
+  line-height: 1;
+}
+
+.is-user .wm-voice-time {
+  color: rgba(255, 255, 255, 0.85);
+  font-weight: 600;
+  font-feature-settings: 'tnum';
+  font-variant-numeric: tabular-nums;
+}
+
+.is-mechanic .wm-voice-time {
+  color: #94a3b8;
+  font-weight: 600;
+  font-feature-settings: 'tnum';
+  font-variant-numeric: tabular-nums;
+}
+
+.wm-voice-speed-btn {
+  background: rgba(255, 255, 255, 0.15);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  color: #ffffff;
+  font-size: 9.5px;
+  font-weight: 700;
+  padding: 1px 5px;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.wm-voice-speed-btn:hover {
+  background: rgba(255, 255, 255, 0.3);
+}
+
+/* Recording Bar in Footer */
+.wm-voice-record-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  padding: 6px 12px;
+  background: rgba(15, 23, 42, 0.95);
+  border: 1px solid rgba(239, 68, 68, 0.45);
+  border-radius: 12px;
+  box-shadow: 0 0 16px rgba(239, 68, 68, 0.2);
+  gap: 12px;
+  animation: wmPulseRecording 2s infinite ease-in-out;
+}
+
+@keyframes wmPulseRecording {
+  0%, 100% {
+    border-color: rgba(239, 68, 68, 0.45);
+  }
+  50% {
+    border-color: rgba(239, 68, 68, 0.85);
+  }
+}
+
+.wm-record-status {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.wm-record-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: #ef4444;
+  box-shadow: 0 0 8px #ef4444;
+  animation: wmRecordDot 1s infinite alternate;
+}
+
+@keyframes wmRecordDot {
+  0% { opacity: 0.3; transform: scale(0.85); }
+  100% { opacity: 1; transform: scale(1.15); }
+}
+
+.wm-record-timer {
+  font-size: 13.5px;
+  font-weight: 700;
+  color: #f1f5f9;
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: 'tnum';
+}
+
+.wm-record-waves {
+  display: flex;
+  align-items: center;
+  gap: 3px;
+  height: 18px;
+}
+
+.wm-record-wave-bar {
+  width: 3px;
+  background: #ef4444;
+  border-radius: 2px;
+  animation: wmWaveBounce 0.8s infinite ease-in-out alternate;
+}
+
+@keyframes wmWaveBounce {
+  0% { height: 4px; opacity: 0.4; }
+  100% { height: 18px; opacity: 1; }
+}
+
+.wm-record-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.wm-record-cancel-btn {
+  background: rgba(239, 68, 68, 0.15);
+  border: 1px solid rgba(239, 68, 68, 0.3);
+  color: #ef4444;
+  width: 32px;
+  height: 32px;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.wm-record-cancel-btn:hover {
+  background: rgba(239, 68, 68, 0.35);
+  color: #ffffff;
+}
+
+.wm-record-send-btn {
+  background: #0284c7;
+  border: none;
+  color: #ffffff;
+  width: 32px;
+  height: 32px;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.15s ease;
+  box-shadow: 0 0 10px rgba(2, 132, 199, 0.5);
+}
+
+.wm-record-send-btn:hover {
+  background: #0369a1;
+  transform: scale(1.05);
+}
+
+/* Mic Button in input */
+.gh-chat-mic-btn {
+  background: transparent;
+  border: none;
+  color: #94a3b8;
+  width: 32px;
+  height: 32px;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.15s ease;
+  flex-shrink: 0;
+  margin-right: 4px;
+}
+
+.gh-chat-mic-btn:hover {
+  color: #38bdf8;
+  background: rgba(56, 189, 248, 0.12);
+}
+

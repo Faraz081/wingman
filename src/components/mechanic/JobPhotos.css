@@ -1,0 +1,33 @@
+/* JobPhotos — dark mechanic page. Contrast on the lightest card (#172134):
+   title #F1F5F9 14.7:1, muted #CBD5E1 10.9:1, error #FCA5A5 8.5:1, icon #38BDF8 7.5:1. */
+.jp-root {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.jp-title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+  font-size: 14px;
+  font-weight: 700;
+  color: #f1f5f9;
+}
+
+.jp-title svg {
+  color: #38bdf8;
+}
+
+.jp-muted {
+  margin: 0;
+  font-size: 13.5px;
+  color: #cbd5e1;
+}
+
+.jp-error {
+  margin: 0;
+  font-size: 13.5px;
+  color: #fca5a5;
+}

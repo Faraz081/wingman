@@ -1,0 +1,360 @@
+/* ==========================================================================
+   WINGMAN — FOOTER (EXACT HONK REFERENCE DESIGN)
+   Deep dark minimalist obsidian aesthetic (#040911)
+   - Large crisp bold typography wordmark (like HONK in screenshot)
+   - Clean column layout (SERVICES, COMPANY, LEGAL)
+   - Micro uppercase category labels with generous spacing & clean link typography
+   - Crisp hover transitions & subtle status bar
+   ========================================================================== */
+
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800;900&display=swap');
+
+.ftr-footer {
+  position: relative;
+  background-color: #060a12;
+  background-image:
+    radial-gradient(circle 950px at 50% 10%, rgba(18, 38, 58, 0.55) 0%, rgba(9, 20, 32, 0.85) 55%, #050912 100%),
+    linear-gradient(180deg, #070c18 0%, #060a12 50%, #03060a 100%);
+  color: #94a3b8;
+  font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+  padding: 50px 0 20px 0;
+  overflow: hidden;
+  box-sizing: border-box;
+  border-top: 1px solid rgba(56, 189, 248, 0.16);
+  box-shadow: 0 -20px 40px -15px rgba(2, 6, 14, 0.7);
+}
+
+/* ── Atmosphere & Ambient Glows (Matching Hero Section) ── */
+.ftr-bg-atmosphere {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+  z-index: 0;
+}
+
+.ftr-glow-cyan {
+  position: absolute;
+  width: 650px;
+  height: 650px;
+  border-radius: 50%;
+  top: -150px;
+  right: 15%;
+  background: radial-gradient(circle, rgba(56, 189, 248, 0.12) 0%, rgba(14, 116, 144, 0.05) 45%, transparent 70%);
+  filter: blur(100px);
+}
+
+.ftr-glow-navy {
+  position: absolute;
+  width: 750px;
+  height: 750px;
+  border-radius: 50%;
+  bottom: -200px;
+  left: 5%;
+  background: radial-gradient(circle, rgba(14, 42, 68, 0.4) 0%, rgba(8, 25, 42, 0.2) 50%, transparent 70%);
+  filter: blur(110px);
+}
+
+.ftr-container {
+  position: relative;
+  z-index: 1;
+  width: min(100% - 2 * var(--container-pad), 1640px);
+  margin-inline: auto;
+  box-sizing: border-box;
+}
+
+/* ── Top Bar: Brand Logo (Matching Navbar Logo) ── */
+.ftr-top-bar {
+  margin-bottom: 64px;
+}
+
+.ftr-brand-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 16px;
+  text-decoration: none;
+  transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.2s ease;
+}
+
+.ftr-brand-link:hover {
+  transform: translateY(-2px);
+  opacity: 0.95;
+}
+
+.ftr-brand-mark {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.ftr-brand-img {
+  width: auto;
+  height: clamp(44px, 3.2vw, 56px);
+  object-fit: contain;
+  filter: drop-shadow(0 4px 14px rgba(56, 189, 248, 0.45));
+  transition: filter 0.3s ease, transform 0.3s ease;
+}
+
+.ftr-brand-link:hover .ftr-brand-img {
+  filter: drop-shadow(0 6px 22px rgba(56, 189, 248, 0.75));
+  transform: scale(1.04);
+}
+
+.ftr-brand-text {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.1;
+  gap: 3px;
+}
+
+.ftr-brand-name {
+  font-size: clamp(24px, 2vw, 32px);
+  font-weight: 800;
+  letter-spacing: -0.025em;
+  display: flex;
+  align-items: baseline;
+  font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+}
+
+.ftr-brand-wing {
+  color: #ffffff;
+  letter-spacing: -0.02em;
+}
+
+.ftr-brand-man {
+  color: #38bdf8;
+  margin-left: 2px;
+  font-weight: 900;
+  text-shadow: 0 0 16px rgba(56, 189, 248, 0.45);
+}
+
+.ftr-brand-tag {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: rgba(160, 179, 198, 0.85);
+  transition: color 0.2s ease;
+}
+
+.ftr-brand-link:hover .ftr-brand-tag {
+  color: rgba(255, 255, 255, 0.95);
+}
+
+/* ── Clean Columns Grid (Matches Reference Screenshot Style) ── */
+.ftr-columns-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  column-gap: 80px;
+  row-gap: 40px;
+  margin-bottom: 80px;
+}
+
+.ftr-column-stack {
+  display: flex;
+  flex-direction: column;
+}
+
+.ftr-block {
+  display: flex;
+  flex-direction: column;
+}
+
+/* Category Headers (SERVICES, COMPANY, LEGAL) */
+.ftr-block__header {
+  font-size: 15px;
+  font-weight: 500;
+  line-height: 1.4;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: #94a3b8;
+  margin: 0 0 24px 0;
+}
+
+.ftr-block__desc {
+  font-size: 14.5px;
+  line-height: 1.65;
+  color: #cbd5e1;
+  margin: 0;
+  max-width: 440px;
+}
+
+.ftr-meta-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.ftr-meta-row {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.ftr-meta-label {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #64748b;
+}
+
+.ftr-meta-value {
+  font-size: 14.5px;
+  font-weight: 600;
+  color: #e2e8f0;
+  line-height: 1.4;
+}
+
+.ftr-meta-value--highlight {
+  color: #38bdf8;
+  font-family: 'JetBrains Mono', monospace, sans-serif;
+  font-size: 13.5px;
+}
+
+/* Link Lists (Legacy / optional) */
+.ftr-block__nav {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.ftr-block__item {
+  display: flex;
+}
+
+.ftr-block__link {
+  font-size: 15px;
+  font-weight: 500;
+  color: #e2e8f0;
+  text-decoration: none;
+  transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  line-height: 1.4;
+}
+
+.ftr-block__link:hover {
+  color: #ffffff;
+  transform: translateX(3px);
+}
+
+.ftr-block__link--highlight {
+  color: #38bdf8 !important;
+  font-weight: 600;
+}
+
+.ftr-block__link--highlight:hover {
+  color: #7dd3fc !important;
+  text-shadow: 0 0 12px rgba(56, 189, 248, 0.4);
+}
+
+.ftr-meta-stack--compact {
+  margin-top: 24px;
+  padding-top: 18px;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  gap: 12px;
+}
+
+.ftr-pill-badge {
+  font-size: 10px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  background: rgba(56, 189, 248, 0.14);
+  color: #38bdf8;
+  border: 1px solid rgba(56, 189, 248, 0.35);
+  padding: 2px 7px;
+  border-radius: 999px;
+}
+
+/* ── Bottom Bar & Copyright ── */
+.ftr-bottom-status-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-top: 36px;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  gap: 24px;
+  flex-wrap: wrap;
+}
+
+.ftr-copyright-text {
+  font-size: 15px;
+  font-weight: 500;
+  line-height: 1.4;
+  color: #64748b;
+  margin: 0;
+}
+
+.ftr-socials-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.ftr-social-pill {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #94a3b8;
+  text-decoration: none;
+  transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.ftr-social-pill:hover {
+  background: #38bdf8;
+  border-color: #38bdf8;
+  color: #040911;
+  transform: translateY(-2px);
+  box-shadow: 0 0 16px rgba(56, 189, 248, 0.4);
+}
+
+/* ── Responsive Refinements ── */
+@media (max-width: 1440px) {
+  .ftr-columns-grid {
+    column-gap: 50px;
+  }
+}
+
+@media (max-width: 900px) {
+  .ftr-columns-grid {
+    grid-template-columns: 1fr;
+    gap: 36px;
+  }
+
+  .ftr-top-bar {
+    margin-bottom: 48px;
+  }
+
+  .ftr-bottom-status-bar {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 20px;
+  }
+}
+
+@media (max-width: 640px) {
+  .ftr-footer {
+    padding: 50px 0 30px 0;
+  }
+
+  .ftr-brand-img {
+    height: 40px;
+  }
+
+  .ftr-brand-name {
+    font-size: 22px;
+  }
+}

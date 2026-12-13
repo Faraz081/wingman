@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="337" viewBox="0 0 600 337">
+  <!-- Background -->
+  <rect width="600" height="337" fill="#0c0c10" />
+  
+  <!-- Subtle Grid Pattern -->
+  <pattern id="grid" width="20" height="20" patternUnits="userSpaceOnUse">
+    <path d="M 20 0 L 0 0 0 20" fill="none" stroke="rgba(255,255,255,0.02)" stroke-width="1" />
+  </pattern>
+  <rect width="600" height="337" fill="url(#grid)" />
+  
+  <!-- Glow -->
+  <circle cx="300" cy="168" r="140" fill="#FF731D" style="filter: blur(50px);" opacity="0.15" />
+  
+  <!-- Digital Policy Document -->
+  <rect x="210" y="40" width="180" height="240" rx="12" fill="rgba(30, 30, 35, 0.8)" stroke="rgba(255, 255, 255, 0.1)" stroke-width="1" />
+  
+  <!-- Document Headers -->
+  <rect x="235" y="70" width="130" height="8" rx="4" fill="rgba(255, 255, 255, 0.4)" />
+  <rect x="235" y="95" width="90" height="5" rx="2.5" fill="rgba(255, 255, 255, 0.2)" />
+  <rect x="235" y="110" width="110" height="5" rx="2.5" fill="rgba(255, 255, 255, 0.2)" />
+  <rect x="235" y="125" width="80" height="5" rx="2.5" fill="rgba(255, 255, 255, 0.2)" />
+  
+  <!-- Perforated Divider -->
+  <line x1="230" y1="155" x2="370" y2="155" stroke="rgba(255, 255, 255, 0.1)" stroke-width="2" stroke-dasharray="6 6" />
+  
+  <!-- Refund Icon Ring -->
+  <circle cx="300" cy="215" r="36" fill="rgba(255, 115, 29, 0.1)" stroke="#FF731D" stroke-width="2" />
+  
+  <!-- Return Arrow -->
+  <path d="M300,195 A20,20 0 1,1 280,215" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" />
+  <polygon points="280,215 272,205 288,205" fill="#fff" />
+  
+  <!-- Currency / Refund Symbol -->
+  <text x="303" y="222" fill="#fff" font-size="22" font-family="Arial, sans-serif" font-weight="bold" text-anchor="middle">$</text>
+  
+  <!-- Floating Refund Elements -->
+  <circle cx="360" cy="190" r="6" fill="#FF731D" opacity="0.8" />
+  <circle cx="240" cy="245" r="4" fill="#FF731D" opacity="0.5" />
+</svg>

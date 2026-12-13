@@ -1,0 +1,1210 @@
+/* ==========================================================================
+   WINGMAN UNIFIED SCENE HERO SECTION — EXACT WINGMAN-LLC.COM PALETTE & MODERN RADAR BACKDROP
+   - Deep obsidian navy gradient background (#050b14, #08111d, #04080e)
+   - Dynamic GPS radar beacon pulse & silky vector highway flow lines (Back-Left)
+   - Floating telemetry micro-particles & ambient cyan aurora glow
+   - Precision grid mesh & interactive mouse spotlight
+   - Content on left:
+     * Crisp headline "Help Is Minutes Away" with subtle vertical gradient
+     * Subtitle "Connect instantly with verified mechanics"
+     * Iconic frosted ice-blue pill buttons with outer cyan ring aura
+     * Trust badges strip (Verified Mechanics, 15-20 Min Arrival, Competitive Offers)
+   - Visual on right:
+     * Seamless full-bleed atmospheric scene integration (no harsh diagonal split or separate panel)
+     * Smooth multi-stop gradient blend & mask so mechanic and roadside images feel part of the same scene
+   ========================================================================== */
+
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Inter:wght@300;400;500;600;700;800&display=swap');
+
+.wm-angular-hero {
+  position: relative;
+  width: 100%;
+  /* Full-viewport hero */
+  --hero-h: 100vh;
+  min-height: var(--hero-h);
+  display: flex;
+  align-items: center;
+  background-color: #07101c;
+  font-family: 'Plus Jakarta Sans', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  overflow: hidden;
+  box-sizing: border-box;
+  --mouse-x: 50%;
+  --mouse-y: 50%;
+}
+
+/* ──────────────────────────────────────────────────────────────────────────
+   1. WINGMAN-LLC.COM BACKGROUND & HIGH-TECH RADAR ATMOSPHERE (BACK-LEFT)
+   ────────────────────────────────────────────────────────────────────────── */
+.wm-angular-hero__bg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 0;
+  user-select: none;
+}
+
+/* Base charcoal-blue & slate-cyan radial lighting matching original bright navy tone */
+.wm-angular-hero__bg-radial {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse 62% 72% at 24% 48%, rgba(16, 48, 76, 0.52) 0%, rgba(10, 28, 46, 0.42) 52%, transparent 100%),
+    radial-gradient(circle 72vw at 42% 46%, rgba(18, 42, 66, 0.56) 0%, rgba(9, 22, 36, 0.86) 58%, #050c16 100%),
+    linear-gradient(180deg, #060f1b 0%, #081423 50%, #040b14 100%);
+  animation: wmHeroBgPulse 12s ease-in-out infinite alternate;
+}
+
+@keyframes wmHeroBgPulse {
+  0% {
+    opacity: 0.9;
+    transform: scale(1);
+  }
+
+  100% {
+    opacity: 1;
+    transform: scale(1.02);
+  }
+}
+
+/* ── Soft Atmospheric Aurora Glowing Orbs ── */
+.wm-angular-hero__aurora {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(80px);
+  pointer-events: none;
+  opacity: 0.76;
+}
+
+.wm-angular-hero__aurora--left {
+  top: 12%;
+  left: 3%;
+  width: clamp(520px, 36vw, 840px);
+  height: clamp(520px, 36vw, 840px);
+  background: radial-gradient(circle, rgba(14, 165, 233, 0.34) 0%, rgba(30, 108, 178, 0.19) 48%, transparent 72%);
+  animation: wmAuroraBreathe 10s ease-in-out infinite alternate;
+}
+
+.wm-angular-hero__aurora--center {
+  bottom: 6%;
+  left: 16%;
+  width: clamp(560px, 38vw, 880px);
+  height: clamp(420px, 28vw, 660px);
+  background: radial-gradient(circle, rgba(2, 132, 199, 0.28) 0%, rgba(56, 189, 248, 0.15) 52%, transparent 76%);
+  animation: wmAuroraBreathe 14s ease-in-out infinite alternate 2s;
+}
+
+@keyframes wmAuroraBreathe {
+  0% {
+    transform: scale(0.94) translate(0, 0);
+    opacity: 0.58;
+  }
+
+  50% {
+    transform: scale(1.06) translate(15px, -10px);
+    opacity: 0.82;
+  }
+
+  100% {
+    transform: scale(0.97) translate(-10px, 12px);
+    opacity: 0.64;
+  }
+}
+
+/* ── Ambient Geometric Blocks (Refined) ── */
+.wm-angular-hero__block {
+  position: absolute;
+  border-radius: 8px;
+  pointer-events: none;
+  filter: blur(1px);
+}
+
+.wm-angular-hero__block--1 {
+  top: 14%;
+  left: 8%;
+  width: clamp(380px, 27vw, 620px);
+  height: clamp(75px, 5.4vw, 120px);
+  background: linear-gradient(90deg, rgba(9, 54, 78, 0.38) 0%, rgba(14, 78, 112, 0.46) 50%, rgba(8, 44, 64, 0.22) 100%);
+  border: 1px solid rgba(25, 110, 155, 0.26);
+  box-shadow: 0 0 45px rgba(11, 70, 102, 0.3);
+  animation: wmFloatBlock1 9s ease-in-out infinite alternate;
+}
+
+.wm-angular-hero__block--2 {
+  bottom: 14%;
+  left: 4%;
+  width: clamp(440px, 31vw, 700px);
+  height: clamp(85px, 6vw, 135px);
+  background: linear-gradient(90deg, rgba(8, 48, 70, 0.38) 0%, rgba(13, 72, 104, 0.46) 100%);
+  border: 1px solid rgba(26, 114, 160, 0.24);
+  box-shadow: 0 0 55px rgba(13, 72, 104, 0.26);
+  animation: wmFloatBlock2 11s ease-in-out infinite alternate;
+}
+
+@keyframes wmFloatBlock1 {
+  0% {
+    transform: translateY(0px) scale(1);
+    opacity: 0.8;
+  }
+
+  100% {
+    transform: translateY(-10px) scale(1.02);
+    opacity: 0.95;
+  }
+}
+
+@keyframes wmFloatBlock2 {
+  0% {
+    transform: translateY(0px) scale(1);
+    opacity: 0.75;
+  }
+
+  100% {
+    transform: translateY(12px) scale(1.02);
+    opacity: 0.9;
+  }
+}
+
+/* ── Floating Telemetry Micro-Particles ── */
+.wm-angular-hero__particles {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.wm-particle {
+  position: absolute;
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: #38bdf8;
+  box-shadow: 0 0 10px #38bdf8;
+  opacity: 0.65;
+}
+
+.wm-particle--1 {
+  top: 22%;
+  left: 16%;
+  animation: wmDriftParticle 9s ease-in-out infinite;
+}
+
+.wm-particle--2 {
+  top: 38%;
+  left: 8%;
+  animation: wmDriftParticle 12s ease-in-out infinite 1.5s;
+}
+
+.wm-particle--3 {
+  top: 62%;
+  left: 24%;
+  animation: wmDriftParticle 11s ease-in-out infinite 3s;
+}
+
+.wm-particle--4 {
+  top: 76%;
+  left: 14%;
+  animation: wmDriftParticle 10s ease-in-out infinite 4.5s;
+}
+
+.wm-particle--5 {
+  top: 48%;
+  left: 32%;
+  animation: wmDriftParticle 13s ease-in-out infinite 2s;
+}
+
+@keyframes wmDriftParticle {
+
+  0%,
+  100% {
+    transform: translate(0, 0) scale(1);
+    opacity: 0.4;
+  }
+
+  50% {
+    transform: translate(18px, -24px) scale(1.5);
+    opacity: 0.85;
+  }
+}
+
+/* Subtle interactive mouse spotlight */
+.wm-angular-hero__spotlight {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(750px circle at var(--mouse-x, 50%) var(--mouse-y, 50%),
+      rgba(26, 96, 140, 0.2) 0%,
+      rgba(15, 55, 85, 0.08) 40%,
+      transparent 70%);
+  pointer-events: none;
+  transition: background 0.12s ease-out;
+}
+
+/* Precision grid mesh */
+.wm-angular-hero__grid-mesh {
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.025) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.025) 1px, transparent 1px);
+  background-size: 80px 80px;
+  opacity: 0.65;
+}
+
+/* ── Fluid Flowing Vector Highway Waves (Back-Left) ── */
+.wm-angular-hero__wave-svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 1;
+  pointer-events: none;
+  opacity: 0.9;
+}
+
+.wm-angular-hero__flow-line--1 {
+  stroke-dasharray: 240 120;
+  animation: wmWaveDashFlow 14s linear infinite;
+}
+
+.wm-angular-hero__flow-line--2 {
+  stroke-dasharray: 200 140;
+  animation: wmWaveDashFlow 20s linear infinite reverse;
+}
+
+.wm-angular-hero__flow-line--3 {
+  animation: wmWaveFloat 7s ease-in-out infinite alternate;
+}
+
+@keyframes wmWaveDashFlow {
+  0% {
+    stroke-dashoffset: 0;
+  }
+
+  100% {
+    stroke-dashoffset: -1200;
+  }
+}
+
+@keyframes wmWaveFloat {
+  0% {
+    transform: translateY(0);
+    opacity: 0.35;
+  }
+
+  50% {
+    transform: translateY(-10px);
+    opacity: 0.65;
+  }
+
+  100% {
+    transform: translateY(8px);
+    opacity: 0.45;
+  }
+}
+
+/* ──────────────────────────────────────────────────────────────────────────
+   2. UNIFIED HERO SCENE CONTAINER & LEFT CONTENT
+   ────────────────────────────────────────────────────────────────────────── */
+.wm-angular-hero__container {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  min-height: var(--hero-h);
+}
+
+.wm-angular-hero__left {
+  position: relative;
+  z-index: 4;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  padding: clamp(112px, 8vw, 150px) 3vw clamp(48px, 4vw, 80px) var(--container-pad);
+  box-sizing: border-box;
+}
+
+.wm-angular-hero__content {
+  width: 100%;
+  max-width: clamp(580px, 44vw, 1100px);
+  display: flex;
+  flex-direction: column;
+}
+
+/* Main Headline matching wingman-llc.com */
+.wm-angular-hero__headline {
+  font-size: clamp(48px, 4.9vw, 108px);
+  font-weight: var(--text-hero-weight);
+  line-height: var(--text-hero-line-height);
+  letter-spacing: -0.03em;
+  color: #FFFFFF;
+  margin-bottom: clamp(12px, 1.1vw, 24px);
+
+  background: linear-gradient(180deg, #ffffff 0%, #edf5fc 60%, #cce2f4 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  filter: drop-shadow(0 4px 22px rgba(0, 0, 0, 0.72));
+  animation: servicesHeroEntrance 0.95s cubic-bezier(0.16, 1, 0.3, 1) both 0.1s;
+}
+
+/* Subtitle matching wingman-llc.com */
+.wm-angular-hero__subtext {
+  font-size: clamp(1.1rem, 1.45vw, 1.9rem);
+  line-height: 1.6;
+  color: #fff;
+  margin: 0 0 clamp(28px, 2.5vw, 48px) 0;
+  font-weight: 400;
+  max-width: clamp(540px, 40vw, 960px);
+  text-shadow: 0 2px 14px rgba(0, 0, 0, 0.65);
+  animation: servicesHeroEntrance 1s cubic-bezier(0.16, 1, 0.3, 1) both 0.18s;
+}
+
+/* ──────────────────────────────────────────────────────────────────────────
+   3. ICONIC FROSTED ICE-BLUE PILL BUTTONS (wingman-llc.com)
+   ────────────────────────────────────────────────────────────────────────── */
+.wm-angular-hero__buttons-group {
+  display: inline-grid;
+  grid-template-columns: 1fr 1fr;
+  gap: clamp(14px, 1.2vw, 24px);
+  width: fit-content;
+  margin-bottom: clamp(28px, 2.5vw, 48px);
+  animation: servicesHeroEntrance 1s cubic-bezier(0.16, 1, 0.3, 1) both 0.26s;
+}
+
+.wm-angular-hero__btn {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(10px, 0.75vw, 14px);
+  min-height: clamp(48px, 3.7vw, 72px);
+  padding-inline: clamp(28px, 2.4vw, 48px);
+  font-size: clamp(16px, 1.2vw, 23px);
+  font-weight: 600;
+  min-width: clamp(180px, 14.5vw, 280px);
+  border-radius: var(--radius-btn, 9999px);
+  white-space: nowrap;
+  letter-spacing: -0.01em;
+  text-decoration: none;
+  cursor: pointer;
+  border: none;
+  outline: none;
+  box-sizing: border-box;
+  transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* Primary Pill Button (Light Ice-Blue with Concentric Cyan Ring Aura) */
+.wm-angular-hero__btn--primary {
+  background: #eef6fc;
+  color: #081a2e;
+  box-shadow:
+    0 8px 24px rgba(0, 0, 0, 0.35),
+    0 0 16px rgba(180, 220, 255, 0.25),
+    inset 0 1px 1px rgba(255, 255, 255, 0.9);
+}
+
+.wm-angular-hero__btn--primary::before {
+  content: '';
+  position: absolute;
+  inset: -6px;
+  border-radius: 9999px;
+  border: 1px solid rgba(56, 189, 248, 0.45);
+  pointer-events: none;
+  transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.wm-angular-hero__btn--primary:hover {
+  background: #deeffa;
+  color: #071526;
+  transform: translateY(-2px);
+  box-shadow:
+    0 12px 32px rgba(0, 0, 0, 0.45),
+    0 0 24px rgba(200, 230, 255, 0.35),
+    inset 0 1px 1px #ffffff;
+}
+
+.wm-angular-hero__btn--primary:hover::before {
+  inset: -8px;
+  border-color: rgba(56, 189, 248, 0.8);
+  box-shadow: 0 0 18px rgba(56, 189, 248, 0.35);
+}
+
+.wm-angular-hero__btn--primary:active {
+  transform: translateY(0);
+}
+
+/* Secondary Pill Button */
+.wm-angular-hero__btn--secondary {
+  background: rgba(197, 222, 240, 0.85);
+  color: #0b1e36;
+  border: 1px solid rgba(255, 255, 255, 0.5);
+  backdrop-filter: blur(10px);
+  box-shadow:
+    0 8px 24px rgba(0, 0, 0, 0.3),
+    0 0 14px rgba(180, 220, 255, 0.15),
+    inset 0 1px 1px rgba(255, 255, 255, 0.8);
+}
+
+.wm-angular-hero__btn--secondary::before {
+  content: '';
+  position: absolute;
+  inset: -6px;
+  border-radius: 9999px;
+  border: 1px solid rgba(56, 189, 248, 0.35);
+  pointer-events: none;
+  transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.wm-angular-hero__btn--secondary:hover {
+  background: #d4eaf7;
+  color: #071526;
+  transform: translateY(-2px);
+  box-shadow:
+    0 12px 32px rgba(0, 0, 0, 0.4),
+    0 0 22px rgba(190, 225, 255, 0.3);
+}
+
+.wm-angular-hero__btn--secondary:hover::before {
+  inset: -8px;
+  border-color: rgba(56, 189, 248, 0.65);
+  box-shadow: 0 0 14px rgba(56, 189, 248, 0.25);
+}
+
+.wm-angular-hero__btn--secondary:active {
+  transform: translateY(0);
+}
+
+.wm-angular-hero__btn-icon {
+  color: #0b1e36;
+  width: clamp(14px, 1.05vw, 20px);
+  height: clamp(14px, 1.05vw, 20px);
+}
+
+/* Trust Features Strip: Frosted Glass Micro-Pills */
+.wm-angular-hero__trust-strip {
+  display: flex;
+  align-items: center;
+  gap: clamp(8px, 0.75vw, 16px);
+  flex-wrap: wrap;
+  padding-top: 6px;
+  border-top: none;
+  max-width: clamp(580px, 44vw, 1050px);
+  animation: servicesHeroEntrance 1s cubic-bezier(0.16, 1, 0.3, 1) both 0.34s;
+}
+
+@keyframes servicesHeroEntrance {
+  from {
+    opacity: 0;
+    transform: translateY(28px);
+    filter: blur(4px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+    filter: blur(0);
+  }
+}
+
+.wm-angular-hero__trust-item {
+  display: inline-flex;
+  align-items: center;
+  gap: clamp(9px, 0.7vw, 14px);
+  padding: clamp(6px, 0.55vw, 12px) clamp(14px, 1.15vw, 24px) clamp(6px, 0.55vw, 12px) clamp(8px, 0.7vw, 14px);
+  border-radius: 9999px;
+  background: rgba(9, 24, 40, 0.76);
+  border: 1px solid rgba(56, 189, 248, 0.24);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  box-shadow:
+    0 4px 14px rgba(0, 0, 0, 0.35),
+    0 0 12px rgba(56, 189, 248, 0.06),
+    inset 0 1px 0 rgba(255, 255, 255, 0.12);
+  font-size: clamp(14px, 1.02vw, 20px);
+  color: #e2e8f0;
+  font-weight: 400;
+  line-height: 1.5;
+  letter-spacing: -0.01em;
+  transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+  cursor: default;
+  user-select: none;
+}
+
+.wm-angular-hero__trust-item:hover {
+  transform: translateY(-2px);
+  background: rgba(12, 32, 54, 0.88);
+  border-color: rgba(56, 189, 248, 0.5);
+  color: #ffffff;
+  box-shadow:
+    0 8px 22px rgba(0, 0, 0, 0.45),
+    0 0 18px rgba(56, 189, 248, 0.2),
+    inset 0 1px 0 rgba(255, 255, 255, 0.2);
+}
+
+.wm-angular-hero__trust-icon-box {
+  width: clamp(24px, 1.85vw, 36px);
+  height: clamp(24px, 1.85vw, 36px);
+  border-radius: 50%;
+  background: rgba(56, 189, 248, 0.14);
+  border: 1px solid rgba(56, 189, 248, 0.45);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  box-shadow: 0 0 8px rgba(56, 189, 248, 0.25);
+  transition: all 0.25s ease;
+}
+
+.wm-angular-hero__trust-item:hover .wm-angular-hero__trust-icon-box {
+  background: rgba(56, 189, 248, 0.28);
+  border-color: #38bdf8;
+  transform: scale(1.08);
+}
+
+.wm-angular-hero__trust-icon {
+  color: #38bdf8;
+  width: clamp(14px, 1.05vw, 20px);
+  height: clamp(14px, 1.05vw, 20px);
+}
+
+/* ──────────────────────────────────────────────────────────────────────────
+   4. RIGHT INTEGRATED SCENE SHOWCASE
+   Seamless atmospheric integration — images blend directly into the hero scene
+   without harsh diagonal polygon edges or distracting cyan strips
+   ────────────────────────────────────────────────────────────────────────── */
+.wm-angular-hero__right {
+  /* Full-bleed photo on the right that runs edge to edge, behind the copy's trailing edge */
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 1;
+  width: 50%;
+  margin: 0;
+  padding: 0;
+  pointer-events: none;
+}
+
+/* Photo canvas — wide soft fade on the left melts the photo into the hero background */
+.wm-angular-hero__polygon-frame {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  clip-path: none;
+  background: transparent;
+  overflow: hidden;
+  -webkit-mask-image: linear-gradient(90deg,
+      transparent 0%,
+      rgba(0, 0, 0, 0.3) 8%,
+      rgba(0, 0, 0, 0.68) 17%,
+      rgba(0, 0, 0, 0.92) 25%,
+      #000000 32%,
+      #000000 100%);
+  mask-image: linear-gradient(90deg,
+      transparent 0%,
+      rgba(0, 0, 0, 0.3) 8%,
+      rgba(0, 0, 0, 0.68) 17%,
+      rgba(0, 0, 0, 0.92) 25%,
+      #000000 32%,
+      #000000 100%);
+  animation: servicesCarouselEntrance 1.1s cubic-bezier(0.16, 1, 0.3, 1) both 0.15s;
+}
+
+/* Removed pinstripe overlay so hero images render with 100% crystal-clear HD clarity */
+.wm-angular-hero__polygon-frame::before {
+  display: none;
+}
+
+@keyframes servicesCarouselEntrance {
+  from {
+    opacity: 0;
+    transform: scale(1.03);
+    filter: blur(4px);
+  }
+
+  to {
+    opacity: 1;
+    transform: scale(1);
+    filter: blur(0);
+  }
+}
+
+/* Slides */
+.wm-angular-hero__slide {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.6s cubic-bezier(0.4, 0, 0.2, 1), transform 0.85s cubic-bezier(0.16, 1, 0.3, 1);
+  transform: scale(1.04);
+}
+
+.wm-angular-hero__slide--active {
+  opacity: 1;
+  visibility: visible;
+  transform: scale(1);
+}
+
+/* Blurred, dimmed copy of the photo filling the whole panel behind the sharp image */
+.wm-angular-hero__slide-backdrop {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: blur(36px) brightness(0.55) saturate(1.15);
+  transform: scale(1.2);
+  pointer-events: none;
+}
+
+/* Sharp photo at its native 16:9 (no zoom), centred vertically; top/bottom edges melt into the blurred fill.
+   Slightly wider than the panel and anchored right — the overflow sits under the left fade anyway. */
+.wm-angular-hero__slide-image {
+  position: absolute;
+  top: 50%;
+  right: 0;
+  width: 115%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  object-position: center center;
+  image-rendering: -webkit-optimize-contrast;
+  image-rendering: high-quality;
+  filter: contrast(1.04) saturate(1.06) brightness(1.02);
+  transform: translateY(-50%) translateZ(0);
+  backface-visibility: hidden;
+  -webkit-mask-image: linear-gradient(180deg, transparent 0%, #000000 16%, #000000 84%, transparent 100%);
+  mask-image: linear-gradient(180deg, transparent 0%, #000000 16%, #000000 84%, transparent 100%);
+}
+
+/* Ultra-clean subtle bottom vignette only so the top and center of the image stay 100% clear */
+.wm-angular-hero__slide-vignette {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  background:
+    linear-gradient(180deg,
+      transparent 0%,
+      transparent 86%,
+      rgba(6, 10, 18, 0.28) 100%);
+  pointer-events: none;
+}
+
+/* Slider Controls on Image — Positioned cleanly at bottom of scene */
+.wm-angular-hero__slider-controls {
+  position: absolute;
+  bottom: clamp(20px, 2.2vw, 40px);
+  left: 58%;
+  pointer-events: auto;
+  transform: translateX(-50%);
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  background: rgba(6, 15, 26, 0.78);
+  border: 1px solid rgba(56, 189, 248, 0.28);
+  padding: 8px 16px;
+  border-radius: 9999px;
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.55), 0 0 18px rgba(56, 189, 248, 0.14);
+  transition: all 0.25s ease;
+}
+
+.wm-angular-hero__slider-controls:hover {
+  background: rgba(8, 22, 38, 0.92);
+  border-color: rgba(56, 189, 248, 0.55);
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.65), 0 0 24px rgba(56, 189, 248, 0.28);
+}
+
+.wm-angular-hero__nav-btn {
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  color: #ffffff;
+  cursor: pointer;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.2s ease;
+}
+
+.wm-angular-hero__nav-btn:hover {
+  background: rgba(56, 189, 248, 0.25);
+  border-color: #38bdf8;
+  color: #38bdf8;
+  transform: scale(1.08);
+}
+
+.wm-angular-hero__dots {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 0 6px;
+}
+
+.wm-angular-hero__dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.35);
+  border: none;
+  padding: 0;
+  cursor: pointer;
+  transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.wm-angular-hero__dot:hover {
+  background: rgba(255, 255, 255, 0.75);
+}
+
+.wm-angular-hero__dot--active {
+  width: 24px;
+  border-radius: 100px;
+  background: linear-gradient(90deg, #0284c7 0%, #38bdf8 100%);
+  box-shadow: 0 0 12px rgba(56, 189, 248, 0.85);
+}
+
+/* ──────────────────────────────────────────────────────────────────────────
+   5. VIDEO MODAL OVERLAY
+   ────────────────────────────────────────────────────────────────────────── */
+.wm-video-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+}
+
+.wm-video-modal__backdrop {
+  position: absolute;
+  inset: 0;
+  background: rgba(3, 7, 18, 0.88);
+  backdrop-filter: blur(16px);
+  animation: wmModalFadeIn 0.35s ease forwards;
+}
+
+.wm-video-modal--closing .wm-video-modal__backdrop {
+  animation: wmModalFadeOut 0.35s ease forwards;
+}
+
+.wm-video-modal__content {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  max-width: 920px;
+  border-radius: 20px;
+  overflow: hidden;
+  background: #09131f;
+  border: 1px solid rgba(56, 189, 248, 0.25);
+  box-shadow: 0 25px 60px -15px rgba(0, 0, 0, 0.8), 0 0 50px rgba(56, 189, 248, 0.2);
+  animation: wmModalScaleIn 0.4s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.wm-video-modal--closing .wm-video-modal__content {
+  animation: wmModalScaleOut 0.35s ease forwards;
+}
+
+.wm-video-modal__close {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  z-index: 10;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: rgba(0, 0, 0, 0.65);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  color: #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.wm-video-modal__close:hover {
+  background: #0284c7;
+  transform: rotate(90deg);
+}
+
+.wm-video-modal__player-frame {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  background: #000000;
+}
+
+.wm-video-modal__video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.wm-video-modal__top-badge {
+  position: absolute;
+  top: 16px;
+  left: 20px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 12px;
+  border-radius: 100px;
+  background: rgba(0, 0, 0, 0.65);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  color: #ffffff;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  backdrop-filter: blur(8px);
+}
+
+.wm-video-modal__dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #38bdf8;
+  box-shadow: 0 0 10px #38bdf8;
+}
+
+.wm-video-modal__controls {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  padding: 16px 20px;
+  background: linear-gradient(180deg, transparent 0%, rgba(0, 0, 0, 0.85) 100%);
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.wm-video-modal__ctrl-btn {
+  background: none;
+  border: none;
+  color: #ffffff;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 6px;
+  border-radius: 6px;
+  transition: color 0.2s ease;
+}
+
+.wm-video-modal__ctrl-btn:hover {
+  color: #38bdf8;
+}
+
+.wm-video-modal__meter {
+  flex: 1;
+  height: 4px;
+  background: rgba(255, 255, 255, 0.2);
+  border-radius: 10px;
+  overflow: hidden;
+  position: relative;
+}
+
+.wm-video-modal__meter-fill {
+  display: block;
+  height: 100%;
+  width: 100%;
+  background: #38bdf8;
+  animation: wmMeterProg 28s linear infinite;
+}
+
+@keyframes wmMeterProg {
+  0% {
+    transform: translateX(-100%);
+  }
+
+  100% {
+    transform: translateX(0%);
+  }
+}
+
+@keyframes wmModalFadeIn {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes wmModalFadeOut {
+  from {
+    opacity: 1;
+  }
+
+  to {
+    opacity: 0;
+  }
+}
+
+@keyframes wmModalScaleIn {
+  from {
+    opacity: 0;
+    transform: scale(0.92);
+  }
+
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes wmModalScaleOut {
+  from {
+    opacity: 1;
+    transform: scale(1);
+  }
+
+  to {
+    opacity: 0;
+    transform: scale(0.92);
+  }
+}
+
+/* ──────────────────────────────────────────────────────────────────────────
+   6. RESPONSIVE DESIGN
+   ────────────────────────────────────────────────────────────────────────── */
+
+/* ── 1750px - 1800px+ Widescreen ── */
+@media (min-width: 1750px) {
+  .wm-angular-hero__slider-controls {
+    padding: 10px 20px;
+    gap: 14px;
+  }
+
+  .wm-angular-hero__nav-btn {
+    width: 38px;
+    height: 38px;
+  }
+
+  .wm-angular-hero__dot {
+    width: 9px;
+    height: 9px;
+  }
+
+  .wm-angular-hero__dot--active {
+    width: 28px;
+  }
+}
+
+@media (max-width: 1023.98px) {
+  .wm-angular-hero__container {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+    width: 100%;
+    min-height: auto;
+  }
+
+  .wm-angular-hero__left {
+    width: 100%;
+    min-width: 100%;
+    justify-content: flex-start;
+    padding: 120px var(--container-pad) 24px;
+    box-sizing: border-box;
+    pointer-events: auto;
+  }
+
+  .wm-angular-hero__content {
+    width: 100%;
+    max-width: 680px;
+  }
+
+  .wm-angular-hero__right {
+    position: relative;
+    top: auto;
+    right: auto;
+    bottom: auto;
+    width: 100%;
+    height: auto;
+    margin-top: -24px;
+  }
+
+  .wm-angular-hero__polygon-frame {
+    height: auto;
+    aspect-ratio: 16 / 9;
+    -webkit-mask-image: linear-gradient(180deg,
+        transparent 0%,
+        rgba(0, 0, 0, 0.6) 12%,
+        #000000 24%,
+        #000000 100%);
+    mask-image: linear-gradient(180deg,
+        transparent 0%,
+        rgba(0, 0, 0, 0.6) 12%,
+        #000000 24%,
+        #000000 100%);
+  }
+
+  .wm-angular-hero__polygon-frame::before {
+    display: none;
+  }
+
+  /* Panel is already 16:9 here, so the sharp photo simply fills it */
+  .wm-angular-hero__slide-image {
+    top: 0;
+    width: 100%;
+    height: 100%;
+    transform: translateZ(0);
+    -webkit-mask-image: none;
+    mask-image: none;
+  }
+
+  .wm-angular-hero__slide-vignette {
+    background:
+      linear-gradient(180deg,
+        transparent 0%,
+        transparent 82%,
+        rgba(6, 10, 18, 0.5) 100%);
+  }
+
+  .wm-angular-hero__slider-controls {
+    right: auto;
+    left: 50%;
+    transform: translateX(-50%);
+    bottom: 20px;
+  }
+}
+
+@media (max-width: 639.98px) {
+  .wm-angular-hero__left {
+    padding: 100px var(--container-pad) 20px;
+    justify-content: center;
+    text-align: center;
+  }
+
+  .wm-angular-hero__trust-strip {
+    justify-content: center;
+  }
+
+  .wm-angular-hero__buttons-group {
+    display: grid;
+    grid-template-columns: 1fr;
+    width: 100%;
+  }
+
+  .wm-angular-hero__btn {
+    width: 100%;
+    height: 48px;
+  }
+
+  .wm-angular-hero__slider-controls {
+    bottom: 12px;
+    padding: 6px 12px;
+  }
+}
+
+/* ──────────────────────────────────────────────────────────────────────────
+   7. NAVBAR PROPORTIONAL SCALING FOR LARGE SCREENS
+   Ensures .nav-shell matches the exact proportions and edge alignment of
+   smaller screens across widescreen & 4K displays
+   ────────────────────────────────────────────────────────────────────────── */
+@media (min-width: 1750px) {
+  .nav-shell {
+    top: 20px;
+    height: auto;
+  }
+
+  .nav-shell.nav-shell--scrolled {
+    top: 14px;
+    height: auto;
+  }
+
+  .nav-shell .nav-shell__inner {
+    width: min(100% - 2 * var(--container-pad), 1780px);
+    max-width: 1780px;
+    height: clamp(66px, 4.4vw, 84px);
+    padding: 0 clamp(14px, 1vw, 22px) 0 clamp(28px, 2vw, 42px);
+    gap: clamp(16px, 1.2vw, 28px);
+  }
+
+  .nav-shell .nav-shell__brand {
+    gap: clamp(13px, 0.95vw, 18px);
+  }
+
+  .nav-shell .nav-shell__brand-img {
+    height: clamp(42px, 3vw, 58px);
+  }
+
+  .nav-shell .nav-shell__brand-name {
+    font-size: clamp(20px, 1.4vw, 27px);
+  }
+
+  .nav-shell .nav-shell__brand-tag {
+    font-size: clamp(8.5px, 0.6vw, 11.5px);
+  }
+
+  .nav-shell .nav-shell__links {
+    gap: clamp(4px, 0.45vw, 10px);
+  }
+
+  .nav-shell .nav-shell__link {
+    font-size: clamp(14px, 1vw, 19px);
+    padding: clamp(8px, 0.6vw, 12px) clamp(12px, 0.95vw, 18px);
+    gap: clamp(5px, 0.4vw, 8px);
+  }
+
+  .nav-shell .nav-shell__actions {
+    gap: clamp(12px, 0.9vw, 18px);
+  }
+
+  .nav-shell .nav-shell__login-btn,
+  .nav-shell .nav-shell__cta-btn {
+    min-height: clamp(40px, 2.9vw, 54px);
+    padding-inline: clamp(20px, 1.5vw, 30px);
+    min-width: clamp(140px, 10vw, 195px);
+    font-size: clamp(14px, 1vw, 19px);
+  }
+
+  .nav-shell .nav-shell__cta-dot {
+    width: clamp(7px, 0.5vw, 10px);
+    height: clamp(7px, 0.5vw, 10px);
+  }
+
+  .nav-shell .nav-shell__user-pill {
+    gap: clamp(10px, 0.75vw, 14px);
+    padding: clamp(5px, 0.4vw, 8px) clamp(14px, 1vw, 20px) clamp(5px, 0.4vw, 8px) clamp(6px, 0.5vw, 10px);
+  }
+
+  .nav-shell .nav-shell__user-avatar-wrap {
+    width: clamp(32px, 2.3vw, 44px);
+    height: clamp(32px, 2.3vw, 44px);
+  }
+
+  .nav-shell .nav-shell__user-initials {
+    font-size: clamp(12px, 0.85vw, 16px);
+  }
+
+  .nav-shell .nav-shell__user-online {
+    width: clamp(9px, 0.65vw, 12px);
+    height: clamp(9px, 0.65vw, 12px);
+  }
+
+  .nav-shell .nav-shell__user-label {
+    font-size: clamp(13.5px, 0.98vw, 18.5px);
+  }
+
+  .nav-shell .nav-shell__user-notif-wrap {
+    width: clamp(26px, 1.9vw, 36px);
+    height: clamp(26px, 1.9vw, 36px);
+  }
+}

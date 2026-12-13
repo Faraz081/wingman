@@ -1,0 +1,551 @@
+/* ==========================================================================
+   WINGMAN — APP DOWNLOAD SECTION ("GET WINGMAN ON YOUR PHONE")
+   DEEP DARK OBSIDIAN THEME REDESIGN:
+   - Deep obsidian canvas (#06080F / #090E17) matching Hero & How It Works
+   - Ambient cyan (#38bdf8) and violet (#a855f7) backlight glow
+   - Multi-tone neon gradient top border line
+   - High-contrast pure white typography with cyan gradient accent
+   - Dark glass store buttons (App Store / Google Play) with hover elevation
+   - Floating holographic QR code with neon cyan locator squares
+   - Clean transition into the dark footer (#030305)
+   ========================================================================== */
+
+.apd-dark-section {
+  position: relative;
+  background-color: #FFF;
+  padding-top: var(--section-padding-top);
+  padding-bottom: var(--section-padding-bottom);
+  overflow: hidden;
+  box-sizing: border-box;
+  font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+  color: #0f172a;
+}
+
+/* ── Ambient Glows ── */
+.apd-dark-glow {
+  position: absolute;
+  pointer-events: none;
+  border-radius: 50%;
+  filter: blur(120px);
+  z-index: 0;
+}
+
+.apd-dark-glow--cyan {
+  width: 600px;
+  height: 600px;
+  background: radial-gradient(circle, rgba(56, 189, 248, 0.12) 0%, transparent 70%);
+  top: -100px;
+  right: 5%;
+}
+
+.apd-dark-glow--purple {
+  width: 500px;
+  height: 500px;
+  background: radial-gradient(circle, rgba(168, 85, 247, 0.08) 0%, transparent 70%);
+  bottom: 0;
+  left: 5%;
+}
+
+.apd-dark-grid-texture {
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(15, 23, 42, 0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(15, 23, 42, 0.03) 1px, transparent 1px);
+  background-size: 50px 50px;
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* ── Container ── */
+.apd-dark-container {
+  position: relative;
+  z-index: 2;
+  width: min(100% - 2 * var(--container-pad), 1640px);
+  margin-inline: auto;
+  box-sizing: border-box;
+}
+
+/* ── Master Dark Card ── */
+.apd-dark-card {
+  background: rgba(8, 14, 25, 0.95);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(56, 189, 248, 0.25);
+  border-radius: 32px;
+  overflow: hidden;
+  position: relative;
+  box-shadow:
+    0 24px 60px -10px rgba(15, 23, 42, 0.28),
+    0 12px 28px -6px rgba(15, 23, 42, 0.2),
+    inset 0 1px 1px rgba(255, 255, 255, 0.12);
+}
+
+.apd-dark-card__top-line {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: linear-gradient(90deg, #38bdf8 0%, #a855f7 50%, #38bdf8 100%);
+  box-shadow: 0 0 16px rgba(56, 189, 248, 0.6);
+}
+
+/* ── Inner Grid ── */
+.apd-dark-inner {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 40px;
+  align-items: center;
+  padding: 70px 64px;
+}
+
+/* ── Left Content ── */
+.apd-dark-content {
+  max-width: 600px;
+}
+
+/* Eyebrow Pill */
+.apd-dark-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 16px;
+  border-radius: 999px;
+  background: rgba(14, 28, 44, 0.85);
+  border: 1px solid rgba(56, 189, 248, 0.35);
+  box-shadow: 0 0 16px rgba(56, 189, 248, 0.15);
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1.4;
+  letter-spacing: 0.15em;
+  color: #38bdf8;
+  margin-bottom: 12px;
+}
+
+.apd-dark-eyebrow__dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #38bdf8;
+  box-shadow: 0 0 8px #38bdf8;
+  animation: apdPulse 2s ease-in-out infinite;
+}
+
+@keyframes apdPulse {
+
+  0%,
+  100% {
+    transform: scale(0.9);
+    opacity: 0.8;
+  }
+
+  50% {
+    transform: scale(1.2);
+    opacity: 1;
+  }
+}
+
+.apd-dark-eyebrow__icon {
+  color: #38bdf8;
+}
+
+/* Heading */
+.apd-dark-title {
+  font-size: var(--text-section-title);
+  font-weight: 600;
+  line-height: 1.15;
+  letter-spacing: -0.025em;
+  color: #ffffff;
+  margin: 0 0 var(--title-lead-gap) 0;
+  text-transform: capitalize;
+}
+
+
+
+/* Subtitle */
+.apd-dark-subtitle {
+  font-size: 1.05rem;
+  color: #fff;
+  line-height: 1.7;
+  margin: 0 0 var(--heading-content-gap) 0;
+}
+
+/* Feature List */
+.apd-dark-features {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 36px 0;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.apd-dark-feature {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  font-size: 0.95rem;
+  color: #e2e8f0;
+  line-height: 1.5;
+}
+
+.apd-dark-feature__icon {
+  width: 30px;
+  height: 30px;
+  border-radius: 9px;
+  background: rgba(56, 189, 248, 0.12);
+  border: 1px solid rgba(56, 189, 248, 0.3);
+  color: #38bdf8;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  box-shadow: 0 0 10px rgba(56, 189, 248, 0.15);
+}
+
+/* Store Buttons */
+.apd-dark-store-row {
+  display: flex;
+  gap: 14px;
+  flex-wrap: wrap;
+  margin-bottom: 24px;
+}
+
+.apd-dark-store-btn {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+  background: #cde4f7;
+  border: 1px solid rgba(255, 255, 255, 0.7);
+  border-radius: 9999px;
+  padding: 12px 30px;
+  text-decoration: none;
+  color: #0b1e36;
+  transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+  box-shadow:
+    0 8px 24px rgba(0, 0, 0, 0.35),
+    0 0 16px rgba(180, 220, 255, 0.2),
+    inset 0 1px 1px rgba(255, 255, 255, 0.9);
+}
+
+.apd-dark-store-btn::before {
+  content: '';
+  position: absolute;
+  inset: -6px;
+  border-radius: 9999px;
+  border: 1px solid rgba(56, 189, 248, 0.45);
+  pointer-events: none;
+  transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.apd-dark-store-btn:hover {
+  background: #deeffa;
+  color: #071526;
+  transform: translateY(-2px);
+  box-shadow:
+    0 12px 32px rgba(0, 0, 0, 0.45),
+    0 0 24px rgba(200, 230, 255, 0.35),
+    inset 0 1px 1px #ffffff;
+}
+
+.apd-dark-store-btn:hover::before {
+  inset: -8px;
+  border-color: rgba(56, 189, 248, 0.75);
+  box-shadow: 0 0 16px rgba(56, 189, 248, 0.3);
+}
+
+.apd-dark-store-icon {
+  flex-shrink: 0;
+  color: #0b1e36;
+}
+
+.apd-dark-store-text {
+  display: flex;
+  flex-direction: column;
+}
+
+
+
+.apd-dark-store-name {
+  font-size: 16px;
+  font-weight: 800;
+  color: #0b1e36;
+  line-height: 1.2;
+}
+
+
+
+.apd-dark-store-name {
+  font-size: 16px;
+  font-weight: 800;
+  color: #0b1e36;
+
+  line-height: 1.2;
+}
+
+/* Trust note */
+.apd-dark-trust {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  font-size: 14px;
+  color: #94a3b8;
+  font-weight: 400;
+  line-height: 1.5;
+}
+
+.apd-dark-trust__icon {
+  color: #22c55e;
+  flex-shrink: 0;
+}
+
+/* ── Right QR Column ── */
+.apd-dark-qr-col {
+  padding-left: 40px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 18px;
+  position: relative;
+}
+
+/* Backlight Halo */
+.apd-dark-qr-glow {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 280px;
+  height: 280px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(56, 189, 248, 0.22) 0%, rgba(168, 85, 247, 0.15) 50%, transparent 75%);
+  filter: blur(45px);
+  z-index: 0;
+  pointer-events: none;
+}
+
+/* QR Card */
+.apd-dark-qr-card {
+  background: rgba(12, 20, 34, 0.95);
+  border: 1px solid rgba(56, 189, 248, 0.35);
+  border-radius: 24px;
+  padding: 26px 24px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+  position: relative;
+  z-index: 1;
+  box-shadow:
+    0 24px 60px rgba(0, 0, 0, 0.7),
+    0 0 24px rgba(56, 189, 248, 0.15);
+}
+
+.apd-dark-qr-frame {
+  border-radius: 14px;
+  overflow: hidden;
+  border: 1px solid rgba(56, 189, 248, 0.4);
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.6);
+}
+
+.apd-dark-qr-svg {
+  width: 160px;
+  height: 160px;
+  display: block;
+}
+
+.apd-dark-qr-label {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 1.5;
+  color: #cbd5e1;
+}
+
+.apd-dark-qr-label__icon {
+  color: #38bdf8;
+  flex-shrink: 0;
+}
+
+/* Store Availability Pill */
+.apd-dark-qr-available {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  color: #38bdf8;
+  background: rgba(56, 189, 248, 0.1);
+  border: 1px solid rgba(56, 189, 248, 0.25);
+  padding: 5px 14px;
+  border-radius: 999px;
+}
+
+.apd-dark-qr-available__dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #22c55e;
+  box-shadow: 0 0 6px #22c55e;
+}
+
+/* CTA Button below QR */
+.apd-dark-cta-btn {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  background: #cde4f7;
+  color: #0b1e36;
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  padding: 13px 28px;
+  border-radius: 9999px;
+  border: 1px solid rgba(255, 255, 255, 0.7);
+  text-decoration: none;
+  transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+  box-shadow:
+    0 8px 24px rgba(0, 0, 0, 0.35),
+    0 0 16px rgba(180, 220, 255, 0.2),
+    inset 0 1px 1px rgba(255, 255, 255, 0.9);
+  z-index: 1;
+  width: 100%;
+}
+
+.apd-dark-cta-btn::before {
+  content: '';
+  position: absolute;
+  inset: -6px;
+  border-radius: 9999px;
+  border: 1px solid rgba(56, 189, 248, 0.45);
+  pointer-events: none;
+  transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.apd-dark-cta-btn:hover {
+  background: #deeffa;
+  color: #071526;
+  transform: translateY(-2px);
+  box-shadow:
+    0 12px 32px rgba(0, 0, 0, 0.45),
+    0 0 24px rgba(200, 230, 255, 0.35),
+    inset 0 1px 1px #ffffff;
+}
+
+.apd-dark-cta-btn:hover::before {
+  inset: -8px;
+  border-color: rgba(56, 189, 248, 0.75);
+  box-shadow: 0 0 16px rgba(56, 189, 248, 0.3);
+}
+
+.apd-dark-cta-btn:active {
+  transform: translateY(0);
+}
+
+/* ── Responsive Media Queries ── */
+@media (max-width: 1024px) {
+  .apd-dark-inner {
+    padding: 56px 44px;
+  }
+
+  .apd-dark-qr-col {
+    padding-left: 20px;
+  }
+}
+
+@media (max-width: 860px) {
+  .apd-dark-inner {
+    grid-template-columns: 1fr;
+    padding: 44px 28px;
+    gap: 36px;
+  }
+
+  .apd-dark-qr-col {
+    padding-left: 0;
+    width: 100%;
+  }
+
+  .apd-dark-content {
+    max-width: 100%;
+  }
+
+  .apd-dark-cta-btn {
+    max-width: 100%;
+  }
+}
+
+@media (max-width: 600px) {
+  .apd-dark-inner {
+    padding: 24px 14px;
+    border-radius: 20px;
+  }
+
+
+  .apd-dark-subtitle {
+    font-size: 0.95rem;
+    line-height: 1.6;
+  }
+
+  .apd-dark-store-row {
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .apd-dark-store-btn {
+    justify-content: center;
+    width: 100%;
+    padding: 13px 20px;
+    border-radius: 14px;
+  }
+
+  .apd-dark-cta-btn {
+    max-width: 100%;
+    width: 100%;
+    padding: 13px 20px;
+    font-size: 13px;
+  }
+}
+
+@media (max-width: 480px) {
+
+  .apd-dark-inner {
+    padding: 20px 10px;
+    border-radius: 16px;
+  }
+
+
+  .apd-dark-qr-card {
+    padding: 18px 14px;
+    width: 100%;
+    box-sizing: border-box;
+    border-radius: 18px;
+  }
+
+  .apd-dark-qr-svg {
+    width: 130px;
+    height: 130px;
+  }
+
+  .apd-dark-features {
+    gap: 8px;
+    margin-bottom: 22px;
+  }
+
+  .apd-dark-feature {
+    padding: 9px 10px;
+    font-size: 12px;
+    border-radius: 10px;
+  }
+
+  .apd-dark-feature__icon {
+    width: 26px;
+    height: 26px;
+  }
+}

@@ -1,0 +1,148 @@
+/* PhotoPicker — dark theme (GetHelp, customer Dashboard and MechanicDashboard are all dark).
+   Contrast checked against the darkest page background #0b0f1a and the input background #111420:
+   text #F1F5F9 ≈ 17:1, hint #94A3B8 ≈ 7:1, error #FCA5A5 ≈ 10:1,
+   button text #FFFFFF on #0369A1 ≈ 5.9:1 (14 px bold needs 4.5:1). */
+.pp-root {
+  --pp-text: #f1f5f9;
+  --pp-muted: #94a3b8;
+  --pp-error: #fca5a5;
+  --pp-surface: #111420;
+  --pp-border: rgba(255, 255, 255, 0.18);
+  --pp-accent: #0369a1;
+  --pp-accent-hover: #075985;
+  --pp-focus: #38bdf8;
+
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  color: var(--pp-text);
+}
+
+.pp-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.pp-item {
+  position: relative;
+  width: 88px;
+  height: 88px;
+  border-radius: 12px;
+  overflow: hidden;
+  border: 1px solid var(--pp-border);
+  background: var(--pp-surface);
+}
+
+.pp-thumb-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+/* 32 px is a comfortable tap target on phones */
+.pp-remove {
+  position: absolute;
+  top: 4px;
+  right: 4px;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  background: rgba(2, 6, 23, 0.85);
+  color: #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  padding: 0;
+}
+
+.pp-remove:hover:not(:disabled) {
+  background: #b91c1c;
+}
+
+.pp-remove:focus-visible {
+  outline: 2px solid var(--pp-focus);
+  outline-offset: 2px;
+}
+
+.pp-remove:disabled {
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+
+/* Visually hidden, but still reachable with the keyboard and screen readers */
+.pp-input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.pp-pick {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  align-self: flex-start;
+  min-height: 44px;
+  padding: 10px 18px;
+  border-radius: 12px;
+  background: var(--pp-accent);
+  color: #ffffff;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+  user-select: none;
+}
+
+.pp-pick:hover {
+  background: var(--pp-accent-hover);
+}
+
+.pp-input:focus-visible + .pp-pick {
+  outline: 2px solid var(--pp-focus);
+  outline-offset: 2px;
+}
+
+.pp-pick.is-disabled {
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+
+.pp-hint {
+  margin: 0;
+  font-size: 13px;
+  color: var(--pp-muted);
+}
+
+.pp-error {
+  margin: 0;
+  font-size: 13.5px;
+  color: var(--pp-error);
+}
+
+.pp-error:empty {
+  display: none;
+}
+
+@media (max-width: 480px) {
+  .pp-pick {
+    align-self: stretch;
+  }
+
+  .pp-item {
+    width: 80px;
+    height: 80px;
+  }
+}

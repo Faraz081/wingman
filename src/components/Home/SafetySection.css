@@ -1,0 +1,750 @@
+/* ==========================================================================
+   WINGMAN — PREMIUM SAFETY SECTION ("YOUR SAFETY COMES FIRST.")
+   NON-CARD INTERACTIVE PROTOCOL CONSOLE (LIGHT THEME):
+   - Cohesive light #ECF4F9 / #F3F8FC background with soft radiance
+   - Left side: Vertical Interactive Protocol Matrix / Step Feed
+   - Right side: High-Tech Security Shield Console / Telemetry HUD
+   - Real-time active state switches on hover or tap
+   - Bottom Action & Verification Strip (NADRA, 256-Bit Link, Motorway 130)
+   ========================================================================== */
+
+.sft-light-section {
+  position: relative;
+  background: linear-gradient(180deg, #d8e5f0 0%, #e1edf5 50%, #d4e2ed 100%);
+
+  color: #0f172a;
+  padding-top: var(--section-padding-top);
+  /* padding-bottom: var(--section-padding-bottom); */
+  overflow: hidden;
+  box-sizing: border-box;
+  font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+}
+
+.sft-light-glow {
+  position: absolute;
+  top: 20%;
+  right: 15%;
+  width: 650px;
+  height: 650px;
+  background: radial-gradient(circle, rgba(56, 189, 248, 0.1) 0%, transparent 65%);
+  filter: blur(85px);
+  pointer-events: none;
+  z-index: 0;
+}
+
+.sft-light-container {
+  position: relative;
+  z-index: 1;
+  width: min(100% - 2 * var(--container-pad), 1640px);
+  margin-inline: auto;
+  box-sizing: border-box;
+}
+
+/* ── Section Header ── */
+.sft-light-header {
+  max-width: 760px;
+  margin-bottom: var(--heading-content-gap);
+}
+
+/* Eyebrow Pill */
+.sft-light-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 16px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.85);
+  border: 1px solid rgba(148, 163, 184, 0.3);
+  box-shadow: 0 2px 10px rgba(15, 23, 42, 0.04);
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1.4;
+  letter-spacing: 0.14em;
+  color: #0284c7;
+  margin-bottom: 12px;
+}
+
+.sft-light-pill-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #10b981;
+  box-shadow: 0 0 6px rgba(16, 185, 129, 0.6);
+}
+
+.sft-light-pill-icon {
+  color: #0284c7;
+}
+
+/* Headline */
+.sft-light-title {
+  font-size: var(--text-section-title);
+  font-weight: 600;
+  line-height: 1.15;
+  letter-spacing: -0.025em;
+  color: #0f172a;
+  margin: 0 0 var(--title-lead-gap) 0;
+}
+
+
+
+.sft-light-subtitle {
+  font-size: var(--text-lead);
+  font-weight: 400;
+  line-height: 1.6;
+  color: #000;
+  margin: 0;
+  max-width: 680px;
+}
+
+/* ── Non-Card Interactive Security Console / Protocol Matrix ── */
+.sft-protocol-board {
+  display: grid;
+  grid-template-columns: 1.15fr 0.85fr;
+  gap: 36px;
+  margin-bottom: 50px;
+  align-items: stretch;
+}
+
+/* ── Left Column: Interactive Protocol Rows / Feed ── */
+.sft-protocol-list {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.sft-protocol-row {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  padding: 20px 24px;
+  border-radius: 20px;
+  background: rgba(255, 255, 255, 0.7);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.9);
+  cursor: pointer;
+  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+  box-shadow: 0 4px 16px rgba(15, 23, 42, 0.03);
+}
+
+.sft-protocol-row:hover {
+  background: rgba(255, 255, 255, 0.95);
+  border-color: rgba(56, 189, 248, 0.35);
+  transform: translateX(6px);
+  box-shadow: 0 10px 25px rgba(15, 23, 42, 0.07);
+}
+
+.sft-protocol-row--active {
+  background: #ffffff !important;
+  border-color: #0284c7 !important;
+  transform: translateX(8px);
+  box-shadow:
+    0 16px 36px rgba(15, 23, 42, 0.1),
+    0 0 20px rgba(2, 132, 199, 0.15) !important;
+}
+
+/* Step Number & Connector */
+.sft-protocol-num-box {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+.sft-protocol-num {
+  font-size: 13px;
+  font-weight: 800;
+  color: #0284c7;
+  letter-spacing: 0.05em;
+}
+
+.sft-protocol-line {
+  width: 14px;
+  height: 2px;
+  background: rgba(148, 163, 184, 0.3);
+  border-radius: 2px;
+}
+
+.sft-protocol-row--active .sft-protocol-line {
+  background: #0284c7;
+  width: 22px;
+}
+
+/* Icon Wrap */
+.sft-protocol-icon-wrap {
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  background: #f0f9ff;
+  border: 1px solid rgba(56, 189, 248, 0.3);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #0284c7;
+  flex-shrink: 0;
+  transition: all 0.3s ease;
+}
+
+.sft-protocol-row--active .sft-protocol-icon-wrap {
+  background: linear-gradient(135deg, #0284c7 0%, #0369a1 100%);
+  color: #ffffff;
+  box-shadow: 0 4px 14px rgba(2, 132, 199, 0.3);
+}
+
+/* Info */
+.sft-protocol-info {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.sft-protocol-title-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 4px;
+}
+
+.sft-protocol-title {
+  font-size: var(--text-safety-title);
+  font-weight: 700;
+  line-height: 1.4;
+  color: #0f172a;
+  letter-spacing: -0.01em;
+  margin: 0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.sft-protocol-tag {
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1.3;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  flex-shrink: 0;
+  padding: 3px 8px;
+  border-radius: 6px;
+  background: rgba(15, 23, 42, 0.04);
+}
+
+.sft-protocol-desc {
+  font-size: 0.88rem;
+  color: #000;
+  line-height: 1.5;
+  margin: 0;
+}
+
+.sft-protocol-chevron {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #94a3b8;
+  flex-shrink: 0;
+  transition: all 0.25s ease;
+}
+
+.sft-protocol-row--active .sft-protocol-chevron {
+  background: #e0f2fe;
+  color: #0284c7;
+  transform: translateX(3px);
+}
+
+/* ── Right Column: Live Safety Shield HUD ── */
+.sft-shield-display {
+  display: flex;
+  flex-direction: column;
+}
+
+.sft-shield-card {
+  background: #ffffff;
+  border: 1px solid rgba(148, 163, 184, 0.28);
+  border-radius: 28px;
+  padding: 32px 30px;
+  box-shadow:
+    0 20px 50px rgba(15, 23, 42, 0.08),
+    0 1px 3px rgba(15, 23, 42, 0.03);
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  box-sizing: border-box;
+  position: relative;
+  overflow: hidden;
+}
+
+.sft-shield-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 4px;
+  background: linear-gradient(90deg, #0284c7 0%, #38bdf8 50%, #9333ea 100%);
+}
+
+.sft-shield-hud-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 24px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid rgba(148, 163, 184, 0.2);
+}
+
+.sft-shield-live-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  color: #0284c7;
+}
+
+.sft-shield-live-pulse {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #10b981;
+  box-shadow: 0 0 8px #10b981;
+}
+
+.sft-shield-hud-tag {
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  color: #64748b;
+  text-transform: uppercase;
+}
+
+/* Dynamic Focus Graphic */
+.sft-shield-body {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+
+.sft-shield-icon-halo {
+  width: 74px;
+  height: 74px;
+  border-radius: 22px;
+  background: linear-gradient(135deg, #e0f2fe 0%, #bae6fd 100%);
+  border: 1px solid rgba(56, 189, 248, 0.4);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #0284c7;
+  margin-bottom: 20px;
+  box-shadow: 0 8px 24px rgba(2, 132, 199, 0.2);
+}
+
+.sft-shield-focus-content {
+  margin-bottom: 24px;
+}
+
+.sft-shield-badge-pill {
+  display: inline-block;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  padding: 4px 12px;
+  border-radius: 999px;
+  border: 1px solid;
+  margin-bottom: 10px;
+  background: rgba(2, 132, 199, 0.05);
+}
+
+.sft-shield-focus-title {
+  font-size: 1.35rem;
+  font-weight: 800;
+  color: #0f172a;
+  line-height: 1.3;
+  margin: 0 0 8px 0;
+  letter-spacing: -0.015em;
+}
+
+.sft-shield-focus-desc {
+  font-size: 0.92rem;
+  color: #000;
+  line-height: 1.6;
+  margin: 0;
+}
+
+/* Telemetry Attributes */
+.sft-telemetry-metrics {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  background: #f8fafc;
+  border: 1px solid rgba(148, 163, 184, 0.2);
+  border-radius: 16px;
+  padding: 16px 18px;
+  margin-bottom: 24px;
+}
+
+.sft-telemetry-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.sft-telemetry-label {
+  color: #64748b;
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 1.5;
+}
+
+.sft-telemetry-val {
+  color: #0f172a;
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 1.5;
+  text-align: right;
+}
+
+/* Action buttons */
+.sft-shield-action-row {
+  display: flex;
+  gap: 12px;
+  margin-top: auto;
+}
+
+.sft-shield-action-btn {
+  flex: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 12px 14px;
+  border-radius: 12px;
+  font-size: 12.5px;
+  font-weight: 700;
+  cursor: pointer;
+  border: none;
+  transition: all 0.25s ease;
+  font-family: inherit;
+}
+
+.sft-shield-action-btn--share {
+  background: #e0f2fe;
+  color: #0284c7;
+  border: 1px solid rgba(56, 189, 248, 0.4);
+}
+
+.sft-shield-action-btn--share:hover {
+  background: #0284c7;
+  color: #ffffff;
+  transform: translateY(-2px);
+}
+
+.sft-shield-action-btn--sos {
+  background: #fee2e2;
+  color: #dc2626;
+  border: 1px solid rgba(239, 68, 68, 0.35);
+}
+
+.sft-shield-action-btn--sos:hover {
+  background: #dc2626;
+  color: #ffffff;
+  transform: translateY(-2px);
+}
+
+/* ── Bottom Strip: CTAs & Trust Badges ── */
+.sft-light-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 28px;
+  background: #ffffff;
+  border: 1px solid rgba(148, 163, 184, 0.25);
+  border-radius: 20px;
+  padding: 24px 32px;
+  box-shadow: 0 10px 30px rgba(15, 23, 42, 0.05);
+  flex-wrap: wrap;
+}
+
+.sft-light-ctas {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.sft-light-btn-primary {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  background: #0f1c29;
+  color: #ffffff;
+  font-weight: 600;
+  font-size: 0.95rem;
+  padding: 13px 34px;
+  border-radius: 9999px;
+  text-decoration: none;
+  border: 1px solid #0f1c29;
+  box-shadow: 0 6px 18px rgba(15, 28, 41, 0.2);
+  transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.sft-light-btn-primary::before {
+  content: '';
+  position: absolute;
+  inset: -6px;
+  border-radius: 9999px;
+  border: 1px solid rgba(56, 189, 248, 0.55);
+  pointer-events: none;
+  transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.sft-light-btn-primary:hover {
+  background: #172a3e;
+  color: #ffffff;
+  transform: translateY(-2px);
+  box-shadow: 0 10px 24px rgba(15, 28, 41, 0.28);
+}
+
+.sft-light-btn-primary:hover::before {
+  inset: -8px;
+  border-color: rgba(56, 189, 248, 0.85);
+  box-shadow: 0 0 14px rgba(56, 189, 248, 0.3);
+}
+
+.sft-light-btn-secondary {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  background: #ffffff;
+  color: #0f172a;
+  font-weight: 600;
+  font-size: 0.92rem;
+  padding: 13px 28px;
+  border-radius: 9999px;
+  text-decoration: none;
+  border: 1px solid rgba(148, 163, 184, 0.4);
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.05);
+  transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.sft-light-btn-secondary::before {
+  content: '';
+  position: absolute;
+  inset: -6px;
+  border-radius: 9999px;
+  border: 1px solid rgba(148, 163, 184, 0.35);
+  pointer-events: none;
+  transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.sft-light-btn-secondary:hover {
+  background: #f8fafc;
+  border-color: #0284c7;
+  color: #0284c7;
+  transform: translateY(-2px);
+}
+
+.sft-light-btn-secondary:hover::before {
+  inset: -8px;
+  border-color: rgba(2, 132, 199, 0.5);
+}
+
+/* Trust items */
+.sft-light-trust-row {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  flex-wrap: wrap;
+}
+
+.sft-light-trust-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  font-weight: 600;
+  color: #475569;
+}
+
+.sft-light-trust-icon {
+  color: #10b981;
+  flex-shrink: 0;
+}
+
+/* Interactive Toast */
+.sft-toast {
+  position: fixed;
+  bottom: 30px;
+  right: 30px;
+  z-index: 9999;
+  background: #ffffff;
+  border: 1px solid #10b981;
+  border-radius: 14px;
+  padding: 16px 20px;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  box-shadow: 0 20px 40px rgba(15, 23, 42, 0.15);
+  animation: slideUp 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+  color: #0f172a;
+}
+
+@keyframes slideUp {
+  from {
+    transform: translateY(20px);
+    opacity: 0;
+  }
+
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+/* ── Responsive ── */
+@media (max-width: 1024px) {
+  .sft-protocol-board {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+}
+
+@media (max-width: 768px) {
+  .sft-light-subtitle {
+    margin-bottom: 24px;
+  }
+
+  .sft-protocol-board {
+    grid-template-columns: 1fr;
+    gap: 22px;
+  }
+
+  .sft-protocol-row {
+    padding: 16px 16px;
+    gap: 12px;
+    border-radius: 16px;
+  }
+
+  .sft-protocol-title {
+    font-size: 0.95rem;
+    white-space: normal;
+  }
+
+  .sft-protocol-desc {
+    font-size: 0.82rem;
+    line-height: 1.45;
+  }
+
+  .sft-shield-card {
+    padding: 24px 20px;
+    border-radius: 20px;
+  }
+
+  .sft-shield-hud-head {
+    margin-bottom: 18px;
+    padding-bottom: 14px;
+  }
+
+  .sft-shield-action-row {
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .sft-shield-action-btn {
+    width: 100%;
+    padding: 14px;
+    font-size: 13px;
+  }
+
+  .sft-light-footer {
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 20px 18px;
+    border-radius: 18px;
+    gap: 18px;
+  }
+
+  .sft-light-ctas {
+    width: 100%;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .sft-light-btn-primary,
+  .sft-light-btn-secondary {
+    width: 100%;
+    justify-content: center;
+    padding: 13px 20px;
+    font-size: 0.9rem;
+  }
+
+  .sft-light-trust-row {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+    width: 100%;
+  }
+}
+
+@media (max-width: 480px) {
+
+
+  .sft-protocol-num-box {
+    display: none;
+  }
+
+  .sft-protocol-icon-wrap {
+    width: 38px;
+    height: 38px;
+    border-radius: 10px;
+  }
+
+  .sft-protocol-chevron {
+    display: none;
+  }
+
+  .sft-shield-card {
+    padding: 20px 16px;
+    border-radius: 18px;
+  }
+
+  .sft-shield-icon-halo {
+    width: 60px;
+    height: 60px;
+    border-radius: 16px;
+  }
+
+  .sft-shield-title {
+    font-size: 1.25rem;
+  }
+
+  .sft-shield-spec {
+    font-size: 0.85rem;
+  }
+
+  .sft-telemetry-grid {
+    padding: 14px;
+    gap: 8px;
+  }
+
+
+
+  .sft-toast {
+    bottom: 14px;
+    right: 14px;
+    left: 14px;
+    padding: 12px 14px;
+    font-size: 12.5px;
+  }
+}

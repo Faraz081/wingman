@@ -1,0 +1,4718 @@
+/* ==========================================================================
+   WINGMAN — EXTRAORDINARY HIGH-END STEP CONSOLE (PREMIUM OBSIDIAN & SOLAR)
+   ========================================================================== */
+
+.gh-page {
+  position: relative;
+  min-height: 100vh;
+  background-color: #060a12;
+  background-image:
+    radial-gradient(circle 950px at 50% 10%, rgba(18, 38, 58, 0.55) 0%, rgba(9, 20, 32, 0.85) 55%, #050912 100%),
+    linear-gradient(180deg, #070c18 0%, #060a12 50%, #03060a 100%);
+  color: #FFFFFF;
+  font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+  overflow-x: hidden;
+  padding-bottom: 80px;
+}
+
+/* ── Deep Background Ambience & Atmosphere Glows (Matching Dashboard & Footer) ── */
+.gh-mesh-glows {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.gh-glow-mesh-1 {
+  position: absolute;
+  top: -150px;
+  right: 15%;
+  width: 650px;
+  height: 650px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(56, 189, 248, 0.14) 0%, rgba(14, 116, 144, 0.05) 45%, transparent 70%);
+  filter: blur(100px);
+}
+
+.gh-glow-mesh-2 {
+  position: absolute;
+  bottom: -200px;
+  left: 5%;
+  width: 750px;
+  height: 750px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(14, 42, 68, 0.45) 0%, rgba(8, 25, 42, 0.2) 50%, transparent 70%);
+  filter: blur(110px);
+}
+
+.gh-glow-center {
+  position: absolute;
+  bottom: 10%;
+  right: -80px;
+  width: 600px;
+  height: 600px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(2, 132, 199, 0.16) 0%, transparent 70%);
+  filter: blur(110px);
+}
+
+.gh-bg-noise {
+  position: fixed;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.015) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.015) 1px, transparent 1px);
+  background-size: 50px 50px;
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* ── High-End Standalone Top Executive Bar ── */
+.gh-topbar {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  background: rgba(8, 10, 15, 0.82);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+}
+
+.gh-topbar-inner {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 14px 28px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.gh-brand {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  cursor: pointer;
+  user-select: none;
+  transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.2s ease;
+}
+
+.gh-brand:hover {
+  transform: translateY(-1px);
+}
+
+.gh-brand-logo-wrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.3s ease;
+}
+
+.gh-brand:hover .gh-brand-logo-wrap {
+  transform: scale(1.04);
+}
+
+.gh-brand-logo-img {
+  width: auto;
+  height: 42px;
+  object-fit: contain;
+  filter: drop-shadow(0 2px 10px rgba(56, 189, 248, 0.35));
+  transition: filter 0.3s ease, transform 0.3s ease;
+}
+
+.gh-brand:hover .gh-brand-logo-img {
+  filter: drop-shadow(0 4px 18px rgba(56, 189, 248, 0.65));
+  transform: scale(1.04);
+}
+
+.gh-brand-text {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.1;
+  gap: 2px;
+}
+
+.gh-brand-name {
+  font-size: 20px;
+  font-weight: 800;
+  letter-spacing: -0.025em;
+  display: flex;
+  align-items: baseline;
+  font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+}
+
+.gh-brand-wing {
+  color: #ffffff;
+  letter-spacing: -0.02em;
+}
+
+.gh-brand-man {
+  color: #38bdf8;
+  margin-left: 2px;
+  font-weight: 900;
+  text-shadow: 0 0 14px rgba(56, 189, 248, 0.4);
+}
+
+.gh-brand-tagline-text {
+  font-size: 8.5px;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: rgba(160, 179, 198, 0.85);
+  transition: color 0.2s ease;
+}
+
+.gh-brand:hover .gh-brand-tagline-text {
+  color: rgba(255, 255, 255, 0.95);
+}
+
+.gh-topbar-center {
+  display: flex;
+  align-items: center;
+}
+
+.gh-live-radar-pill {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  background: rgba(255, 255, 255, 0.035);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  padding: 6px 16px;
+  border-radius: 999px;
+  font-size: 11.5px;
+  letter-spacing: 0.8px;
+  color: rgba(255, 255, 255, 0.7);
+}
+
+.gh-live-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #22C55E;
+  box-shadow: 0 0 10px #22C55E;
+  animation: ghDotPulse 2s infinite ease-in-out;
+}
+
+@keyframes ghDotPulse {
+
+  0%,
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+
+  50% {
+    opacity: 0.4;
+    transform: scale(0.85);
+  }
+}
+
+.gh-live-radar-pill strong {
+  color: #22C55E;
+}
+
+.gh-topbar-right {
+  display: flex;
+  align-items: center;
+}
+
+.gh-topbar-exit {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  color: rgba(255, 255, 255, 0.75);
+  padding: 8px 16px;
+  border-radius: 10px;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.gh-topbar-exit:hover {
+  background: rgba(255, 71, 26, 0.12);
+  border-color: rgba(255, 71, 26, 0.4);
+  color: #FFFFFF;
+}
+
+/* ── Container Layout ── */
+.gh-container {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 0 24px;
+  position: relative;
+  z-index: 2;
+}
+
+/* ── Hero Header ── */
+.gh-hero-header {
+  text-align: center;
+  padding: 44px 0 32px;
+}
+
+.gh-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: rgba(255, 71, 26, 0.1);
+  border: 1px solid rgba(255, 71, 26, 0.28);
+  color: #ff471a;
+  padding: 6px 16px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 1.4px;
+  margin-bottom: 16px;
+  box-shadow: 0 0 20px rgba(255, 71, 26, 0.2);
+}
+
+.gh-hero-title {
+  font-size: clamp(2.2rem, 3.8vw, 3.2rem);
+  font-weight: 900;
+  color: #FFFFFF;
+  letter-spacing: -0.03em;
+  margin: 0 0 10px 0;
+  text-shadow: 0 4px 25px rgba(0, 0, 0, 0.7);
+}
+
+.gh-hero-subtitle {
+  font-size: 15.5px;
+  color: #fff;
+  margin: 0 auto;
+  max-width: 620px;
+  line-height: 1.6;
+}
+
+/* ── Extraordinary Horizontal Stepper Track ── */
+.gh-stepper-panel {
+  background: rgba(13, 16, 25, 0.75);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 20px;
+  padding: 20px 32px;
+  margin-bottom: 28px;
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  box-shadow: 0 16px 40px -10px rgba(0, 0, 0, 0.5);
+}
+
+.gh-stepper-track {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  position: relative;
+}
+
+.gh-step-node {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  position: relative;
+  z-index: 2;
+  cursor: default;
+}
+
+.gh-step-node.is-completed {
+  cursor: pointer;
+}
+
+.gh-step-node-bubble {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #141824;
+  border: 1.5px solid rgba(255, 255, 255, 0.12);
+  color: rgba(255, 255, 255, 0.5);
+  font-size: 15px;
+  font-weight: 800;
+  position: relative;
+  transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.35);
+}
+
+.gh-node-number {
+  font-family: inherit;
+  letter-spacing: -0.5px;
+}
+
+.gh-step-node.is-active .gh-step-node-bubble {
+  background: linear-gradient(135deg, #FF6F1E 0%, #ff471a 100%);
+  border-color: #ff471a;
+  color: #FFFFFF;
+  box-shadow:
+    0 0 0 6px rgba(255, 71, 26, 0.22),
+    0 0 30px rgba(255, 71, 26, 0.65),
+    inset 0 1px 0 rgba(255, 255, 255, 0.4);
+  transform: scale(1.08);
+}
+
+.gh-bubble-pulse {
+  position: absolute;
+  inset: -6px;
+  border-radius: 50%;
+  border: 1.5px solid rgba(255, 71, 26, 0.5);
+  opacity: 0;
+  transform: scale(0.9);
+  pointer-events: none;
+}
+
+.gh-step-node.is-active .gh-bubble-pulse {
+  animation: ghPulseRing 2.2s infinite ease-out;
+}
+
+@keyframes ghPulseRing {
+  0% {
+    opacity: 0.8;
+    transform: scale(0.95);
+  }
+
+  50% {
+    opacity: 0;
+    transform: scale(1.35);
+  }
+
+  100% {
+    opacity: 0;
+    transform: scale(1.35);
+  }
+}
+
+.gh-step-node.is-completed .gh-step-node-bubble {
+  background: rgba(34, 197, 94, 0.18);
+  border-color: rgba(34, 197, 94, 0.5);
+  color: #4ade80;
+  box-shadow: 0 0 16px rgba(34, 197, 94, 0.3);
+}
+
+.gh-check-icon {
+  stroke-width: 3;
+}
+
+.gh-step-node-meta {
+  display: flex;
+  flex-direction: column;
+}
+
+.gh-node-title {
+  font-size: 14px;
+  font-weight: 700;
+  color: rgba(255, 255, 255, 0.5);
+  transition: color 0.25s ease;
+  white-space: nowrap;
+}
+
+.gh-step-node.is-active .gh-node-title {
+  color: #FFFFFF;
+  font-weight: 800;
+}
+
+.gh-step-node.is-completed .gh-node-title {
+  color: rgba(255, 255, 255, 0.85);
+}
+
+.gh-node-hint {
+  font-size: 11px;
+  color: #fff;
+  text-transform: uppercase;
+  letter-spacing: 0.6px;
+}
+
+.gh-step-node.is-active .gh-node-hint {
+  color: #ff471a;
+  font-weight: 700;
+}
+
+/* Connector Line */
+.gh-node-connector {
+  position: absolute;
+  left: 100%;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 50px;
+  height: 2px;
+  background: rgba(255, 255, 255, 0.08);
+  margin-left: 14px;
+  overflow: hidden;
+  border-radius: 99px;
+  display: none
+}
+
+.gh-connector-beam {
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, #ff471a, #FF6F1E);
+  transform: translateX(-100%);
+  transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.gh-node-connector.is-filled .gh-connector-beam {
+  transform: translateX(0);
+}
+
+/* ── Master Console Stage Card ── */
+.gh-console-card {
+  position: relative;
+  background: #0B0E17;
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  border-radius: 28px;
+  box-shadow:
+    0 32px 80px -15px #ff471a30,
+    0 0 60px -10px rgba(255, 71, 26, 0.15),
+    inset 0 1px 0 rgba(255, 255, 255, 0.08);
+  overflow: hidden;
+}
+
+.gh-card-laser-rim {
+  position: absolute;
+  top: 0;
+  left: 12%;
+  right: 12%;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, #ff471a 50%, transparent);
+  box-shadow: 0 0 20px #ff471a;
+  z-index: 5;
+}
+
+.gh-corner-accent {
+  position: absolute;
+  width: 16px;
+  height: 16px;
+  border: 2px solid rgba(255, 71, 26, 0.4);
+  pointer-events: none;
+  z-index: 4;
+}
+
+.gh-corner-tl {
+  top: 14px;
+  left: 14px;
+  border-right: none;
+  border-bottom: none;
+  border-top-left-radius: 8px;
+}
+
+.gh-corner-br {
+  bottom: 14px;
+  right: 14px;
+  border-left: none;
+  border-top: none;
+  border-bottom-right-radius: 8px;
+}
+
+.gh-card-body {
+  padding: 44px 50px 36px;
+  min-height: 440px;
+}
+
+/* ── View Header Inside Card ── */
+.gh-view-header {
+  margin-bottom: 34px;
+}
+
+.gh-view-number-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: rgba(255, 71, 26, 0.12);
+  border: 1px solid rgba(255, 71, 26, 0.3);
+  color: #ff471a;
+  padding: 4px 12px;
+  border-radius: 6px;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 1px;
+  margin-bottom: 10px;
+}
+
+.gh-view-title {
+  font-size: 26px;
+  font-weight: 800;
+  color: #FFFFFF;
+  margin: 0 0 6px 0;
+  letter-spacing: -0.02em;
+}
+
+.gh-view-desc {
+  font-size: 14.5px;
+  color: rgba(255, 255, 255, 0.65);
+  margin: 0;
+  line-height: 1.55;
+}
+
+/* ── STEP 1: Interactive Matrix Grid ── */
+.gh-grid-matrix {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16px;
+}
+
+.gh-matrix-card {
+  position: relative;
+  background: linear-gradient(160deg, rgba(22, 28, 44, 0.8) 0%, rgba(12, 16, 26, 0.9) 100%);
+  border: 1.5px solid rgba(255, 255, 255, 0.12);
+  border-radius: 18px;
+  padding: 24px 20px 22px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 14px;
+  cursor: pointer;
+  transition: all 0.28s cubic-bezier(0.16, 1, 0.3, 1);
+  user-select: none;
+  overflow: hidden;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.35);
+}
+
+.gh-matrix-corner-tag {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.6px;
+  text-transform: uppercase;
+  color: #fff;
+  background: rgba(255, 255, 255, 0.06);
+  padding: 3px 8px;
+  border-radius: 6px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.gh-matrix-icon-housing {
+  width: 54px;
+  height: 54px;
+  border-radius: 14px;
+  background: #121522;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  color: #FFFFFF;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  transition: all 0.25s ease;
+}
+
+.gh-icon-glow-ring {
+  position: absolute;
+  inset: -1px;
+  border-radius: 14px;
+  border: 1px solid transparent;
+  pointer-events: none;
+}
+
+.gh-matrix-content {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  flex: 1;
+}
+
+.gh-matrix-title {
+  font-size: 16px;
+  font-weight: 800;
+  color: #FFFFFF;
+  margin: 0;
+  letter-spacing: -0.01em;
+}
+
+.gh-matrix-desc {
+  font-size: 12.5px;
+  color: #E2E8F0;
+  margin: 0;
+  line-height: 1.45;
+  font-weight: 500;
+}
+
+.gh-matrix-radio {
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  border: 1.5px solid rgba(255, 255, 255, 0.35);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  align-self: flex-end;
+  margin-top: 4px;
+  transition: all 0.2s ease;
+  background: rgba(255, 255, 255, 0.04);
+}
+
+.gh-radio-inner {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: transparent;
+  transition: all 0.2s ease;
+}
+
+/* Hover State */
+.gh-matrix-card:hover {
+  background: linear-gradient(160deg, rgba(32, 40, 64, 0.9) 0%, rgba(16, 21, 35, 0.98) 100%);
+  border-color: rgba(255, 71, 26, 0.45);
+  transform: translateY(-3px);
+  box-shadow: 0 16px 36px rgba(0, 0, 0, 0.5), 0 0 24px rgba(255, 71, 26, 0.18);
+}
+
+.gh-matrix-card:hover .gh-matrix-icon-housing {
+  background: rgba(255, 71, 26, 0.18);
+  border-color: rgba(255, 71, 26, 0.5);
+  color: #ff471a;
+  transform: scale(1.05);
+}
+
+/* Selected State */
+.gh-matrix-card.is-selected {
+  background: linear-gradient(160deg, rgba(255, 71, 26, 0.2) 0%, rgba(18, 23, 38, 0.98) 75%);
+  border-color: #ff471a;
+  box-shadow:
+    0 0 0 1.5px #ff471a,
+    0 16px 40px rgba(255, 71, 26, 0.35),
+    inset 0 1px 0 rgba(255, 255, 255, 0.25);
+  transform: translateY(-3px);
+}
+
+.gh-matrix-card.is-selected .gh-matrix-corner-tag {
+  background: rgba(255, 71, 26, 0.25);
+  border-color: rgba(255, 71, 26, 0.5);
+  color: #ff5e36;
+  font-weight: 800;
+}
+
+.gh-matrix-card.is-selected .gh-matrix-icon-housing {
+  background: linear-gradient(135deg, #FF6F1E 0%, #ff471a 100%);
+  border-color: #ff471a;
+  color: #FFFFFF;
+  box-shadow: 0 0 22px rgba(255, 71, 26, 0.65);
+}
+
+.gh-matrix-card.is-selected .gh-matrix-title {
+  color: #FFFFFF;
+}
+
+.gh-matrix-card.is-selected .gh-matrix-desc {
+  color: #FFFFFF;
+}
+
+.gh-matrix-card.is-selected .gh-matrix-radio {
+  border-color: #ff471a;
+  background: rgba(255, 71, 26, 0.2);
+}
+
+.gh-matrix-card.is-selected .gh-radio-inner {
+  background: #ff471a;
+  box-shadow: 0 0 8px #ff471a;
+}
+
+/* ── STEP 2: Location Terminal & Radar Simulation ── */
+.gh-location-terminal {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.gh-field-group {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.gh-field-label {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 13.5px;
+  font-weight: 700;
+  color: rgba(255, 255, 255, 0.85);
+}
+
+.gh-field-req {
+  font-size: 11px;
+  color: #ff471a;
+  text-transform: uppercase;
+  letter-spacing: 0.8px;
+}
+
+.gh-input-container {
+  position: relative;
+  display: flex;
+  align-items: center;
+  width: 100%;
+}
+
+.gh-input-glyph {
+  position: absolute;
+  left: 18px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: #ff471a;
+  pointer-events: none;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.gh-cosmic-input {
+  width: 100%;
+  padding: 16px 20px;
+  background: #111420;
+  border: 1.5px solid rgba(255, 255, 255, 0.12);
+  border-radius: 14px;
+  font-size: 15px;
+  color: #FFFFFF;
+  font-family: inherit;
+  outline: none;
+  transition: all 0.25s ease;
+}
+
+.gh-input-container .gh-cosmic-input {
+  padding-left: 52px;
+  padding-right: 125px;
+}
+
+.gh-cosmic-input:focus {
+  border-color: #ff471a;
+  background: #131726;
+  box-shadow: 0 0 0 4px rgba(255, 71, 26, 0.22), 0 0 24px rgba(255, 71, 26, 0.15);
+}
+
+.gh-gps-action-btn {
+  position: absolute;
+  right: 10px;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  background: rgba(255, 71, 26, 0.14);
+  border: 1px solid rgba(255, 71, 26, 0.35);
+  color: #ff471a;
+  padding: 8px 16px;
+  border-radius: 10px;
+  font-size: 12.5px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.gh-gps-action-btn:hover {
+  background: #ff471a;
+  color: #FFFFFF;
+  box-shadow: 0 0 18px rgba(255, 71, 26, 0.5);
+}
+
+.gh-gps-action-btn.is-busy {
+  opacity: 0.7;
+  pointer-events: none;
+}
+
+.gh-chips-bar {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.gh-chips-label {
+  font-size: 12px;
+  font-weight: 700;
+  color: rgba(255, 255, 255, 0.45);
+  text-transform: uppercase;
+  letter-spacing: 0.8px;
+}
+
+.gh-chips-list {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.gh-zone-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  padding: 7px 14px;
+  border-radius: 999px;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: rgba(255, 255, 255, 0.75);
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.gh-zone-chip:hover {
+  background: rgba(255, 71, 26, 0.12);
+  border-color: rgba(255, 71, 26, 0.4);
+  color: #FFFFFF;
+  transform: translateY(-1px);
+}
+
+/* Step 2: Location Terminal Layout (Form on Left, Smartphone on Right) */
+.gh-location-terminal {
+  display: grid;
+  grid-template-columns: 1.15fr 0.85fr;
+  gap: 32px;
+  align-items: center;
+}
+
+.gh-location-form-col {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+/* Full Smartphone Mockup Frame */
+.gh-phone-mockup-wrapper {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  position: relative;
+  padding: 8px 0;
+}
+
+.gh-phone-device {
+  width: 320px;
+  height: 520px;
+  border-radius: 46px;
+  background: #000000;
+  border: 4px solid #2B3347;
+  box-shadow:
+    0 25px 60px -10px rgba(0, 0, 0, 0.85),
+    0 0 40px rgba(255, 71, 26, 0.15),
+    inset 0 0 2px 2px rgba(255, 255, 255, 0.15);
+  position: relative;
+}
+
+/* Physical side buttons */
+.gh-phone-btn-vol-up {
+  position: absolute;
+  left: -7px;
+  top: 90px;
+  width: 4px;
+  height: 32px;
+  background: #2B3347;
+  border-radius: 2px 0 0 2px;
+}
+
+.gh-phone-btn-vol-down {
+  position: absolute;
+  left: -7px;
+  top: 132px;
+  width: 4px;
+  height: 32px;
+  background: #2B3347;
+  border-radius: 2px 0 0 2px;
+}
+
+.gh-phone-btn-power {
+  position: absolute;
+  right: -7px;
+  top: 105px;
+  width: 4px;
+  height: 48px;
+  background: #2B3347;
+  border-radius: 0 2px 2px 0;
+}
+
+/* Phone Screen */
+.gh-phone-screen {
+  width: 100%;
+  height: 100%;
+  border-radius: 40px;
+  overflow: hidden;
+  background: #090C15;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+/* Dynamic Island / Notch */
+.gh-phone-dynamic-island {
+  position: absolute;
+  top: 10px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 90px;
+  height: 22px;
+  background: #000000;
+  border-radius: 20px;
+  z-index: 15;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 10px;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.8);
+}
+
+.gh-island-camera {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #111B2E;
+  border: 1px solid #1E293B;
+}
+
+.gh-island-speaker {
+  width: 32px;
+  height: 3px;
+  border-radius: 3px;
+  background: #1E293B;
+}
+
+/* Status Bar */
+.gh-phone-status-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 14px 20px 4px;
+  font-size: 11px;
+  font-weight: 700;
+  color: #FFFFFF;
+  position: relative;
+  z-index: 10;
+}
+
+.gh-phone-time {
+  letter-spacing: 0.3px;
+}
+
+.gh-phone-status-right {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.gh-phone-signal {
+  display: inline-flex;
+  align-items: flex-end;
+  gap: 1.5px;
+  height: 10px;
+}
+
+.gh-phone-signal .bar {
+  width: 2.5px;
+  background: #FFFFFF;
+  border-radius: 1px;
+}
+
+.gh-phone-signal .bar-1 {
+  height: 3px;
+}
+
+.gh-phone-signal .bar-2 {
+  height: 5px;
+}
+
+.gh-phone-signal .bar-3 {
+  height: 7px;
+}
+
+.gh-phone-signal .bar-4 {
+  height: 10px;
+}
+
+.gh-phone-net {
+  font-size: 10px;
+  font-weight: 800;
+  color: #FFFFFF;
+}
+
+.gh-phone-battery {
+  width: 18px;
+  height: 9px;
+  border: 1px solid #FFFFFF;
+  border-radius: 2.5px;
+  padding: 1px;
+  position: relative;
+}
+
+.gh-phone-battery::after {
+  content: '';
+  position: absolute;
+  right: -3px;
+  top: 2px;
+  width: 2px;
+  height: 3px;
+  background: #FFFFFF;
+  border-radius: 0 1px 1px 0;
+}
+
+.gh-phone-battery-level {
+  display: block;
+  width: 100%;
+  height: 100%;
+  background: #22C55E;
+  border-radius: 1px;
+}
+
+/* Mobile GPS Header */
+.gh-phone-hud-header {
+  padding: 6px 14px 4px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  position: relative;
+  z-index: 10;
+}
+
+.gh-hud-live-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  background: rgba(34, 197, 94, 0.18);
+  border: 1.5px solid rgba(34, 197, 94, 0.55);
+  color: #4ade80;
+  padding: 5px 12px;
+  border-radius: 999px;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.8px;
+  box-shadow: 0 0 16px rgba(34, 197, 94, 0.3);
+  backdrop-filter: blur(8px);
+  width: fit-content;
+}
+
+.gh-hud-live-badge .gh-live-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #22C55E;
+  box-shadow: 0 0 8px #22C55E;
+  animation: ghDotPulse 1.8s infinite ease-in-out;
+}
+
+.gh-hud-live-badge .gh-pulse-icon {
+  color: #22C55E;
+  animation: ghRadarSweep 1.5s infinite linear;
+}
+
+.gh-hud-coords-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  color: #fff;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 9.5px;
+  font-weight: 700;
+  padding: 3px 9px;
+  border-radius: 999px;
+  width: fit-content;
+}
+
+.gh-hud-nav-icon {
+  color: #ff5e36;
+}
+
+/* Canvas & Map */
+.gh-phone-map-canvas {
+  flex: 1;
+  position: relative;
+  overflow: hidden;
+  background:
+    radial-gradient(circle at 50% 50%, rgba(34, 197, 94, 0.08) 0%, transparent 70%),
+    linear-gradient(180deg, #0A0D18 0%, #06080F 100%);
+  min-height: 240px;
+}
+
+.gh-map-scanline {
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(34, 197, 94, 0.035) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(34, 197, 94, 0.035) 1px, transparent 1px);
+  background-size: 24px 24px;
+  pointer-events: none;
+}
+
+.gh-map-road {
+  position: absolute;
+  background: rgba(255, 255, 255, 0.06);
+}
+
+.gh-road-1 {
+  width: 100%;
+  height: 5px;
+  top: 35%;
+  transform: rotate(-15deg);
+}
+
+.gh-road-2 {
+  width: 5px;
+  height: 100%;
+  left: 35%;
+  transform: rotate(10deg);
+}
+
+.gh-road-highway {
+  width: 100%;
+  height: 8px;
+  top: 65%;
+  transform: rotate(20deg);
+  background: rgba(255, 71, 26, 0.14);
+  border-top: 1px dashed rgba(255, 71, 26, 0.35);
+  border-bottom: 1px dashed rgba(255, 71, 26, 0.35);
+}
+
+/* Center Pin & Radar Beacons */
+.gh-map-pin-center {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  z-index: 5;
+}
+
+.gh-pin-beacon {
+  position: absolute;
+  width: 70px;
+  height: 70px;
+  border-radius: 50%;
+  background: rgba(255, 71, 26, 0.22);
+  border: 1px solid rgba(255, 71, 26, 0.45);
+  animation: ghBeaconPulse 2.2s infinite ease-out;
+}
+
+.gh-pin-beacon-2 {
+  animation-delay: 1.1s;
+}
+
+.gh-pin-icon-wrap {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #FF6F1E 0%, #ff471a 100%);
+  color: #FFFFFF;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 0 20px rgba(255, 71, 26, 0.85), 0 4px 10px rgba(0, 0, 0, 0.5);
+  position: relative;
+  z-index: 2;
+}
+
+.gh-pin-tooltip {
+  margin-top: 6px;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  background: rgba(12, 16, 26, 0.92);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  padding: 3px 10px;
+  border-radius: 7px;
+  font-size: 10.5px;
+  font-weight: 700;
+  color: #FFFFFF;
+  white-space: nowrap;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.5);
+  backdrop-filter: blur(8px);
+}
+
+.gh-pin-live-pulse {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: #ff471a;
+  box-shadow: 0 0 6px #ff471a;
+}
+
+/* Bottom Card on Phone Screen */
+.gh-phone-bottom-card {
+  margin: 6px 10px 8px;
+  padding: 9px 12px;
+  background: rgba(14, 18, 30, 0.94);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  border-radius: 12px;
+  backdrop-filter: blur(12px);
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.6);
+  position: relative;
+  z-index: 10;
+}
+
+.gh-phone-bottom-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 3px;
+}
+
+.gh-phone-patrol-info {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 11px;
+  color: #FFFFFF;
+  font-weight: 700;
+}
+
+.gh-patrol-radar-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #22C55E;
+  box-shadow: 0 0 6px #22C55E;
+}
+
+.gh-phone-eta-pill {
+  font-size: 10.5px;
+  font-weight: 800;
+  color: #ff5e36;
+  background: rgba(255, 71, 26, 0.15);
+  border: 1px solid rgba(255, 71, 26, 0.35);
+  padding: 2px 7px;
+  border-radius: 5px;
+}
+
+.gh-phone-accuracy-note {
+  font-size: 9.5px;
+  color: #4ade80;
+  font-weight: 600;
+}
+
+/* Home Indicator Bar */
+.gh-phone-home-indicator {
+  width: 90px;
+  height: 4px;
+  background: rgba(255, 255, 255, 0.65);
+  border-radius: 99px;
+  margin: 0 auto 6px;
+  position: relative;
+  z-index: 15;
+}
+
+@media (max-width: 900px) {
+  .gh-location-terminal {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+}
+
+/* ── STEP 3: Vehicle Specs Form ── */
+.gh-vehicle-form {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.gh-dual-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+}
+
+.gh-triple-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 20px;
+}
+
+.gh-verified-hardware-strip {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  background: linear-gradient(160deg, rgba(28, 35, 56, 0.94) 0%, rgba(15, 19, 32, 0.96) 100%);
+  border: 1.5px solid rgba(34, 197, 94, 0.35);
+  border-radius: 16px;
+  padding: 18px 24px;
+  margin-top: 8px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4);
+}
+
+.gh-verified-shield {
+  color: #22C55E;
+  flex-shrink: 0;
+}
+
+.gh-verified-hardware-strip strong {
+  display: block;
+  font-size: 15px;
+  font-weight: 800;
+  color: #FFFFFF;
+  margin-bottom: 3px;
+}
+
+.gh-verified-hardware-strip p {
+  margin: 0;
+  font-size: 13.5px;
+  font-weight: 500;
+  color: #FFFFFF;
+  line-height: 1.45;
+}
+
+/* ── STEP 4: SERVICE DETAILS (HARMONIZED WITH OTHER STEPS) ── */
+.gh-details-layout {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.gh-spare-grid-matrix {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+}
+
+/* Section 2: Affected Tire Chips */
+.gh-tire-chips-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.gh-tire-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1.5px solid rgba(255, 255, 255, 0.12);
+  border-radius: 12px;
+  padding: 11px 20px;
+  font-size: 13.5px;
+  font-weight: 600;
+  color: #FFFFFF;
+  cursor: pointer;
+  transition: all 0.22s ease;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.35);
+}
+
+.gh-tire-chip:hover {
+  background: rgba(255, 71, 26, 0.12);
+  border-color: rgba(255, 71, 26, 0.45);
+  color: #FFFFFF;
+  transform: translateY(-2px);
+  box-shadow: 0 6px 18px rgba(255, 71, 26, 0.25);
+}
+
+.gh-tire-chip.is-selected {
+  background: linear-gradient(135deg, rgba(255, 71, 26, 0.22) 0%, rgba(18, 23, 38, 0.95) 100%);
+  border-color: #ff471a;
+  color: #FFFFFF;
+  font-weight: 800;
+  box-shadow:
+    0 0 0 1.5px #ff471a,
+    0 8px 24px rgba(255, 71, 26, 0.35);
+}
+
+.gh-tire-check-mark {
+  color: #ff5e36;
+  stroke-width: 3.2;
+}
+
+.gh-tire-chip-icon {
+  color: rgba(255, 255, 255, 0.45);
+}
+
+/* Section 3: Cosmic Textarea (Matching Step 2 and 3 Cosmic Inputs) */
+.gh-cosmic-textarea {
+  padding: 16px 20px !important;
+  resize: vertical;
+  min-height: 84px;
+  line-height: 1.55;
+}
+
+/* Section 4: Photo Dropzone */
+.gh-photo-dropzone {
+  border: 1.5px dashed rgba(255, 255, 255, 0.2);
+  background: rgba(255, 255, 255, 0.025);
+  border-radius: 16px;
+  padding: 26px 24px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 18px;
+  cursor: pointer;
+  transition: all 0.25s ease;
+  text-align: left;
+}
+
+.gh-photo-dropzone:hover {
+  border-color: #ff471a;
+  background: rgba(255, 71, 26, 0.06);
+  box-shadow: 0 0 24px rgba(255, 71, 26, 0.15);
+}
+
+.gh-photo-camera-icon {
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  background: rgba(255, 71, 26, 0.15);
+  border: 1.5px solid rgba(255, 71, 26, 0.4);
+  color: #ff5e36;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  box-shadow: 0 4px 16px rgba(255, 71, 26, 0.25);
+}
+
+.gh-photo-info {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.gh-photo-prompt {
+  font-size: 14.5px;
+  font-weight: 700;
+  color: #FFFFFF;
+  margin: 0;
+}
+
+.gh-photo-formats {
+  font-size: 12px;
+  color: rgba(255, 255, 255, 0.55);
+  font-weight: 500;
+}
+
+/* ── STEP 5: Review Dossier & Stats ── */
+.gh-review-cockpit {
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+}
+
+.gh-dossier-card {
+  background: #111522;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 20px;
+  padding: 24px 28px;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08);
+}
+
+.gh-dossier-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  padding-bottom: 14px;
+  margin-bottom: 18px;
+}
+
+.gh-dossier-tag {
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 1.2px;
+  color: rgba(255, 255, 255, 0.5);
+}
+
+.gh-dossier-status {
+  font-size: 11px;
+  font-weight: 800;
+  color: #22C55E;
+  background: rgba(34, 197, 94, 0.12);
+  border: 1px solid rgba(34, 197, 94, 0.3);
+  padding: 3px 10px;
+  border-radius: 99px;
+  letter-spacing: 0.8px;
+}
+
+.gh-dossier-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 18px;
+}
+
+.gh-dossier-cell {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.gh-cell-k {
+  font-size: 12px;
+  color: rgba(255, 255, 255, 0.45);
+  text-transform: uppercase;
+  letter-spacing: 0.8px;
+  font-weight: 700;
+}
+
+.gh-cell-v {
+  font-size: 15px;
+  font-weight: 700;
+  color: #FFFFFF;
+}
+
+.gh-cell-v-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: rgba(255, 71, 26, 0.15);
+  border: 1px solid rgba(255, 71, 26, 0.35);
+  color: #ff471a;
+  padding: 6px 14px;
+  border-radius: 8px;
+  width: fit-content;
+  font-size: 14px;
+}
+
+.gh-stats-cluster {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 16px;
+}
+
+.gh-stat-box {
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 16px;
+  padding: 18px;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.gh-stat-icon-wrap {
+  width: 42px;
+  height: 42px;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.06);
+  color: rgba(255, 255, 255, 0.85);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.gh-stat-icon-wrap.glow-orange {
+  background: rgba(255, 71, 26, 0.15);
+  color: #ff471a;
+  box-shadow: 0 0 16px rgba(255, 71, 26, 0.35);
+}
+
+.gh-stat-val {
+  font-size: 16px;
+  font-weight: 900;
+  color: #FFFFFF;
+}
+
+.gh-stat-lbl {
+  font-size: 11.5px;
+  color: rgba(255, 255, 255, 0.5);
+}
+
+/* ── Bottom Master Console Footer ── */
+.gh-console-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 24px 50px 34px;
+  border-top: 1px solid rgba(255, 255, 255, 0.07);
+  background: rgba(11, 14, 23, 0.95);
+}
+
+.gh-nav-back-btn {
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  color: rgba(255, 255, 255, 0.8);
+  padding: 14px 28px;
+  border-radius: 12px;
+  font-size: 14.5px;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+  transition: all 0.22s ease;
+}
+
+.gh-nav-back-btn:hover {
+  background: rgba(255, 255, 255, 0.1);
+  color: #FFFFFF;
+  border-color: rgba(255, 255, 255, 0.25);
+  transform: translateX(-2px);
+}
+
+.gh-step-tracker-label {
+  font-size: 12px;
+  letter-spacing: 1px;
+  color: rgba(255, 255, 255, 0.4);
+}
+
+.gh-step-tracker-label strong {
+  color: #ff471a;
+  margin-left: 4px;
+}
+
+.gh-nav-next-btn {
+  background: linear-gradient(135deg, #FF6F1E 0%, #ff471a 100%);
+  border: none;
+  color: #FFFFFF;
+  padding: 15px 36px;
+  border-radius: 12px;
+  font-size: 15px;
+  font-weight: 800;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  cursor: pointer;
+  box-shadow: 0 10px 32px rgba(255, 71, 26, 0.4), inset 0 1px 0 rgba(255, 255, 255, 0.35);
+  transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.gh-nav-next-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 14px 40px rgba(255, 71, 26, 0.6), inset 0 1px 0 rgba(255, 255, 255, 0.5);
+  filter: brightness(1.08);
+}
+
+.gh-nav-next-btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+  transform: none;
+}
+
+/* ── Success Screen ── */
+.gh-success-card {
+  max-width: 650px;
+  margin: 60px auto 0;
+  background: #0B0E17;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 28px;
+  padding: 56px 48px;
+  text-align: center;
+  position: relative;
+  box-shadow: 0 32px 80px rgba(0, 0, 0, 0.9), 0 0 60px rgba(255, 71, 26, 0.2);
+}
+
+.gh-success-radar {
+  position: relative;
+  width: 100px;
+  height: 100px;
+  margin: 0 auto 28px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.gh-radar-ring {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  border: 1.5px solid rgba(34, 197, 94, 0.4);
+  animation: ghRadarGrow 2.5s infinite ease-out;
+}
+
+.gh-ring-2 {
+  animation-delay: 1.25s;
+}
+
+@keyframes ghRadarGrow {
+  0% {
+    transform: scale(0.6);
+    opacity: 1;
+  }
+
+  100% {
+    transform: scale(1.6);
+    opacity: 0;
+  }
+}
+
+.gh-success-icon-wrap {
+  width: 72px;
+  height: 72px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #22C55E 0%, #16a34a 100%);
+  color: #FFFFFF;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 0 32px rgba(34, 197, 94, 0.6);
+  position: relative;
+  z-index: 2;
+}
+
+.gh-success-badge {
+  display: inline-block;
+  background: rgba(34, 197, 94, 0.12);
+  border: 1px solid rgba(34, 197, 94, 0.3);
+  color: #4ade80;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 1.5px;
+  padding: 5px 16px;
+  border-radius: 999px;
+  margin-bottom: 14px;
+}
+
+.gh-success-title {
+  font-size: 30px;
+  font-weight: 900;
+  color: #FFFFFF;
+  margin: 0 0 10px 0;
+  letter-spacing: -0.02em;
+}
+
+.gh-success-desc {
+  font-size: 15px;
+  color: rgba(255, 255, 255, 0.7);
+  line-height: 1.6;
+  margin: 0 0 30px 0;
+}
+
+.gh-highlight-orange {
+  color: #ff471a;
+  font-weight: 800;
+}
+
+.gh-success-summary-box {
+  background: rgba(255, 255, 255, 0.035);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 16px;
+  padding: 20px 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-bottom: 34px;
+  text-align: left;
+}
+
+.gh-success-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 13.5px;
+}
+
+.gh-success-row span {
+  color: rgba(255, 255, 255, 0.5);
+}
+
+.gh-success-row strong {
+  color: #FFFFFF;
+}
+
+.gh-glow-cta {
+  width: 100%;
+  justify-content: center;
+}
+
+/* ── Responsive Adaptations ── */
+@media (max-width: 1024px) {
+  .gh-grid-matrix {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .gh-stepper-panel {
+    overflow-x: auto;
+  }
+
+  .gh-stepper-track {
+    min-width: 720px;
+  }
+}
+
+@media (max-width: 860px) {
+  .gh-spare-grid-matrix {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 768px) {
+  .gh-topbar-center {
+    display: none;
+  }
+
+  .gh-card-body {
+    padding: 28px 20px;
+  }
+
+  .gh-console-footer {
+    padding: 20px;
+    flex-direction: column-reverse;
+    gap: 16px;
+  }
+
+  .gh-nav-next-btn,
+  .gh-nav-back-btn {
+    width: 100%;
+    justify-content: center;
+  }
+
+  .gh-dual-row,
+  .gh-triple-row,
+  .gh-urgency-selector,
+  .gh-dossier-grid,
+  .gh-stats-cluster {
+    grid-template-columns: 1fr;
+  }
+
+  .gh-grid-matrix,
+  .gh-spare-grid-matrix {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ═══════════════════════════════════════════════════════════════════════
+   STEP 5: LIVE COMPETING QUOTES (REAL-TIME AUCTION)
+   ═══════════════════════════════════════════════════════════════════════ */
+
+.gh-quotes-step-view {
+  display: flex;
+  flex-direction: column;
+}
+
+.gh-quotes-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 22px;
+  gap: 16px;
+}
+
+.gh-quotes-title {
+  font-size: 24px;
+  font-weight: 800;
+  color: #FFFFFF;
+  letter-spacing: -0.02em;
+  margin: 0;
+}
+
+.gh-auction-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  color: #60a5fa;
+  font-size: 13px;
+  font-weight: 700;
+  background: rgba(59, 130, 246, 0.1);
+  border: 1px solid rgba(59, 130, 246, 0.25);
+  padding: 6px 14px;
+  border-radius: 999px;
+  box-shadow: 0 0 16px rgba(59, 130, 246, 0.15);
+}
+
+.gh-spin-slow {
+  animation: ghSpinSlow 6s linear infinite;
+}
+
+@keyframes ghSpinSlow {
+  from {
+    transform: rotate(0deg);
+  }
+
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* ── Quotes List ── */
+.gh-quotes-container {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  margin-bottom: 26px;
+}
+
+.gh-quote-card {
+  position: relative;
+  background: #0B0F19;
+  border: 1px solid rgba(255, 255, 255, 0.11);
+  border-radius: 18px;
+  padding: 24px 28px;
+  transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.05);
+  overflow: hidden;
+}
+
+.gh-quote-card:hover {
+  border-color: rgba(255, 255, 255, 0.22);
+  box-shadow: 0 16px 45px rgba(0, 0, 0, 0.7), 0 0 30px rgba(29, 104, 254, 0.12);
+  transform: translateY(-2px);
+}
+
+/* Corner Floating Badges */
+.gh-quote-corner-badge {
+  position: absolute;
+  top: 0;
+  right: 0;
+  padding: 6px 18px;
+  border-radius: 0 17px 0 14px;
+  font-size: 12px;
+  font-weight: 800;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  letter-spacing: 0.3px;
+  z-index: 2;
+}
+
+.gh-quote-corner-badge.is-best-value {
+  background: #00966D;
+  color: #FFFFFF;
+  box-shadow: 0 4px 16px rgba(0, 150, 109, 0.45);
+}
+
+.gh-quote-corner-badge.is-fastest {
+  background: #1D68FE;
+  color: #FFFFFF;
+  box-shadow: 0 4px 16px rgba(29, 104, 254, 0.45);
+}
+
+/* Card Main 4-Column Layout */
+.gh-quote-card-main {
+  display: grid;
+  grid-template-columns: 2.2fr 1.6fr 1.25fr 1.95fr;
+  gap: 20px;
+  align-items: center;
+}
+
+/* Column 1: Mechanic Identity */
+.gh-quote-provider-col {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.gh-quote-avatar-wrapper {
+  position: relative;
+  width: 62px;
+  height: 62px;
+  flex-shrink: 0;
+}
+
+.gh-quote-avatar {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 2px solid rgba(255, 255, 255, 0.15);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.5);
+}
+
+.gh-quote-provider-info {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.gh-quote-provider-name-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.gh-quote-provider-name {
+  font-size: 17px;
+  font-weight: 800;
+  color: #FFFFFF;
+  margin: 0;
+  letter-spacing: -0.01em;
+}
+
+.gh-blue-check-badge {
+  display: inline-flex;
+  align-items: center;
+}
+
+.gh-blue-check {
+  color: #38bdf8;
+}
+
+.gh-quote-rating-row {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 12.5px;
+}
+
+.gh-star-icon {
+  flex-shrink: 0;
+}
+
+.gh-rating-num {
+  font-weight: 800;
+  color: #FFFFFF;
+}
+
+.gh-jobs-count {
+  color: #94A3B8;
+  font-weight: 500;
+}
+
+.gh-quote-equipment-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  color: #fff;
+  margin-top: 2px;
+}
+
+.gh-equip-icon {
+  color: #94A3B8;
+  flex-shrink: 0;
+}
+
+/* Column 2: Dispatched Unit & Arrival */
+.gh-quote-unit-col {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  border-left: 1px solid rgba(255, 255, 255, 0.08);
+  padding-left: 20px;
+}
+
+.gh-quote-sublabel {
+  font-size: 11.5px;
+  font-weight: 600;
+  color: #94A3B8;
+  display: block;
+}
+
+.gh-unit-name {
+  font-size: 14.5px;
+  font-weight: 800;
+  color: #FFFFFF;
+}
+
+.gh-eta-section {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.gh-arrival-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 3px 9px;
+  border-radius: 6px;
+  font-size: 11.5px;
+  font-weight: 800;
+  width: fit-content;
+}
+
+.gh-arrival-pill.is-warning {
+  background: rgba(34, 197, 94, 0.15);
+  color: #4ade80;
+  border: 1px solid rgba(34, 197, 94, 0.35);
+}
+
+.gh-arrival-triangle {
+  font-size: 10px;
+  color: #4ade80;
+}
+
+.gh-arrival-pill.is-fast {
+  background: rgba(59, 130, 246, 0.15);
+  color: #60a5fa;
+  border: 1px solid rgba(59, 130, 246, 0.35);
+}
+
+.gh-arrival-pill.is-normal {
+  background: rgba(255, 255, 255, 0.08);
+  color: #fff;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+}
+
+/* Column 3: Guaranteed Fixed Bid */
+.gh-quote-bid-col {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  border-left: 1px solid rgba(255, 255, 255, 0.08);
+  padding-left: 20px;
+  text-align: right;
+}
+
+.gh-bid-labels {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  margin-bottom: 2px;
+}
+
+.gh-bid-labels .gh-quote-sublabel {
+  line-height: 1.25;
+}
+
+.gh-price-display {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 0;
+}
+
+.gh-currency {
+  font-size: 13.5px;
+  font-weight: 800;
+  color: #94A3B8;
+  line-height: 1;
+}
+
+.gh-amount {
+  font-size: 26px;
+  font-weight: 900;
+  color: #FFFFFF;
+  line-height: 1.1;
+  letter-spacing: -0.5px;
+}
+
+/* Column 4: Actions */
+.gh-quote-actions-col {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 10px;
+}
+
+.gh-quote-counter-btn {
+  background: rgba(255, 255, 255, 0.05);
+  border: 1.5px solid rgba(255, 255, 255, 0.2);
+  color: #FFFFFF;
+  font-size: 13.5px;
+  font-weight: 700;
+  padding: 10px 18px;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  white-space: nowrap;
+}
+
+.gh-quote-counter-btn:hover {
+  background: rgba(255, 255, 255, 0.12);
+  border-color: rgba(255, 255, 255, 0.4);
+  transform: translateY(-1px);
+}
+
+.gh-quote-accept-btn {
+  background: linear-gradient(135deg, #FF6F1E 0%, #ff471a 100%);
+  border: none;
+  color: #FFFFFF;
+  font-size: 14px;
+  font-weight: 800;
+  padding: 12px 22px;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: all 0.22s cubic-bezier(0.16, 1, 0.3, 1);
+  box-shadow: 0 4px 18px rgba(255, 71, 26, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.3);
+  white-space: nowrap;
+}
+
+.gh-quote-accept-btn:hover {
+  background: linear-gradient(135deg, #FF7D33 0%, #ff5722 100%);
+  box-shadow: 0 6px 24px rgba(255, 71, 26, 0.65), inset 0 1px 0 rgba(255, 255, 255, 0.45);
+  transform: translateY(-1px);
+  filter: brightness(1.06);
+}
+
+.gh-quote-accept-btn:disabled {
+  opacity: 0.65;
+  cursor: not-allowed;
+  transform: none;
+}
+
+/* ── Counter Offer Drawer ── */
+.gh-counter-drawer {
+  margin-top: 16px;
+  padding-top: 16px;
+  border-top: 1px dashed rgba(255, 255, 255, 0.12);
+  overflow: hidden;
+}
+
+.gh-counter-drawer-inner {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  flex-wrap: wrap;
+  background: rgba(0, 0, 0, 0.35);
+  padding: 14px 18px;
+  border-radius: 12px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.gh-counter-label-group {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.gh-counter-prompt {
+  font-size: 13px;
+  font-weight: 700;
+  color: #FFFFFF;
+}
+
+.gh-counter-hint {
+  font-size: 11.5px;
+  color: #94A3B8;
+}
+
+.gh-counter-inputs {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.gh-counter-price-box {
+  display: flex;
+  align-items: center;
+  background: #090C15;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 8px;
+  padding: 6px 10px;
+  gap: 6px;
+}
+
+.gh-counter-cur {
+  font-size: 12px;
+  font-weight: 700;
+  color: #94A3B8;
+}
+
+.gh-counter-input {
+  background: transparent;
+  border: none;
+  color: #FFFFFF;
+  font-size: 15px;
+  font-weight: 800;
+  width: 80px;
+  outline: none;
+}
+
+.gh-counter-quick-chips {
+  display: flex;
+  gap: 6px;
+}
+
+.gh-quick-counter-chip {
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  color: #fff;
+  font-size: 11.5px;
+  font-weight: 700;
+  padding: 5px 9px;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.gh-quick-counter-chip:hover {
+  background: rgba(255, 71, 26, 0.15);
+  border-color: rgba(255, 71, 26, 0.4);
+  color: #FFFFFF;
+}
+
+.gh-send-counter-btn {
+  background: linear-gradient(135deg, #FF6F1E 0%, #ff471a 100%);
+  border: none;
+  color: #FFFFFF;
+  font-size: 12.5px;
+  font-weight: 800;
+  padding: 8px 14px;
+  border-radius: 8px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  cursor: pointer;
+  box-shadow: 0 2px 10px rgba(255, 71, 26, 0.35);
+  transition: all 0.2s;
+}
+
+.gh-send-counter-btn:hover {
+  filter: brightness(1.1);
+  transform: translateY(-1px);
+}
+
+.gh-cancel-counter-btn {
+  background: rgba(255, 255, 255, 0.08);
+  border: none;
+  color: #94A3B8;
+  border-radius: 8px;
+  width: 30px;
+  height: 30px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+
+.gh-cancel-counter-btn:hover {
+  background: rgba(255, 255, 255, 0.15);
+  color: #FFFFFF;
+}
+
+/* ── Trust & Reassurance Badges Strip ── */
+.gh-quotes-trust-strip {
+  background: rgba(14, 20, 34, 0.85);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 14px;
+  padding: 16px 24px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 24px;
+  margin-top: 10px;
+  margin-bottom: 24px;
+  backdrop-filter: blur(10px);
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+  flex-wrap: wrap;
+}
+
+.gh-trust-point {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13.5px;
+  font-weight: 700;
+  color: #FFFFFF;
+}
+
+.gh-trust-icon-green {
+  color: #34d399;
+}
+
+.gh-trust-icon-blue {
+  color: #38bdf8;
+}
+
+.gh-trust-icon-orange {
+  color: #fb923c;
+}
+
+.gh-trust-dot {
+  color: rgba(255, 255, 255, 0.25);
+  font-size: 14px;
+}
+
+/* ── Bottom Bar: Cancel & Emergency Helpline ── */
+.gh-quotes-bottom-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12px 0 6px;
+}
+
+.gh-quotes-cancel-request-btn {
+  background: transparent;
+  border: none;
+  color: rgba(255, 255, 255, 0.65);
+  font-size: 14px;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  padding: 8px 12px;
+}
+
+.gh-quotes-cancel-request-btn:hover {
+  color: #ff5e36;
+  transform: translateX(-2px);
+}
+
+.gh-quotes-helpline-pill {
+  background: rgba(59, 130, 246, 0.12);
+  border: 1px solid rgba(59, 130, 246, 0.3);
+  color: #FFFFFF;
+  font-size: 13.5px;
+  font-weight: 600;
+  padding: 9px 18px;
+  border-radius: 999px;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  box-shadow: 0 2px 14px rgba(59, 130, 246, 0.15);
+}
+
+.gh-quotes-helpline-pill strong {
+  color: #60a5fa;
+  font-weight: 800;
+  letter-spacing: 0.5px;
+}
+
+.gh-helpline-icon {
+  color: #60a5fa;
+}
+
+/* ── Responsive Adaptations for Live Quotes ── */
+@media (max-width: 960px) {
+  .gh-quote-card-main {
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+  }
+
+  .gh-quote-provider-col {
+    grid-column: 1 / -1;
+  }
+
+  .gh-quote-actions-col {
+    grid-column: 1 / -1;
+    justify-content: stretch;
+  }
+
+  .gh-quote-accept-btn {
+    flex: 1;
+    text-align: center;
+  }
+
+  .gh-quote-counter-btn {
+    flex: 0 0 auto;
+  }
+}
+
+@media (max-width: 680px) {
+  .gh-quote-card-main {
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+
+  .gh-quote-unit-col,
+  .gh-quote-bid-col {
+    border-left: none;
+    padding-left: 0;
+    align-items: flex-start;
+  }
+
+  .gh-price-display {
+    align-items: flex-start;
+  }
+
+  .gh-bid-labels {
+    align-items: flex-start;
+  }
+
+  .gh-quotes-trust-strip {
+    flex-direction: column;
+    gap: 12px;
+    align-items: flex-start;
+    padding: 16px 20px;
+  }
+
+  .gh-trust-dot {
+    display: none;
+  }
+
+  .gh-quotes-bottom-bar {
+    flex-direction: column-reverse;
+    gap: 14px;
+    align-items: stretch;
+    text-align: center;
+  }
+
+  .gh-quotes-helpline-pill {
+    justify-content: center;
+  }
+}
+
+/* ═══════════════════════════════════════════════════════════════════════
+   LIVE TRACKING COMMAND CENTER (POST-ACCEPTANCE STATE)
+   ═══════════════════════════════════════════════════════════════════════ */
+
+.gh-tracking-page {
+  min-height: 100vh;
+}
+
+.gh-tracking-grid {
+  display: grid;
+  grid-template-columns: 310px 1fr 310px;
+  gap: 24px;
+  align-items: start;
+}
+
+.gh-track-col-left,
+.gh-track-col-right {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+/* Base Tracking Glass Card */
+.gh-track-card {
+  background: #0B0E17;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 18px;
+  padding: 22px;
+  box-shadow: 0 14px 40px rgba(0, 0, 0, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.05);
+  position: relative;
+}
+
+.gh-track-card-eyebrow {
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 1px;
+  color: #94A3B8;
+  display: block;
+  margin-bottom: 14px;
+  text-transform: uppercase;
+}
+
+/* ── Left Column: Mechanic Info Card ── */
+.gh-mechanic-profile-row {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 16px;
+}
+
+.gh-track-avatar-wrap {
+  width: 58px;
+  height: 58px;
+  border-radius: 50%;
+  overflow: hidden;
+  border: 2px solid rgba(255, 255, 255, 0.15);
+  flex-shrink: 0;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.4);
+}
+
+.gh-track-avatar-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.gh-track-profile-details {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.gh-track-mech-name {
+  font-size: 17.5px;
+  font-weight: 800;
+  color: #FFFFFF;
+  margin: 0;
+}
+
+.gh-track-rating-row {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 12.5px;
+}
+
+.gh-track-rating-row strong {
+  color: #FFFFFF;
+  font-weight: 800;
+}
+
+.gh-track-rating-row span {
+  color: #94A3B8;
+}
+
+.gh-verified-provider-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  background: rgba(34, 197, 94, 0.12);
+  border: 1px solid rgba(34, 197, 94, 0.35);
+  color: #4ade80;
+  padding: 2.5px 8px;
+  border-radius: 6px;
+  font-size: 11px;
+  font-weight: 700;
+  width: fit-content;
+  margin-top: 2px;
+}
+
+/* Vehicle Badge Strip */
+.gh-vehicle-badge-strip {
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 12px;
+  padding: 10px 14px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.gh-vehicle-badge-icon {
+  width: 34px;
+  height: 34px;
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.06);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #94A3B8;
+  flex-shrink: 0;
+}
+
+.gh-vehicle-badge-text {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.gh-vehicle-name-model {
+  font-size: 13px;
+  font-weight: 700;
+  color: #FFFFFF;
+}
+
+.gh-vehicle-plate-pill {
+  font-size: 11px;
+  font-family: ui-monospace, monospace;
+  font-weight: 800;
+  color: #ff7d54;
+  background: rgba(255, 71, 26, 0.12);
+  border: 1px solid rgba(255, 71, 26, 0.25);
+  padding: 1px 7px;
+  border-radius: 4px;
+  width: fit-content;
+  letter-spacing: 0.5px;
+}
+
+/* Micro Action Buttons (Call / Chat / Share) */
+.gh-mech-micro-actions {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+}
+
+.gh-micro-btn {
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  color: #fff;
+  padding: 8px 10px;
+  border-radius: 8px;
+  font-size: 12.5px;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  cursor: pointer;
+  text-decoration: none;
+  transition: all 0.2s ease;
+}
+
+.gh-micro-btn:hover {
+  background: rgba(255, 71, 26, 0.12);
+  border-color: rgba(255, 71, 26, 0.35);
+  color: #FFFFFF;
+  transform: translateY(-1px);
+}
+
+/* ── Job Status Timeline Card ── */
+.gh-job-status-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+}
+
+.gh-job-status-title {
+  font-size: 17px;
+  font-weight: 800;
+  color: #FFFFFF;
+  margin: 0;
+}
+
+.gh-job-eta-badge {
+  background: rgba(255, 71, 26, 0.15);
+  border: 1px solid rgba(255, 71, 26, 0.35);
+  color: #ff7d54;
+  padding: 4px 12px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 800;
+  box-shadow: 0 0 12px rgba(255, 71, 26, 0.2);
+}
+
+.gh-timeline-list {
+  display: flex;
+  flex-direction: column;
+}
+
+.gh-timeline-item {
+  display: flex;
+  gap: 14px;
+  position: relative;
+}
+
+.gh-timeline-indicator {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 18px;
+  flex-shrink: 0;
+}
+
+.gh-timeline-icon-done {
+  color: #22C55E;
+  flex-shrink: 0;
+}
+
+.gh-timeline-radio-active {
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  border: 3px solid #ff471a;
+  background: #0B0E17;
+  box-shadow: 0 0 12px rgba(255, 71, 26, 0.9);
+  flex-shrink: 0;
+  animation: ghDotPulse 2s infinite ease-in-out;
+}
+
+.gh-timeline-circle-pending {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  border: 1.5px solid rgba(255, 255, 255, 0.2);
+  background: transparent;
+  flex-shrink: 0;
+}
+
+.gh-timeline-line {
+  width: 2px;
+  flex: 1;
+  min-height: 24px;
+  background: rgba(255, 255, 255, 0.1);
+  margin: 4px 0;
+}
+
+.gh-timeline-line.is-done {
+  background: #22C55E;
+}
+
+.gh-timeline-content {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  flex: 1;
+  padding-bottom: 22px;
+  font-size: 13.5px;
+  font-weight: 600;
+  color: #94A3B8;
+}
+
+.gh-text-active {
+  color: #ff5e36 !important;
+  font-weight: 800;
+}
+
+/* ── Center Column: Live Map Card ── */
+.gh-live-map-card {
+  height: 600px;
+  padding: 0;
+  overflow: hidden;
+  position: relative;
+  border-radius: 20px;
+  border: 1.5px solid rgba(255, 255, 255, 0.12);
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.7), inset 0 0 40px rgba(0, 0, 0, 0.8);
+}
+
+.gh-map-terrain {
+  position: absolute;
+  inset: 0;
+  background: #090D18;
+}
+
+/* Terrain green park areas */
+.gh-map-park-1 {
+  position: absolute;
+  top: 60px;
+  left: 40px;
+  width: 220px;
+  height: 200px;
+  background: rgba(34, 197, 94, 0.05);
+  border-radius: 40% 60% 70% 30% / 40% 50% 60% 50%;
+}
+
+.gh-map-park-2 {
+  position: absolute;
+  bottom: 40px;
+  left: 60px;
+  width: 260px;
+  height: 160px;
+  background: rgba(34, 197, 94, 0.05);
+  border-radius: 30% 70% 50% 50% / 50% 30% 70% 50%;
+}
+
+.gh-map-park-3 {
+  position: absolute;
+  top: 180px;
+  left: 230px;
+  width: 140px;
+  height: 140px;
+  background: rgba(34, 197, 94, 0.04);
+  border-radius: 50%;
+}
+
+/* Roads */
+.gh-street {
+  position: absolute;
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.gh-street-h1 {
+  width: 100%;
+  height: 8px;
+  top: 140px;
+}
+
+.gh-street-h2 {
+  width: 100%;
+  height: 10px;
+  top: 290px;
+}
+
+.gh-street-h3 {
+  width: 100%;
+  height: 7px;
+  top: 410px;
+}
+
+.gh-street-v1 {
+  width: 10px;
+  height: 100%;
+  left: 350px;
+}
+
+.gh-street-v2 {
+  width: 8px;
+  height: 100%;
+  left: 240px;
+  transform: rotate(12deg);
+}
+
+.gh-street-v3 {
+  width: 6px;
+  height: 100%;
+  left: 180px;
+  transform: rotate(-20deg);
+}
+
+/* Geographic Labels */
+.gh-area-label {
+  position: absolute;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 1.5px;
+  color: rgba(255, 255, 255, 0.25);
+  text-transform: uppercase;
+}
+
+.gh-area-gulberg {
+  top: 200px;
+  left: 160px;
+}
+
+.gh-area-gulberg-3 {
+  top: 115px;
+  right: 80px;
+}
+
+.gh-area-model-town {
+  bottom: 85px;
+  left: 140px;
+}
+
+/* SVG Route line */
+.gh-route-svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.gh-route-path {
+  filter: drop-shadow(0 0 12px rgba(255, 71, 26, 0.85));
+}
+
+/* Map Markers */
+.gh-mechanic-marker-wrap {
+  position: absolute;
+  top: 125px;
+  left: 255px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  transform: translate(-50%, -50%);
+  z-index: 10;
+}
+
+.gh-mechanic-callout {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  background: #0E1322;
+  border: 1.5px solid rgba(255, 71, 26, 0.35);
+  border-radius: 999px;
+  padding: 5px 13px;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.7);
+  margin-bottom: 6px;
+  white-space: nowrap;
+}
+
+.gh-callout-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #ff471a;
+  box-shadow: 0 0 8px #ff471a;
+}
+
+.gh-callout-text {
+  display: flex;
+  flex-direction: column;
+}
+
+.gh-callout-text strong {
+  font-size: 11.5px;
+  font-weight: 800;
+  color: #FFFFFF;
+}
+
+.gh-callout-text span {
+  font-size: 10px;
+  font-weight: 700;
+  color: #ff7d54;
+}
+
+.gh-mechanic-pin-circle {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #FF6F1E 0%, #ff471a 100%);
+  color: #FFFFFF;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 0 24px rgba(255, 71, 26, 0.9), 0 4px 12px rgba(0, 0, 0, 0.5);
+  border: 2px solid #FFFFFF;
+}
+
+/* User Location Marker */
+.gh-user-marker-wrap {
+  position: absolute;
+  bottom: 85px;
+  right: 215px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  z-index: 10;
+}
+
+.gh-user-pulse-beacon {
+  position: absolute;
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  background: rgba(34, 197, 94, 0.25);
+  border: 1.5px solid rgba(34, 197, 94, 0.6);
+  animation: ghBeaconPulse 2s infinite ease-out;
+  left: -9px;
+  top: -9px;
+  pointer-events: none;
+}
+
+.gh-user-pin-circle {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: #22C55E;
+  color: #FFFFFF;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 0 16px rgba(34, 197, 94, 0.8);
+  border: 2px solid #FFFFFF;
+  position: relative;
+  z-index: 2;
+}
+
+.gh-user-callout {
+  background: #0E1322;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  color: #FFFFFF;
+  font-size: 11px;
+  font-weight: 800;
+  padding: 3px 8px;
+  border-radius: 6px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.5);
+}
+
+/* Map UI Controls */
+.gh-map-top-warning {
+  position: absolute;
+  top: 18px;
+  right: 18px;
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  background: #0E1322;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #F59E0B;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.5);
+  z-index: 10;
+}
+
+.gh-map-controls {
+  position: absolute;
+  bottom: 80px;
+  right: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  z-index: 10;
+}
+
+.gh-map-ctrl-btn {
+  width: 36px;
+  height: 36px;
+  border-radius: 8px;
+  background: #0E1322;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
+  transition: all 0.15s ease;
+}
+
+.gh-map-ctrl-btn:hover {
+  background: #1A2238;
+  color: #FFFFFF;
+  border-color: rgba(255, 71, 26, 0.4);
+}
+
+/* Bottom HUD Live Tracking Chip */
+.gh-live-tracking-chip {
+  position: absolute;
+  bottom: 22px;
+  left: 22px;
+  background: rgba(14, 19, 34, 0.95);
+  border: 1.5px solid rgba(255, 255, 255, 0.16);
+  border-radius: 14px;
+  padding: 10px 18px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.6);
+  backdrop-filter: blur(10px);
+  z-index: 10;
+}
+
+.gh-tracking-ring {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  border: 2.5px solid #22C55E;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.gh-tracking-ring-inner {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #22C55E;
+  animation: ghDotPulse 1.8s infinite ease-in-out;
+}
+
+.gh-live-tracking-chip strong {
+  font-size: 13px;
+  font-weight: 800;
+  color: #FFFFFF;
+  display: block;
+}
+
+.gh-live-tracking-chip p {
+  font-size: 11px;
+  color: #94A3B8;
+  margin: 1px 0 0 0;
+}
+
+/* ── Right Column ── */
+/* Request Details Card */
+.gh-req-title {
+  font-size: 18px;
+  font-weight: 800;
+  color: #FFFFFF;
+  margin: 0 0 18px 0;
+}
+
+.gh-req-rows {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.gh-req-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 13.5px;
+}
+
+.gh-req-k {
+  color: #94A3B8;
+  font-weight: 500;
+}
+
+.gh-req-v {
+  color: #FFFFFF;
+  font-weight: 700;
+}
+
+.gh-price-highlight {
+  color: #ff5e36;
+  font-size: 16px;
+  font-weight: 900;
+}
+
+.gh-req-v-light {
+  color: rgba(255, 255, 255, 0.6);
+  font-size: 12px;
+  font-weight: 500;
+}
+
+.gh-urgency-high-pill {
+  background: rgba(239, 68, 68, 0.15);
+  border: 1px solid rgba(239, 68, 68, 0.35);
+  color: #F87171;
+  font-size: 11px;
+  font-weight: 800;
+  padding: 2px 10px;
+  border-radius: 999px;
+}
+
+/* Quick Actions Card */
+.gh-actions-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+/* Premium Signature Orange Call Button */
+.gh-action-btn-primary {
+  background: linear-gradient(135deg, #FF6F1E 0%, #ff471a 100%);
+  color: #FFFFFF;
+  font-size: 14.5px;
+  font-weight: 800;
+  padding: 14px 20px;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  text-decoration: none;
+  cursor: pointer;
+  border: none;
+  box-shadow: 0 6px 20px rgba(255, 71, 26, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.3);
+  transition: all 0.22s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.gh-action-btn-primary:hover {
+  background: linear-gradient(135deg, #FF7D33 0%, #ff5722 100%);
+  box-shadow: 0 8px 28px rgba(255, 71, 26, 0.65), inset 0 1px 0 rgba(255, 255, 255, 0.45);
+  transform: translateY(-2px);
+  filter: brightness(1.05);
+}
+
+.gh-action-btn-secondary {
+  background: rgba(255, 255, 255, 0.04);
+  border: 1.5px solid rgba(255, 255, 255, 0.16);
+  color: #FFFFFF;
+  font-size: 14px;
+  font-weight: 700;
+  padding: 13px 20px;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.gh-action-btn-secondary:hover {
+  background: rgba(255, 71, 26, 0.08);
+  border-color: rgba(255, 71, 26, 0.35);
+  color: #FFFFFF;
+  transform: translateY(-1px);
+}
+
+/* ── Responsive Adaptations for Tracking Center ── */
+@media (max-width: 1100px) {
+  .gh-tracking-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .gh-track-col-center {
+    grid-column: 1 / -1;
+    order: -1;
+  }
+
+  .gh-live-map-card {
+    height: 480px;
+  }
+}
+
+@media (max-width: 720px) {
+  .gh-tracking-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .gh-live-map-card {
+    height: 380px;
+  }
+}
+
+/* ═════════════════════════════════════════════════════════════════
+   PREMIUM COMMUNICATION SCREENS (CALL & CHAT MODALS)
+   Signature Wingman Aesthetic: Dark Obsidian, High-End Glassmorphism, 
+   Electric Orange Accents, and Smooth Micro-Animations
+   ═════════════════════════════════════════════════════════════════ */
+
+/* Modal Backdrop Overlay */
+.gh-comm-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  background: rgba(3, 7, 18, 0.78);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+
+/* ─────────────────────────────────────────────────────────────────
+   SCREEN 1: CALL WITH MECHANIC (LIVE IN-APP VOIP CARD)
+   ───────────────────────────────────────────────────────────────── */
+.gh-call-card {
+  width: 100%;
+  max-width: 400px;
+  background: linear-gradient(180deg, rgba(16, 24, 40, 0.95) 0%, rgba(10, 15, 29, 0.98) 100%);
+  border: 1px solid rgba(255, 111, 30, 0.35);
+  box-shadow:
+    0 24px 70px rgba(0, 0, 0, 0.8),
+    0 0 50px rgba(255, 111, 30, 0.2),
+    inset 0 1px 0 rgba(255, 255, 255, 0.15);
+  border-radius: 28px;
+  padding: 26px 26px 30px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  position: relative;
+  overflow: hidden;
+}
+
+.gh-call-card::before {
+  content: '';
+  position: absolute;
+  top: -80px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 220px;
+  height: 140px;
+  background: radial-gradient(circle, rgba(255, 111, 30, 0.35) 0%, rgba(255, 71, 26, 0) 70%);
+  pointer-events: none;
+  filter: blur(30px);
+}
+
+/* Top bar with VoIP indicator & close button */
+.gh-call-topbar {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 24px;
+  position: relative;
+  z-index: 2;
+}
+
+.gh-call-secure-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  background: rgba(34, 197, 94, 0.12);
+  border: 1px solid rgba(34, 197, 94, 0.3);
+  color: #4ade80;
+  font-size: 11.5px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  padding: 5px 12px;
+  border-radius: 20px;
+  text-transform: uppercase;
+}
+
+.gh-call-close-x {
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  color: rgba(255, 255, 255, 0.7);
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.gh-call-close-x:hover {
+  background: rgba(255, 255, 255, 0.15);
+  color: #FFFFFF;
+  transform: scale(1.05);
+}
+
+/* Avatar Stage with Animated Acoustic Rings */
+.gh-call-avatar-stage {
+  position: relative;
+  width: 160px;
+  height: 160px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 18px;
+}
+
+.gh-call-ripple-ring {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  border: 2px solid rgba(255, 111, 30, 0.4);
+  pointer-events: none;
+  animation: ghCallRipple 3s cubic-bezier(0, 0.2, 0.8, 1) infinite;
+}
+
+.gh-call-ripple-2 {
+  animation-delay: 1s;
+}
+
+.gh-call-ripple-3 {
+  animation-delay: 2s;
+}
+
+@keyframes ghCallRipple {
+  0% {
+    transform: scale(0.72);
+    opacity: 0.9;
+  }
+
+  100% {
+    transform: scale(1.45);
+    opacity: 0;
+  }
+}
+
+.gh-call-avatar-frame {
+  position: relative;
+  width: 104px;
+  height: 104px;
+  border-radius: 50%;
+  padding: 4px;
+  background: linear-gradient(135deg, #FF6F1E 0%, #ff471a 50%, #f59e0b 100%);
+  box-shadow: 0 0 35px rgba(255, 111, 30, 0.45);
+  z-index: 2;
+}
+
+.gh-call-avatar-img {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  object-fit: cover;
+  display: block;
+}
+
+/* Identity & Telemetry Information */
+.gh-call-info-wrap {
+  text-align: center;
+  margin-bottom: 20px;
+  position: relative;
+  z-index: 2;
+}
+
+.gh-call-name {
+  font-size: 21px;
+  font-weight: 800;
+  color: #FFFFFF;
+  letter-spacing: -0.02em;
+  margin: 0 0 6px 0;
+}
+
+.gh-call-role-badge {
+  font-size: 13px;
+  font-weight: 600;
+  color: rgba(255, 255, 255, 0.6);
+  margin-bottom: 10px;
+}
+
+.gh-call-timer-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: rgba(255, 111, 30, 0.12);
+  border: 1px solid rgba(255, 111, 30, 0.3);
+  padding: 5px 14px;
+  border-radius: 20px;
+  font-family: 'JetBrains Mono', 'SF Mono', monospace;
+  font-size: 13px;
+  font-weight: 700;
+  color: #FF8A3D;
+  box-shadow: 0 0 15px rgba(255, 111, 30, 0.15);
+}
+
+.gh-call-live-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #22c55e;
+  box-shadow: 0 0 8px #22c55e;
+  animation: ghLivePulse 1.4s ease-in-out infinite;
+}
+
+/* Animated Equalizer Waveform */
+.gh-call-waveform-box {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 7px;
+  margin-bottom: 20px;
+  width: 100%;
+}
+
+.gh-call-equalizer-bars {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  height: 32px;
+}
+
+.gh-call-eq-bar {
+  width: 4px;
+  background: linear-gradient(180deg, #FF6F1E 0%, #ff471a 100%);
+  border-radius: 4px;
+  animation: ghEqWave 1.2s ease-in-out infinite alternate;
+}
+
+.gh-call-eq-bar:nth-child(1) {
+  height: 10px;
+  animation-delay: 0.1s;
+}
+
+.gh-call-eq-bar:nth-child(2) {
+  height: 22px;
+  animation-delay: 0.3s;
+}
+
+.gh-call-eq-bar:nth-child(3) {
+  height: 14px;
+  animation-delay: 0.15s;
+}
+
+.gh-call-eq-bar:nth-child(4) {
+  height: 28px;
+  animation-delay: 0.45s;
+}
+
+.gh-call-eq-bar:nth-child(5) {
+  height: 18px;
+  animation-delay: 0.25s;
+}
+
+.gh-call-eq-bar:nth-child(6) {
+  height: 26px;
+  animation-delay: 0.5s;
+}
+
+.gh-call-eq-bar:nth-child(7) {
+  height: 12px;
+  animation-delay: 0.2s;
+}
+
+@keyframes ghEqWave {
+  0% {
+    transform: scaleY(0.4);
+    opacity: 0.6;
+  }
+
+  100% {
+    transform: scaleY(1.2);
+    opacity: 1;
+  }
+}
+
+.gh-call-eq-status {
+  font-size: 11.5px;
+  font-weight: 600;
+  color: rgba(255, 255, 255, 0.45);
+  letter-spacing: 0.02em;
+}
+
+/* Dispatched Unit Chip */
+.gh-call-v-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  padding: 6px 14px;
+  border-radius: 10px;
+  font-size: 12px;
+  font-weight: 600;
+  color: rgba(255, 255, 255, 0.7);
+  margin-bottom: 26px;
+}
+
+/* Call Control Buttons */
+.gh-call-controls-row {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  width: 100%;
+}
+
+.gh-call-ctrl-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  color: #FFFFFF;
+  padding: 12px 16px;
+  border-radius: 18px;
+  cursor: pointer;
+  transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+  min-width: 78px;
+}
+
+.gh-call-ctrl-btn span {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+}
+
+.gh-call-ctrl-btn:hover {
+  background: rgba(255, 255, 255, 0.12);
+  border-color: rgba(255, 255, 255, 0.25);
+  transform: translateY(-2px);
+}
+
+.gh-call-ctrl-btn.is-active-ctrl {
+  background: rgba(255, 111, 30, 0.2);
+  border-color: rgba(255, 111, 30, 0.6);
+  color: #FF8A3D;
+  box-shadow: 0 0 16px rgba(255, 111, 30, 0.3);
+}
+
+/* Hang Up Button with Glowing Crimson Gradient */
+.gh-call-hangup-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  background: linear-gradient(135deg, #ef4444 0%, #dc2626 100%);
+  border: none;
+  color: #FFFFFF;
+  padding: 12px 20px;
+  border-radius: 18px;
+  cursor: pointer;
+  min-width: 86px;
+  box-shadow: 0 8px 24px rgba(239, 68, 68, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.3);
+  transition: all 0.22s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.gh-call-hangup-btn span {
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.02em;
+}
+
+.gh-call-hangup-btn:hover {
+  background: linear-gradient(135deg, #f87171 0%, #ef4444 100%);
+  box-shadow: 0 10px 30px rgba(239, 68, 68, 0.65);
+  transform: translateY(-2px) scale(1.02);
+}
+
+
+/* ─────────────────────────────────────────────────────────────────
+   SCREEN 2: CHAT WITH MECHANIC (FULL-HEIGHT SLIDE-OVER DRAWER)
+   Slides in smoothly from the right edge over the dashboard/map
+   ───────────────────────────────────────────────────────────────── */
+.gh-chat-drawer-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  background: rgba(3, 7, 18, 0.65);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  display: flex;
+  justify-content: flex-end;
+}
+
+.gh-chat-drawer {
+  width: 100%;
+  max-width: 480px;
+  height: 100vh;
+  height: 100dvh;
+  max-height: 100dvh;
+  background: linear-gradient(180deg, rgba(13, 20, 36, 0.98) 0%, rgba(9, 14, 26, 0.99) 100%);
+  border-left: 1px solid rgba(255, 111, 30, 0.35);
+  box-shadow:
+    -20px 0 60px rgba(0, 0, 0, 0.85),
+    -5px 0 30px rgba(255, 111, 30, 0.15);
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  overflow: hidden;
+}
+
+/* Drawer Header */
+.gh-chat-drawer-header {
+  padding: 22px 24px 16px;
+  background: linear-gradient(180deg, rgba(255, 111, 30, 0.08) 0%, rgba(255, 255, 255, 0.02) 100%);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  position: relative;
+}
+
+.gh-chat-drawer-toprow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 16px;
+}
+
+.gh-chat-drawer-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: rgba(255, 111, 30, 0.12);
+  border: 1px solid rgba(255, 111, 30, 0.35);
+  color: #FF8A3D;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  padding: 5px 12px;
+  border-radius: 20px;
+}
+
+.gh-chat-radar-ping {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #FF6F1E;
+  box-shadow: 0 0 8px #FF6F1E;
+  animation: ghLivePulse 1.4s ease-in-out infinite;
+}
+
+.gh-chat-drawer-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.gh-chat-action-call {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: linear-gradient(135deg, #FF6F1E 0%, #ff471a 100%);
+  border: none;
+  color: #FFFFFF;
+  padding: 7px 14px;
+  border-radius: 10px;
+  font-size: 12.5px;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: 0 4px 14px rgba(255, 71, 26, 0.4);
+  transition: all 0.2s ease;
+}
+
+.gh-chat-action-call:hover {
+  background: linear-gradient(135deg, #FF7D33 0%, #ff5722 100%);
+  transform: translateY(-1px);
+}
+
+.gh-chat-drawer-close {
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  color: rgba(255, 255, 255, 0.7);
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.gh-chat-drawer-close:hover {
+  background: rgba(255, 255, 255, 0.16);
+  color: #FFFFFF;
+  transform: scale(1.05);
+}
+
+/* Provider Profile Section */
+.gh-chat-drawer-profile {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 16px;
+}
+
+.gh-chat-drawer-avatar-wrap {
+  position: relative;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  padding: 2.5px;
+  background: linear-gradient(135deg, #FF6F1E 0%, #ff471a 100%);
+  flex-shrink: 0;
+  box-shadow: 0 0 16px rgba(255, 111, 30, 0.35);
+}
+
+.gh-chat-drawer-avatar {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  object-fit: cover;
+  display: block;
+}
+
+.gh-chat-drawer-avatar.dashboard-avatar-initials {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #0369A1;
+  color: #FFFFFF;
+  font-weight: 700;
+  font-size: 16px;
+  text-transform: uppercase;
+}
+
+.gh-chat-drawer-status-dot {
+  position: absolute;
+  bottom: 1px;
+  right: 1px;
+  width: 12px;
+  height: 12px;
+  background: #22c55e;
+  border: 2px solid #0d1424;
+  border-radius: 50%;
+  box-shadow: 0 0 6px #22c55e;
+}
+
+.gh-chat-drawer-provider-info {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.gh-chat-drawer-name-line {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.gh-chat-drawer-name-line h3 {
+  font-size: 17px;
+  font-weight: 800;
+  color: #FFFFFF;
+  letter-spacing: -0.01em;
+  margin: 0;
+}
+
+.gh-chat-verified {
+  color: #FF6F1E;
+}
+
+.gh-chat-drawer-sub {
+  font-size: 12.5px;
+  font-weight: 600;
+  color: rgba(255, 255, 255, 0.65);
+  margin: 0;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.gh-chat-sep {
+  color: rgba(255, 255, 255, 0.3);
+}
+
+.gh-chat-eta-highlight {
+  color: #22c55e;
+  font-weight: 700;
+}
+
+/* Ticket Info Bar */
+.gh-chat-ticket-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: rgba(0, 0, 0, 0.3);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  border-radius: 12px;
+  padding: 8px 14px;
+}
+
+.gh-chat-ticket-item {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 11.5px;
+}
+
+.gh-chat-ticket-k {
+  color: rgba(255, 255, 255, 0.45);
+}
+
+.gh-chat-ticket-item strong {
+  color: #FF8A3D;
+  font-weight: 700;
+}
+
+/* Quick Assistance Chips */
+.gh-chat-quick-chips {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 24px;
+  overflow-x: auto;
+  background: rgba(0, 0, 0, 0.2);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.gh-chat-quick-chips::-webkit-scrollbar {
+  display: none;
+}
+
+.gh-chat-chip {
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  color: rgba(255, 255, 255, 0.85);
+  font-size: 11.5px;
+  font-weight: 600;
+  padding: 6px 12px;
+  border-radius: 18px;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: all 0.18s ease;
+}
+
+.gh-chat-chip:hover {
+  background: rgba(255, 111, 30, 0.18);
+  border-color: rgba(255, 111, 30, 0.5);
+  color: #FF8A3D;
+  transform: translateY(-1px);
+}
+
+/* Messages Scrollable Container */
+.gh-chat-drawer-messages {
+  flex: 1;
+  padding: 20px 24px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.gh-chat-drawer-messages::-webkit-scrollbar {
+  width: 5px;
+}
+
+.gh-chat-drawer-messages::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.14);
+  border-radius: 4px;
+}
+
+.gh-chat-date-divider {
+  text-align: center;
+  margin: 4px 0 10px;
+}
+
+.gh-chat-date-divider span {
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  color: rgba(255, 255, 255, 0.35);
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.07);
+  padding: 4px 12px;
+  border-radius: 14px;
+}
+
+/* Message Bubble Rows */
+.gh-msg-bubble-wrap {
+  display: flex;
+  align-items: flex-end;
+  gap: 10px;
+  max-width: 84%;
+}
+
+.gh-msg-bubble-wrap.is-mechanic {
+  align-self: flex-start;
+}
+
+.gh-msg-bubble-wrap.is-user {
+  align-self: flex-end;
+  flex-direction: row-reverse;
+}
+
+.gh-msg-sender-pic {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  overflow: hidden;
+  flex-shrink: 0;
+  border: 1px solid rgba(255, 111, 30, 0.35);
+}
+
+.gh-msg-sender-pic img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.gh-msg-box {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.gh-msg-bubble-wrap.is-user .gh-msg-box {
+  align-items: flex-end;
+}
+
+.gh-msg-text {
+  padding: 13px 17px;
+  border-radius: 18px;
+  font-size: 13.5px;
+  line-height: 1.48;
+}
+
+/* Mechanic bubble */
+.gh-msg-bubble-wrap.is-mechanic .gh-msg-text {
+  background: rgba(255, 255, 255, 0.07);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  color: #F8FAFC;
+  border-bottom-left-radius: 4px;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.25);
+}
+
+/* User bubble: Signature Wingman Orange Gradient */
+.gh-msg-bubble-wrap.is-user .gh-msg-text {
+  background: linear-gradient(135deg, #FF6F1E 0%, #ff471a 100%);
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  color: #FFFFFF;
+  border-bottom-right-radius: 4px;
+  box-shadow: 0 6px 20px rgba(255, 71, 26, 0.38);
+}
+
+.gh-msg-stamp {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  padding: 0 4px;
+}
+
+.gh-msg-stamp span {
+  font-size: 10.5px;
+  font-weight: 500;
+  color: rgba(255, 255, 255, 0.4);
+}
+
+.gh-msg-checks {
+  color: #38bdf8;
+}
+
+/* Drawer Footer / Input Transmission Bar */
+.gh-chat-drawer-footer {
+  padding: 16px 24px max(calc(20px + env(safe-area-inset-bottom, 0px)), 28px);
+  background: rgba(10, 15, 28, 0.98);
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  position: relative;
+  z-index: 20;
+  flex-shrink: 0;
+}
+
+.gh-chat-input-wrapper {
+  display: flex;
+  align-items: center;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1.5px solid rgba(255, 255, 255, 0.14);
+  border-radius: 16px;
+  padding: 6px 8px 6px 16px;
+  transition: all 0.2s ease;
+}
+
+.gh-chat-input-wrapper:focus-within {
+  border-color: #FF6F1E;
+  background: rgba(255, 255, 255, 0.08);
+  box-shadow: 0 0 20px rgba(255, 111, 30, 0.25);
+}
+
+.gh-chat-real-input {
+  flex: 1;
+  background: transparent;
+  border: none;
+  outline: none;
+  color: #FFFFFF;
+  font-size: 14px;
+  padding: 8px 0;
+}
+
+.gh-chat-real-input::placeholder {
+  color: rgba(255, 255, 255, 0.4);
+}
+
+.gh-chat-submit-btn {
+  background: rgba(255, 255, 255, 0.08);
+  border: none;
+  color: rgba(255, 255, 255, 0.35);
+  width: 38px;
+  height: 38px;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: not-allowed;
+  transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.gh-chat-submit-btn.is-ready {
+  background: linear-gradient(135deg, #FF6F1E 0%, #ff471a 100%);
+  color: #FFFFFF;
+  cursor: pointer;
+  box-shadow: 0 4px 16px rgba(255, 71, 26, 0.45);
+}
+
+.gh-chat-submit-btn.is-ready:hover {
+  background: linear-gradient(135deg, #FF7D33 0%, #ff5722 100%);
+  transform: scale(1.06);
+}
+
+/* ══════════════ Get Help: real data additions ══════════════ */
+
+/* Validation / API error above the footer */
+.gh-step-error {
+  margin: 0 32px 16px;
+  padding: 12px 14px;
+  border-radius: 10px;
+  font-size: 14px;
+  color: #ff6b6b;
+  background: rgba(255, 0, 0, 0.08);
+  border: 1px solid rgba(255, 0, 0, 0.3);
+}
+
+/* GPS status line under the address box */
+.gh-gps-status {
+  margin: 10px 0 0;
+  font-size: 13px;
+  color: rgba(255, 255, 255, 0.55);
+}
+.gh-gps-status.is-ok { color: #6ee7a8; }
+.gh-gps-status.is-error { color: #ff6b6b; }
+
+/* Vehicle type dropdown, styled like the inputs */
+.gh-cosmic-select {
+  cursor: pointer;
+  appearance: auto;
+}
+.gh-cosmic-select option {
+  background: #0f1320;
+  color: #ffffff;
+}
+
+/* Photo upload placeholder (disabled for now) */
+.gh-photo-dropzone.is-disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+/* "No offers yet" box on step 5 */
+.gh-empty-offers {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 8px;
+  padding: 36px 20px;
+  margin-bottom: 24px;
+  border: 1px dashed rgba(255, 255, 255, 0.15);
+  border-radius: 16px;
+  color: rgba(255, 255, 255, 0.6);
+}
+.gh-empty-offers h3 {
+  margin: 4px 0 0;
+  font-size: 17px;
+  color: #ffffff;
+}
+.gh-empty-offers p {
+  margin: 0;
+  max-width: 460px;
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+@media (max-width: 640px) {
+  .gh-step-error { margin: 0 16px 12px; }
+}
+
+@media (max-width: 768px) {
+  .gh-page {
+    padding-bottom: 50px;
+  }
+
+  .gh-topbar-inner {
+    padding: 12px 16px;
+  }
+
+  .gh-topbar-exit span {
+    display: none;
+  }
+
+  .gh-container {
+    padding: 0 16px;
+  }
+
+  /* Equal top & bottom spacing for hero */
+  .gh-hero-header {
+    padding: 36px 0;
+  }
+
+  .gh-hero-title {
+    font-size: 2rem;
+  }
+
+  .gh-hero-subtitle {
+    font-size: 14px;
+  }
+
+  .gh-stepper-panel {
+    padding: 16px;
+    margin-bottom: 24px;
+    overflow-x: auto;
+  }
+
+  .gh-step-node-meta {
+    display: none;
+  }
+
+  .gh-step-node {
+    gap: 0;
+  }
+
+  .gh-step-node-bubble {
+    width: 36px;
+    height: 36px;
+    font-size: 13px;
+  }
+
+  .gh-card-body {
+    padding: 24px 18px 24px;
+  }
+
+  .gh-view-header {
+    margin-bottom: 24px;
+  }
+
+  .gh-view-title {
+    font-size: 20px;
+  }
+
+  .gh-grid-matrix {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+  }
+
+  .gh-matrix-card {
+    padding: 16px 14px;
+    gap: 10px;
+  }
+
+  .gh-matrix-icon-housing {
+    width: 44px;
+    height: 44px;
+  }
+
+  .gh-matrix-title {
+    font-size: 14px;
+  }
+
+  .gh-matrix-desc {
+    font-size: 11.5px;
+  }
+
+  .gh-card-footer {
+    padding: 18px 20px;
+  }
+
+  .gh-step2-grid {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+
+  .gh-chat-drawer {
+    max-width: 100%;
+    width: 100%;
+    height: 100%;
+    height: 100dvh;
+    max-height: 100dvh;
+  }
+
+  .gh-chat-drawer-header {
+    padding: 16px 16px 12px;
+  }
+
+  .gh-chat-drawer-messages {
+    padding: 16px;
+  }
+
+  .gh-chat-drawer-footer {
+    padding: 12px 14px max(calc(18px + env(safe-area-inset-bottom, 0px)), 38px) !important;
+  }
+}
+
+@media (max-width: 480px) {
+  .gh-page {
+    padding-bottom: 40px;
+  }
+
+  .gh-container {
+    padding: 0 12px;
+  }
+
+  .gh-hero-header {
+    padding: 28px 0;
+  }
+
+  .gh-hero-title {
+    font-size: 1.7rem;
+  }
+
+  .gh-grid-matrix {
+    grid-template-columns: 1fr;
+  }
+
+  .gh-card-body {
+    padding: 20px 14px 20px;
+  }
+}
+
+/* ═══════════════════════════════════════════════════════════════════════
+   WINGMAN GET-HELP: ELEVATED 3D GLASSMORPHIC CARDS & CYAN/SKY BLUE THEME
+   Synchronized perfectly with /dashboard and /mechanic-dashboard
+   ═══════════════════════════════════════════════════════════════════════ */
+
+/* ── 1. Master Console Card & Stepper Panel ── */
+.gh-console-card,
+.gh-stepper-panel,
+.gh-success-card,
+.gh-track-card,
+.gh-matrix-card,
+.gh-phone-device,
+.gh-quotes-header-panel,
+.gh-quote-card,
+.gh-quotes-trust-strip,
+.gh-hud-card,
+.gh-track-nav-status,
+.gh-timeline-card,
+.gh-sos-safety-box,
+.gh-rating-modal,
+.gh-cancel-modal-card {
+  background: linear-gradient(180deg, rgba(16, 26, 46, 0.92) 0%, rgba(10, 16, 30, 0.96) 100%) !important;
+  border: 1px solid rgba(56, 189, 248, 0.22) !important;
+  border-top: 1px solid rgba(255, 255, 255, 0.28) !important;
+  box-shadow:
+    0 18px 45px -8px rgba(0, 0, 0, 0.75),
+    0 6px 18px -4px rgba(2, 132, 199, 0.16),
+    inset 0 1px 0 rgba(255, 255, 255, 0.12) !important;
+  backdrop-filter: blur(24px) !important;
+  -webkit-backdrop-filter: blur(24px) !important;
+  transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.25s ease, border-color 0.25s ease !important;
+}
+
+/* Top Laser Rim / Accent */
+.gh-card-laser-rim {
+  background: linear-gradient(90deg, transparent, #0284C7 50%, transparent) !important;
+  box-shadow: 0 0 20px #0284C7 !important;
+}
+
+.gh-corner-accent {
+  border-color: rgba(56, 189, 248, 0.5) !important;
+}
+
+/* ── 2. Stepper Track Elements ── */
+.gh-eyebrow,
+.gh-view-number-chip {
+  background: rgba(2, 132, 199, 0.12) !important;
+  border-color: rgba(56, 189, 248, 0.35) !important;
+  color: #38BDF8 !important;
+  box-shadow: 0 0 20px rgba(2, 132, 199, 0.2) !important;
+}
+
+.gh-step-node.is-active .gh-step-node-bubble {
+  background: linear-gradient(135deg, #0284C7 0%, #0369A1 100%) !important;
+  border-color: #38BDF8 !important;
+  color: #FFFFFF !important;
+  box-shadow:
+    0 0 0 6px rgba(2, 132, 199, 0.22),
+    0 0 30px rgba(2, 132, 199, 0.65),
+    inset 0 1px 0 rgba(255, 255, 255, 0.4) !important;
+}
+
+.gh-step-node.is-active .gh-bubble-pulse {
+  border-color: rgba(56, 189, 248, 0.5) !important;
+}
+
+.gh-step-node.is-active .gh-node-hint {
+  color: #38BDF8 !important;
+}
+
+.gh-connector-beam {
+  background: linear-gradient(90deg, #0284C7, #38BDF8) !important;
+}
+
+/* ── 3. Interactive Service Matrix Cards ── */
+.gh-matrix-card:hover {
+  background: linear-gradient(160deg, rgba(32, 48, 76, 0.9) 0%, rgba(16, 26, 46, 0.98) 100%) !important;
+  border-color: rgba(56, 189, 248, 0.45) !important;
+  transform: translateY(-3px) !important;
+  box-shadow: 0 16px 36px rgba(0, 0, 0, 0.5), 0 0 24px rgba(2, 132, 199, 0.25) !important;
+}
+
+.gh-matrix-card:hover .gh-matrix-icon-housing {
+  background: rgba(2, 132, 199, 0.18) !important;
+  border-color: rgba(56, 189, 248, 0.5) !important;
+  color: #38BDF8 !important;
+}
+
+.gh-matrix-card.is-selected {
+  background: linear-gradient(160deg, rgba(2, 132, 199, 0.22) 0%, rgba(14, 24, 44, 0.98) 75%) !important;
+  border-color: #0284C7 !important;
+  border-top: 1.5px solid #38BDF8 !important;
+  box-shadow:
+    0 0 0 1.5px #0284C7,
+    0 16px 40px rgba(2, 132, 199, 0.35),
+    inset 0 1px 0 rgba(255, 255, 255, 0.25) !important;
+  transform: translateY(-3px) !important;
+}
+
+.gh-matrix-card.is-selected .gh-matrix-corner-tag {
+  background: rgba(2, 132, 199, 0.25) !important;
+  border-color: rgba(56, 189, 248, 0.5) !important;
+  color: #38BDF8 !important;
+}
+
+.gh-matrix-card.is-selected .gh-matrix-icon-housing {
+  background: linear-gradient(135deg, #0284C7 0%, #0369A1 100%) !important;
+  border-color: #38BDF8 !important;
+  color: #FFFFFF !important;
+  box-shadow: 0 0 22px rgba(2, 132, 199, 0.65) !important;
+}
+
+.gh-matrix-card.is-selected .gh-matrix-radio {
+  border-color: #0284C7 !important;
+  background: rgba(2, 132, 199, 0.2) !important;
+}
+
+.gh-matrix-card.is-selected .gh-radio-inner {
+  background: #38BDF8 !important;
+  box-shadow: 0 0 8px #38BDF8 !important;
+}
+
+/* ── 4. Forms, Inputs & GPS Buttons ── */
+.gh-input-glyph {
+  color: #0284C7 !important;
+}
+
+.gh-cosmic-input:focus,
+.gh-field-input:focus,
+.gh-input-textarea:focus {
+  border-color: #0284C7 !important;
+  box-shadow: 0 0 0 4px rgba(2, 132, 199, 0.22), 0 0 24px rgba(2, 132, 199, 0.15) !important;
+}
+
+.gh-gps-action-btn {
+  background: rgba(2, 132, 199, 0.15) !important;
+  border-color: rgba(56, 189, 248, 0.35) !important;
+  color: #38BDF8 !important;
+}
+
+.gh-gps-action-btn:hover {
+  background: linear-gradient(135deg, #0284C7 0%, #0369A1 100%) !important;
+  color: #FFFFFF !important;
+  box-shadow: 0 0 18px rgba(2, 132, 199, 0.5) !important;
+}
+
+.gh-zone-chip:hover {
+  background: rgba(2, 132, 199, 0.15) !important;
+  border-color: rgba(56, 189, 248, 0.4) !important;
+  color: #FFFFFF !important;
+}
+
+.gh-field-req {
+  color: #38BDF8 !important;
+}
+
+/* ── 5. Phone / Smartphone Preview Screen ── */
+.gh-phone-device {
+  box-shadow:
+    0 25px 60px -10px rgba(0, 0, 0, 0.85),
+    0 0 40px rgba(2, 132, 199, 0.18),
+    inset 0 0 2px 2px rgba(255, 255, 255, 0.15) !important;
+}
+
+.gh-road-highway {
+  background: rgba(2, 132, 199, 0.16) !important;
+  border-top: 1px dashed rgba(56, 189, 248, 0.4) !important;
+  border-bottom: 1px dashed rgba(56, 189, 248, 0.4) !important;
+}
+
+.gh-pin-beacon {
+  background: rgba(2, 132, 199, 0.22) !important;
+  border-color: rgba(56, 189, 248, 0.45) !important;
+}
+
+.gh-pin-core {
+  background: #0284C7 !important;
+  box-shadow: 0 0 16px #0284C7, 0 0 32px rgba(56, 189, 248, 0.6) !important;
+}
+
+.gh-hud-nav-icon {
+  color: #38BDF8 !important;
+}
+
+/* ── 6. Master Console Navigation & Next Buttons ── */
+.gh-nav-next-btn,
+.gh-modal-primary-btn,
+.gh-quote-accept-btn,
+.gh-tracking-action-primary,
+.gh-pay-btn,
+.gh-success-action-primary {
+  background: linear-gradient(135deg, #0284C7 0%, #0369A1 100%) !important;
+  box-shadow: 0 10px 32px rgba(2, 132, 199, 0.4), inset 0 1px 0 rgba(255, 255, 255, 0.35) !important;
+  color: #FFFFFF !important;
+}
+
+.gh-nav-next-btn:hover,
+.gh-modal-primary-btn:hover,
+.gh-quote-accept-btn:hover,
+.gh-tracking-action-primary:hover,
+.gh-pay-btn:hover,
+.gh-success-action-primary:hover {
+  transform: translateY(-2px) !important;
+  box-shadow: 0 14px 40px rgba(2, 132, 199, 0.6), inset 0 1px 0 rgba(255, 255, 255, 0.5) !important;
+  filter: brightness(1.08) !important;
+}
+
+.gh-step-tracker-label strong {
+  color: #38BDF8 !important;
+}
+
+.gh-stat-icon-wrap.glow-orange {
+  background: rgba(2, 132, 199, 0.15) !important;
+  color: #38BDF8 !important;
+  box-shadow: 0 0 16px rgba(2, 132, 199, 0.35) !important;
+}
+
+.gh-cell-v-pill {
+  background: rgba(2, 132, 199, 0.15) !important;
+  border-color: rgba(56, 189, 248, 0.35) !important;
+  color: #38BDF8 !important;
+}
+
+.gh-topbar-exit:hover {
+  background: rgba(2, 132, 199, 0.15) !important;
+  border-color: rgba(56, 189, 248, 0.4) !important;
+  color: #FFFFFF !important;
+}
+
+/* ── 7. Vehicle Selector & Options Pills (Step 3 & 4) ── */
+.gh-veh-card.is-selected,
+.gh-tire-opt.is-selected,
+.gh-toggle-btn.is-active {
+  background: linear-gradient(160deg, rgba(2, 132, 199, 0.2) 0%, rgba(14, 24, 44, 0.98) 75%) !important;
+  border-color: #0284C7 !important;
+  border-top: 1.5px solid #38BDF8 !important;
+  box-shadow: 0 0 0 1.5px #0284C7, 0 16px 36px rgba(2, 132, 199, 0.3) !important;
+}
+
+.gh-veh-card:hover,
+.gh-tire-opt:hover {
+  border-color: rgba(56, 189, 248, 0.45) !important;
+  transform: translateY(-2px) !important;
+}
+
+/* ── 8. Quotes & Live Bids Stream ── */
+.gh-quote-card:hover {
+  transform: translateY(-3px) !important;
+  border-color: rgba(56, 189, 248, 0.45) !important;
+  box-shadow:
+    0 24px 50px -8px rgba(0, 0, 0, 0.85),
+    0 8px 24px -2px rgba(2, 132, 199, 0.3),
+    inset 0 1px 1px rgba(255, 255, 255, 0.22) !important;
+}
+
+.gh-quotes-cancel-request-btn:hover {
+  color: #38BDF8 !important;
+}
+
+/* ── 9. Live Tracking Command Center ── */
+.gh-track-beacon {
+  border-color: rgba(56, 189, 248, 0.4) !important;
+  background: rgba(2, 132, 199, 0.15) !important;
+}
+
+.gh-track-eta-banner {
+  background: linear-gradient(135deg, rgba(2, 132, 199, 0.2) 0%, rgba(14, 24, 44, 0.9) 100%) !important;
+  border: 1px solid rgba(56, 189, 248, 0.35) !important;
+}
+
+.gh-track-eta-number {
+  color: #38BDF8 !important;
+}
+
+.gh-track-stepper-node.is-active .gh-track-stepper-dot {
+  background: #0284C7 !important;
+  box-shadow: 0 0 14px #38BDF8 !important;
+}
+
+.gh-track-stepper-line.is-active {
+  background: linear-gradient(180deg, #0284C7 0%, #38BDF8 100%) !important;
+}
+
+/* ── 10. Inner Card High-Contrast Elements & Labels ── */
+.gh-view-title,
+.gh-hero-title,
+.gh-matrix-title,
+.gh-stat-val,
+.gh-cell-v,
+.gh-quote-provider-name {
+  color: #FFFFFF !important;
+}
+
+/* Mechanic initials when they have no photo */
+.gh-quote-avatar-initials {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #ff471a;
+  color: #ffffff;
+  font-weight: 700;
+  font-size: 18px;
+  border-radius: 50%;
+}
+
+/* Mechanic's short message under the offer */
+.gh-offer-message {
+  margin: 12px 0 0;
+  padding: 10px 14px;
+  border-radius: 10px;
+  font-size: 13px;
+  font-style: italic;
+  color: rgba(255, 255, 255, 0.7);
+  background: rgba(255, 255, 255, 0.03);
+  border-left: 3px solid #ff471a;
+}
+
+/* Real map in Get Help step 2 */
+.gh-map-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  min-width: 0;
+}
+
+.gh-map-panel-footer {
+  font-size: 13.5px;
+  color: rgba(255, 255, 255, 0.75);
+  background: rgba(2, 132, 199, 0.08);
+  border: 1px solid rgba(2, 132, 199, 0.3);
+  border-radius: 12px;
+  padding: 10px 14px;
+}
+
+.gh-map-panel-footer strong {
+  color: #38bdf8;
+}
+
+
+/* Address search results (Get Help step 2) */
+.gh-search-results {
+  list-style: none;
+  margin: 8px 0 0;
+  padding: 6px;
+  background: rgba(10, 16, 30, 0.95);
+  border: 1px solid rgba(56, 189, 248, 0.3);
+  border-radius: 12px;
+}
+.gh-search-result {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  width: 100%;
+  padding: 9px 10px;
+  background: none;
+  border: none;
+  border-radius: 8px;
+  color: #e2e8f0;
+  font: inherit;
+  font-size: 13.5px;
+  text-align: left;
+  cursor: pointer;
+}
+.gh-search-result:hover,
+.gh-search-result:focus-visible {
+  background: rgba(2, 132, 199, 0.18);
+  outline: none;
+}
+.gh-search-result svg {
+  flex-shrink: 0;
+  margin-top: 2px;
+  color: #38bdf8;
+}
+
+/* Search + GPS buttons side by side inside the location input */
+.gh-input-actions {
+  position: absolute;
+  right: 8px;
+  top: 50%;
+  transform: translateY(-50%);
+  display: flex;
+  gap: 6px;
+  z-index: 2;
+}
+
+/* The GPS button was positioned on its own; inside the group it flows normally */
+.gh-input-actions .gh-gps-action-btn {
+  position: static;
+  right: auto;
+}
+
+/* Room for both buttons, so typed text doesn't run underneath them */
+.gh-input-container .gh-cosmic-input {
+  padding-right: 230px;
+}
+
+/* Phones: icons only, to save space */
+@media (max-width: 600px) {
+  .gh-input-actions .gh-gps-action-btn span {
+    display: none;
+  }
+  .gh-input-actions .gh-gps-action-btn {
+    padding: 8px 10px;
+  }
+  .gh-input-container .gh-cosmic-input {
+    padding-right: 100px;
+  }
+}

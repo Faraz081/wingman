@@ -1,0 +1,431 @@
+/* ==========================================================================
+   WINGMAN — CINEMATIC LOGO INTRO SPLASH SCREEN
+   ========================================================================== */
+
+.wm-splash {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  z-index: 999999;
+  background: #040407;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  cursor: pointer;
+  user-select: none;
+  transition:
+    opacity 0.65s cubic-bezier(0.16, 1, 0.3, 1),
+    transform 0.7s cubic-bezier(0.16, 1, 0.3, 1),
+    visibility 0.7s;
+}
+
+/* ── Ambient Background Lighting ── */
+.wm-splash__glow {
+  position: absolute;
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+.wm-splash__glow--center {
+  width: 520px;
+  height: 520px;
+  background: radial-gradient(circle, rgba(255, 61, 36, 0.32) 0%, rgba(255, 61, 36, 0.08) 45%, transparent 70%);
+  filter: blur(40px);
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  animation: splashPulse 3s infinite ease-in-out alternate;
+}
+
+.wm-splash__glow--ambient {
+  width: 900px;
+  height: 900px;
+  background: radial-gradient(circle, rgba(255, 61, 36, 0.12) 0%, transparent 65%);
+  filter: blur(80px);
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+}
+
+@keyframes splashPulse {
+  0% {
+    transform: translate(-50%, -50%) scale(0.92);
+    opacity: 0.65;
+  }
+  100% {
+    transform: translate(-50%, -50%) scale(1.1);
+    opacity: 1;
+  }
+}
+
+/* Tech dot grid overlay */
+.wm-splash__grid {
+  position: absolute;
+  inset: 0;
+  background-image:
+    radial-gradient(rgba(255, 255, 255, 0.08) 1px, transparent 1px);
+  background-size: 32px 32px;
+  opacity: 0.45;
+  pointer-events: none;
+}
+
+/* Vignette border */
+.wm-splash__vignette {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at center, transparent 35%, #040407 90%);
+  pointer-events: none;
+}
+
+/* ── Main Content Container ── */
+.wm-splash__content {
+  position: relative;
+  z-index: 10;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  padding: 24px;
+  max-width: 500px;
+  width: 100%;
+}
+
+/* ── Logo Stage (Floating & Pulse Rings) ── */
+.wm-splash__logo-stage {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  animation: logoStageFloat 4s ease-in-out infinite alternate;
+}
+
+@keyframes logoStageFloat {
+  0% {
+    transform: translateY(4px);
+  }
+  100% {
+    transform: translateY(-8px);
+  }
+}
+
+/* Radar Dispatch Pulse Rings */
+.wm-splash__radar-ring {
+  position: absolute;
+  border-radius: 36px;
+  border: 1.5px solid rgba(255, 61, 36, 0.55);
+  box-shadow: 0 0 24px rgba(255, 61, 36, 0.4);
+  pointer-events: none;
+  z-index: 1;
+  opacity: 0;
+}
+
+.wm-splash__radar-ring--1 {
+  animation: radarWave 3.6s cubic-bezier(0.16, 1, 0.3, 1) infinite;
+}
+
+.wm-splash__radar-ring--2 {
+  animation: radarWave 3.6s cubic-bezier(0.16, 1, 0.3, 1) infinite 1.2s;
+}
+
+.wm-splash__radar-ring--3 {
+  animation: radarWave 3.6s cubic-bezier(0.16, 1, 0.3, 1) infinite 2.4s;
+}
+
+@keyframes radarWave {
+  0% {
+    width: min(340px, 78vw);
+    height: min(340px, 78vw);
+    opacity: 0.85;
+    transform: scale(0.96);
+  }
+  60% {
+    opacity: 0.35;
+  }
+  100% {
+    width: min(480px, 110vw);
+    height: min(480px, 110vw);
+    opacity: 0;
+    transform: scale(1.35);
+  }
+}
+
+/* ── Logo Container & Frame ── */
+.wm-splash__logo-wrap {
+  position: relative;
+  z-index: 5;
+  width: min(340px, 78vw);
+  height: min(340px, 78vw);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 24px;
+  background: #000000;
+  border: 1.5px solid rgba(255, 61, 36, 0.45);
+  box-shadow:
+    0 0 45px rgba(255, 61, 36, 0.4),
+    0 24px 70px rgba(0, 0, 0, 0.85),
+    inset 0 0 20px rgba(255, 61, 36, 0.18);
+  overflow: hidden;
+  animation:
+    splashLogoEntrance 1s cubic-bezier(0.16, 1, 0.3, 1) both,
+    logoGlowBreath 3.5s ease-in-out infinite alternate 1s;
+}
+
+@keyframes splashLogoEntrance {
+  0% {
+    opacity: 0;
+    transform: scale(0.82) translateY(24px);
+    box-shadow: 0 0 0 rgba(255, 61, 36, 0);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+    box-shadow:
+      0 0 45px rgba(255, 61, 36, 0.4),
+      0 24px 70px rgba(0, 0, 0, 0.85),
+      inset 0 0 20px rgba(255, 61, 36, 0.18);
+  }
+}
+
+@keyframes logoGlowBreath {
+  0% {
+    border-color: rgba(255, 61, 36, 0.4);
+    box-shadow:
+      0 0 35px rgba(255, 61, 36, 0.35),
+      0 20px 60px rgba(0, 0, 0, 0.8),
+      inset 0 0 15px rgba(255, 61, 36, 0.15);
+  }
+  100% {
+    border-color: rgba(255, 61, 36, 0.85);
+    box-shadow:
+      0 0 65px rgba(255, 61, 36, 0.65),
+      0 0 120px rgba(255, 61, 36, 0.28),
+      0 24px 70px rgba(0, 0, 0, 0.9),
+      inset 0 0 30px rgba(255, 61, 36, 0.3);
+  }
+}
+
+.wm-splash__logo-img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+  filter: contrast(1.12) brightness(1.12);
+  animation: logoImgBreath 4s ease-in-out infinite alternate 1s;
+}
+
+@keyframes logoImgBreath {
+  0% {
+    transform: scale(1);
+    filter: contrast(1.12) brightness(1.12);
+  }
+  100% {
+    transform: scale(1.035);
+    filter: contrast(1.18) brightness(1.18);
+  }
+}
+
+/* Glowing energy ring around logo frame */
+.wm-splash__logo-glow-ring {
+  position: absolute;
+  inset: -2px;
+  border-radius: 26px;
+  background: linear-gradient(135deg, rgba(255, 61, 36, 0.85) 0%, transparent 45%, rgba(255, 107, 26, 0.85) 100%);
+  opacity: 0.6;
+  pointer-events: none;
+  animation: ringRotate 4s linear infinite;
+}
+
+@keyframes ringRotate {
+  0% { filter: hue-rotate(0deg); opacity: 0.55; }
+  50% { opacity: 0.95; }
+  100% { filter: hue-rotate(25deg); opacity: 0.55; }
+}
+
+/* Shimmer scanline sweep across the logo */
+.wm-splash__logo-shimmer {
+  position: absolute;
+  top: 0;
+  left: -140%;
+  width: 70%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent 0%, rgba(255, 255, 255, 0.28) 45%, rgba(255, 255, 255, 0.45) 50%, rgba(255, 255, 255, 0.28) 55%, transparent 100%);
+  transform: skewX(-24deg);
+  pointer-events: none;
+  animation: logoShimmer 2.4s infinite ease-in-out;
+  animation-delay: 0.8s;
+  z-index: 10;
+}
+
+@keyframes logoShimmer {
+  0% { left: -140%; }
+  65%, 100% { left: 200%; }
+}
+
+/* ── Brand Metadata & Typography ── */
+.wm-splash__meta {
+  margin-top: 24px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  animation: splashFadeUp 0.8s cubic-bezier(0.16, 1, 0.3, 1) 0.3s both;
+}
+
+.wm-splash__pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 5px 14px;
+  border-radius: 100px;
+  background: rgba(255, 61, 36, 0.12);
+  border: 1px solid rgba(255, 61, 36, 0.3);
+  color: #FF6B4A;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+}
+
+.wm-splash__pill-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #22C55E;
+  box-shadow: 0 0 8px #22C55E;
+  animation: dotPulse 1.5s infinite ease-in-out;
+}
+
+@keyframes dotPulse {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.5; transform: scale(0.85); }
+}
+
+.wm-splash__brand-title {
+  font-size: clamp(28px, 6vw, 36px);
+  font-weight: 900;
+  letter-spacing: -0.02em;
+  line-height: 1;
+  margin: 4px 0 0 0;
+  font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+}
+
+.wm-splash__brand-wing {
+  color: #FFFFFF;
+  text-shadow: 0 2px 14px rgba(255, 255, 255, 0.4);
+}
+
+.wm-splash__brand-man {
+  background: linear-gradient(135deg, #FF6B4A 0%, #FF2E12 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  margin-left: 2px;
+  filter: drop-shadow(0 2px 14px rgba(255, 61, 36, 0.6));
+}
+
+.wm-splash__brand-sub {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.65);
+  margin: 0;
+}
+
+/* ── Progress Loader Line ── */
+.wm-splash__loader {
+  width: min(280px, 80vw);
+  margin-top: 26px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  animation: splashFadeUp 0.8s cubic-bezier(0.16, 1, 0.3, 1) 0.45s both;
+}
+
+.wm-splash__loader-bar {
+  width: 100%;
+  height: 3px;
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 4px;
+  overflow: hidden;
+  position: relative;
+}
+
+.wm-splash__loader-fill {
+  height: 100%;
+  background: linear-gradient(90deg, #FF6B4A 0%, #FF3D24 50%, #FFA114 100%);
+  border-radius: 4px;
+  box-shadow: 0 0 12px rgba(255, 61, 36, 0.85);
+  transition: width 0.15s ease-out;
+}
+
+.wm-splash__loader-info {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  color: rgba(255, 255, 255, 0.45);
+}
+
+.wm-splash__status-text {
+  color: rgba(255, 255, 255, 0.65);
+}
+
+.wm-splash__percent {
+  color: #FF3D24;
+  font-variant-numeric: tabular-nums;
+  font-weight: 800;
+}
+
+/* ── Skip Button ── */
+.wm-splash__skip-btn {
+  position: absolute;
+  bottom: 28px;
+  background: transparent;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  color: rgba(255, 255, 255, 0.5);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  padding: 8px 18px;
+  border-radius: 100px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+  transition: all 0.25s ease;
+  z-index: 20;
+}
+
+.wm-splash__skip-btn:hover {
+  background: rgba(255, 61, 36, 0.15);
+  border-color: rgba(255, 61, 36, 0.5);
+  color: #FFFFFF;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 18px rgba(255, 61, 36, 0.25);
+}
+
+/* ── Global Keyframes ── */
+@keyframes splashFadeUp {
+  0% {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ── Phase States ── */
+.wm-splash--exiting {
+  opacity: 0;
+  transform: scale(1.05);
+  filter: blur(8px);
+  pointer-events: none;
+}

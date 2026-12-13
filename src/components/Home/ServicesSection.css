@@ -1,0 +1,520 @@
+/* ==========================================================================
+   SERVICES SECTION — 3 DISTINCT DIVIDED SUB-SECTIONS
+   1. Roadside Assistance
+   2. Specialized Vehicle Services
+   3. Accident Management
+   - Consistent light blue-gray ambient canvas with left vertical indicator line
+   - Dedicated clean headers with numbering & tags
+   - Deep dark navy cards with local photos, telemetry chips, and hover effects
+   ========================================================================== */
+
+.honk-services-section {
+  position: relative;
+  width: 100%;
+  background-color: #ECF4F9;
+  padding-top: var(--section-padding-top);
+  padding-bottom: var(--section-padding-bottom);
+  overflow: hidden;
+  box-sizing: border-box;
+  font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+}
+
+.honk-services-container {
+  position: relative;
+  width: min(100% - 2 * var(--container-pad), 1640px);
+  margin-inline: auto;
+  box-sizing: border-box;
+  /* Left gradient accent line matching the screenshot */
+  border-left: 2px solid transparent;
+  border-image: linear-gradient(180deg, #a855f7 0%, #d946ef 35%, #f97316 85%, transparent 100%) 1;
+  padding-left: 40px;
+}
+
+/* ── Master Section Header ── */
+.honk-services-master-header {
+  margin-bottom: var(--heading-content-gap);
+  max-width: 840px;
+}
+
+/* Eyebrow */
+.honk-services-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+
+.honk-services-eyebrow-bars {
+  display: inline-flex;
+  align-items: flex-end;
+  gap: 3px;
+  height: 14px;
+}
+
+.honk-services-bar {
+  width: 3px;
+  background-color: #9333ea;
+  border-radius: 2px;
+}
+
+.honk-services-bar--1 {
+  height: 8px;
+}
+
+.honk-services-bar--2 {
+  height: 14px;
+}
+
+.honk-services-bar--3 {
+  height: 11px;
+}
+
+.honk-services-eyebrow-text {
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1.4;
+  color: #9333ea;
+  letter-spacing: 0.02em;
+}
+
+/* Main Title */
+.honk-services-master-title {
+  font-size: var(--text-section-title);
+  font-weight: 600;
+  line-height: 1.15;
+  letter-spacing: -0.025em;
+  color: #1e293b;
+  margin: 0;
+}
+
+/* ── Groups Wrapper ── */
+.honk-services-groups-wrapper {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+/* ── Individual Sub-Section Group ── */
+.honk-service-group {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Group Header */
+.honk-service-group__header {
+  margin-bottom: 32px;
+  max-width: 760px;
+}
+
+.honk-service-group__tag-wrap {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+
+.honk-service-group__index {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: rgba(147, 51, 234, 0.12);
+  border: 1px solid rgba(147, 51, 234, 0.3);
+  color: #9333ea;
+  font-size: 11px;
+  font-weight: 800;
+}
+
+.honk-service-group__tag {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #64748b;
+}
+
+.honk-service-group__title {
+  font-size: var(--text-subheading);
+  font-weight: 600;
+  line-height: 1.2;
+  color: #0f172a;
+  margin: 0 0 10px 0;
+  letter-spacing: -0.02em;
+}
+
+.honk-service-group__subtitle {
+  font-size: var(--text-lead);
+  font-weight: 400;
+  line-height: 1.6;
+  color: #000;
+  margin: 0;
+  max-width: 640px;
+}
+
+/* ── Cards Grid ── */
+.honk-services-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--card-grid-gap);
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.honk-services-grid--4 {
+  grid-template-columns: repeat(4, 1fr);
+}
+
+.honk-services-grid--3 {
+  grid-template-columns: repeat(3, 1fr);
+}
+
+.honk-services-grid--2 {
+  grid-template-columns: repeat(2, 1fr);
+  max-width: 900px;
+}
+
+/* ── Card Shell ── */
+.honk-service-card {
+  position: relative;
+  background: #091522;
+  border-radius: 22px;
+  padding: var(--card-inner-padding);
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+  box-shadow:
+    0 16px 45px rgba(9, 21, 34, 0.22),
+    0 4px 14px rgba(9, 21, 34, 0.12);
+  border: 1px solid rgba(40, 75, 110, 0.35);
+  transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.4s ease, border-color 0.4s ease;
+  overflow: hidden;
+}
+
+/* Dynamic Mouse Tracking Spotlight */
+.honk-service-card__spotlight {
+  position: absolute;
+  inset: 0;
+  border-radius: 22px;
+  background: radial-gradient(380px circle at var(--spotlight-x, 50%) var(--spotlight-y, 50%),
+      rgba(56, 189, 248, 0.22),
+      transparent 65%);
+  opacity: 0;
+  pointer-events: none;
+  z-index: 1;
+  transition: opacity 0.35s ease;
+  mix-blend-mode: screen;
+}
+
+.honk-service-card:hover .honk-service-card__spotlight {
+  opacity: 1;
+}
+
+.honk-service-card:hover {
+  transform: translateY(-7px);
+  border-color: rgba(56, 189, 248, 0.45);
+  box-shadow:
+    0 26px 60px rgba(9, 21, 34, 0.38),
+    0 0 30px rgba(56, 189, 248, 0.14);
+}
+
+/* 1. Header Tag */
+.honk-service-card__header {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 16px;
+}
+
+.honk-service-card__header-icon {
+  color: #64748b;
+  flex-shrink: 0;
+}
+
+.honk-service-card__tag {
+  font-size: 10px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: #94a3b8;
+}
+
+/* 2. Embedded Media Display */
+.honk-service-card__media-wrap {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  border-radius: 14px;
+  overflow: hidden;
+  margin-bottom: 20px;
+  background: #050b12;
+  box-shadow: inset 0 0 20px rgba(0, 0, 0, 0.8);
+}
+
+.honk-service-card__img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.honk-service-card:hover .honk-service-card__img {
+  transform: scale(1.06);
+}
+
+.honk-service-card__img-gradient {
+  position: absolute;
+  inset: 0;
+  /* background: linear-gradient(180deg, rgba(9, 21, 34, 0.1) 0%, rgba(9, 21, 34, 0.5) 100%); */
+  pointer-events: none;
+}
+
+/* Telemetry Metric Chip */
+.honk-service-card__chip {
+  position: absolute;
+  bottom: 10px;
+  right: 10px;
+  z-index: 2;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 9px;
+  background: rgba(9, 21, 34, 0.85);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  border-radius: 999px;
+  font-size: 9.5px;
+  font-weight: 700;
+  color: #e2e8f0;
+}
+
+.honk-service-card__chip-val {
+  color: #38bdf8;
+}
+
+.honk-service-card__chip-sep {
+  opacity: 0.4;
+}
+
+.honk-service-card__chip-lbl {
+  color: #94a3b8;
+  font-size: 9px;
+}
+
+/* 3. Title & Body Content */
+.honk-service-card__body {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+
+.honk-service-card__title {
+  font-size: var(--text-card-title);
+  font-weight: 700;
+  line-height: 1.3;
+  color: #ffffff;
+  margin: 0 0 10px 0;
+  letter-spacing: -0.015em;
+  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.4);
+}
+
+.honk-service-card__desc {
+  font-size: var(--text-card-desc);
+  font-weight: 400;
+  line-height: 1.55;
+  color: #fff;
+  margin: 0 0 18px 0;
+  flex: 1;
+}
+
+/* Action Button */
+.honk-service-card__action {
+  margin-top: auto;
+}
+
+.honk-service-card__btn {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  min-height: 40px;
+  min-width: 140px;
+  padding: 10px 20px;
+  border-radius: var(--radius-btn, 9999px);
+  white-space: nowrap;
+  box-sizing: border-box;
+  background: #cde4f7;
+  border: 1px solid rgba(255, 255, 255, 0.7);
+  color: #0b1e36;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+  letter-spacing: 0.01em;
+  box-shadow:
+    0 4px 14px rgba(0, 0, 0, 0.25),
+    inset 0 1px 1px rgba(255, 255, 255, 0.9);
+}
+
+.honk-service-card__btn::before {
+  content: '';
+  position: absolute;
+  inset: -5px;
+  border-radius: 9999px;
+  border: 1px solid rgba(56, 189, 248, 0.45);
+  pointer-events: none;
+  transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.honk-service-card__btn-arrow {
+  color: #0b1e36;
+  transition: transform 0.25s ease;
+}
+
+.honk-service-card__btn:hover {
+  background: #deeffa;
+  color: #071526;
+  transform: translateY(-2px);
+  box-shadow:
+    0 8px 22px rgba(0, 0, 0, 0.35),
+    0 0 16px rgba(180, 220, 255, 0.4),
+    inset 0 1px 1px #ffffff;
+}
+
+.honk-service-card__btn:hover::before {
+  inset: -7px;
+  border-color: rgba(56, 189, 248, 0.8);
+  box-shadow: 0 0 12px rgba(56, 189, 248, 0.35);
+}
+
+.honk-service-card__btn:hover .honk-service-card__btn-arrow {
+  color: #071526;
+  transform: translateX(4px);
+}
+
+/* ── View All Services Footer CTA ── */
+.honk-services-footer {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin-top: 44px;
+}
+
+.honk-services-view-all-btn {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  min-height: 52px;
+  padding: 12px 34px;
+  border-radius: 9999px;
+  background: #0A1422;
+  color: #ffffff;
+  border: 1px solid rgba(56, 189, 248, 0.45);
+  font-family: inherit;
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  cursor: pointer;
+  transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+  box-shadow:
+    0 10px 26px rgba(10, 20, 34, 0.22),
+    0 0 16px rgba(56, 189, 248, 0.14),
+    inset 0 1px 1px rgba(255, 255, 255, 0.14);
+}
+
+.honk-services-view-all-btn::before {
+  content: '';
+  position: absolute;
+  inset: -6px;
+  border-radius: 9999px;
+  border: 1px solid rgba(10, 20, 34, 0.22);
+  pointer-events: none;
+  transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.honk-services-view-all-btn__arrow {
+  color: #38bdf8;
+  transition: transform 0.25s ease;
+}
+
+.honk-services-view-all-btn:hover {
+  background: #0f2036;
+  border-color: #38bdf8;
+  transform: translateY(-2px);
+  box-shadow:
+    0 14px 32px rgba(10, 20, 34, 0.32),
+    0 0 22px rgba(56, 189, 248, 0.28),
+    inset 0 1px 1px rgba(255, 255, 255, 0.22);
+}
+
+.honk-services-view-all-btn:hover::before {
+  inset: -8px;
+  border-color: rgba(2, 132, 199, 0.45);
+}
+
+.honk-services-view-all-btn:hover .honk-services-view-all-btn__arrow {
+  transform: translateX(4px);
+}
+
+.honk-services-view-all-btn:active {
+  transform: translateY(0);
+}
+
+/* ── Responsive Breakpoints ── */
+@media (max-width: 1200px) {
+  .honk-services-grid--4 {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .honk-services-grid--3 {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+@media (max-width: 900px) {
+
+  .honk-services-grid--3,
+  .honk-services-grid--4 {
+    grid-template-columns: 1fr;
+    max-width: 580px;
+  }
+
+  .honk-services-container {
+    padding-left: 20px;
+    border-left: none;
+  }
+
+  .honk-services-groups-wrapper {
+    gap: 50px;
+  }
+}
+
+@media (max-width: 640px) {
+  .honk-services-container {
+    padding-left: 0;
+    padding-right: 0;
+    border-left: none;
+  }
+
+  .honk-service-card {
+    border-radius: 16px;
+  }
+
+  .honk-service-card__metric-val {
+    font-size: 1.7rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .honk-services-container {
+    padding-left: 0;
+    padding-right: 0;
+  }
+}

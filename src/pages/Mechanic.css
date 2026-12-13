@@ -1,0 +1,811 @@
+/* ==========================================================================
+   WINGMAN — FOR MECHANIC PAGE ("JOIN THE FLEET")
+   FLOW THEME ALIGNED WITH SERVICES & HOW IT WORKS & DESIGN_STANDARD.md:
+   1. Dark Hero Section (#060a12) with 3D Image Carousel & Glowing Streamers
+   2. Clean Light White Section (#FFFFFF) — "How Provider Earnings Work"
+   3. Clean Light Slate Section (#F8FAFC) — "What You'll Need" (Requirements)
+   4. Deep Dark Obsidian Section (#060a12) — "Download the Mechanic App"
+   ========================================================================== */
+
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800;900&display=swap');
+@import '../styles/tokens.css';
+
+/* ── Page Base (Atmosphere matches Services page) ── */
+.mechanic-page {
+  position: relative;
+  min-height: 100vh;
+  background-color: #FFFFFF;
+  color: #0f172a;
+  overflow-x: clip;
+  font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+}
+
+.mechanic-page-hero {
+  height: 100vh;
+}
+
+/* ── Section Header (Centered Clean Light Hierarchy) ── */
+.mechanic-section-header {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  margin: 0 auto var(--heading-content-gap) auto;
+  max-width: 820px;
+}
+
+/* Eyebrow Pill */
+.mechanic-eyebrow-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 18px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.95);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(148, 163, 184, 0.35);
+  box-shadow: 0 2px 10px rgba(15, 23, 42, 0.04);
+  font-size: var(--text-label);
+  font-weight: var(--text-label-weight);
+  line-height: var(--text-label-line-height);
+  letter-spacing: 0.14em;
+  color: #0284c7;
+  margin-bottom: var(--label-title-gap);
+  text-transform: uppercase;
+}
+
+.mechanic-eyebrow-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #FF5E00;
+  box-shadow: 0 0 8px rgba(255, 94, 0, 0.7);
+}
+
+.mechanic-section-title {
+  color: #0f172a;
+  margin: 0 0 var(--title-lead-gap) 0;
+}
+
+.mechanic-section-subtitle {
+  color: #475569;
+  max-width: 720px;
+  margin: 0 auto;
+}
+
+/* ==========================================================================
+   SECTION 2: HOW PROVIDER EARNINGS WORK (CLEAN LIGHT WHITE #FFFFFF)
+   ========================================================================== */
+
+.mechanic-earnings-section {
+  position: relative;
+  z-index: 2;
+  background-color: #FFFFFF;
+  color: #0f172a;
+}
+
+.mechanic-earnings-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: var(--card-gap);
+  position: relative;
+}
+
+.earnings-card {
+  background-color: #060a12;
+  background-image:
+    radial-gradient(circle 950px at 50% 10%, rgba(18, 38, 58, 0.55) 0%, rgba(9, 20, 32, 0.85) 55%, #050912 100%),
+    linear-gradient(180deg, #070c18 0%, #060a12 50%, #03060a 100%);
+  border: 1px solid rgba(56, 189, 248, 0.22);
+  border-radius: 24px;
+  position: relative;
+  transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  overflow: visible;
+  box-shadow:
+    0 16px 40px -6px rgba(2, 6, 14, 0.4),
+    0 4px 12px rgba(2, 6, 14, 0.2),
+    inset 0 1px 0 rgba(255, 255, 255, 0.08);
+}
+
+.earnings-card-glow {
+  position: absolute;
+  inset: 0;
+  border-radius: 24px;
+  opacity: 0;
+  transition: opacity 0.35s ease;
+  pointer-events: none;
+}
+
+.earnings-card:hover .earnings-card-glow {
+  opacity: 1;
+}
+
+.earnings-card:hover {
+  transform: translateY(-6px);
+  border-color: rgba(56, 189, 248, 0.5);
+  box-shadow:
+    0 24px 60px -8px rgba(0, 0, 0, 0.6),
+    0 0 26px rgba(56, 189, 248, 0.22);
+}
+
+/* 16:9 Photographic Image Showcase */
+.earnings-img-wrapper {
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  border-radius: 16px;
+  margin-bottom: var(--card-gap);
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  position: relative;
+  background: #091522;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.35);
+}
+
+.earnings-step-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.earnings-card:hover .earnings-step-img {
+  transform: scale(1.08);
+}
+
+.earnings-img-overlay {
+  display: none;
+}
+
+.earnings-card-title {
+  margin-bottom: var(--label-title-gap);
+  color: #ffffff;
+  letter-spacing: -0.015em;
+}
+
+.earnings-card-desc {
+  color: #cbd5e1;
+  margin-bottom: var(--card-gap);
+  flex: 1;
+}
+
+.earnings-card-metric {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 14px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  color: #e2e8f0;
+}
+
+/* Connector Arrow Between Steps (Desktop) */
+.earnings-connector {
+  position: absolute;
+  right: -21px;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 10;
+  pointer-events: none;
+}
+
+.earnings-connector-circle {
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  background: #091522;
+  border: 1px solid rgba(56, 189, 248, 0.35);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.4);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #38bdf8;
+  transition: all 0.3s ease;
+}
+
+.earnings-card:hover .earnings-connector-circle {
+  border-color: #38bdf8;
+  box-shadow: 0 10px 24px rgba(56, 189, 248, 0.35);
+  transform: scale(1.08);
+}
+
+.earnings-card-border-fx {
+  position: absolute;
+  bottom: 0;
+  left: 24px;
+  right: 24px;
+  height: 3px;
+  border-radius: 3px;
+  opacity: 0;
+  transition: opacity 0.35s ease;
+}
+
+.earnings-card:hover .earnings-card-border-fx {
+  opacity: 1;
+}
+
+/* ==========================================================================
+   SECTION 3: WHAT YOU'LL NEED (CLEAN LIGHT SLATE #F8FAFC)
+   ========================================================================== */
+
+.mechanic-requirements-section {
+  position: relative;
+  z-index: 2;
+  background-color: #F8FAFC;
+  color: #0f172a;
+}
+
+.mechanic-req-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: var(--card-gap);
+  margin-bottom: var(--heading-content-gap);
+}
+
+.req-card {
+  background-color: #060a12;
+  background-image:
+    radial-gradient(circle 950px at 50% 10%, rgba(18, 38, 58, 0.55) 0%, rgba(9, 20, 32, 0.85) 55%, #050912 100%),
+    linear-gradient(180deg, #070c18 0%, #060a12 50%, #03060a 100%);
+  border: 1px solid rgba(56, 189, 248, 0.22);
+  border-radius: 24px;
+  position: relative;
+  transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  box-shadow:
+    0 16px 40px -6px rgba(2, 6, 14, 0.4),
+    0 4px 12px rgba(2, 6, 14, 0.2),
+    inset 0 1px 0 rgba(255, 255, 255, 0.08);
+}
+
+.req-card-glow {
+  position: absolute;
+  inset: 0;
+  border-radius: 24px;
+  opacity: 0;
+  transition: opacity 0.35s ease;
+  pointer-events: none;
+}
+
+.req-card:hover .req-card-glow {
+  opacity: 1;
+}
+
+.req-card:hover {
+  transform: translateY(-6px);
+  border-color: rgba(56, 189, 248, 0.5);
+  box-shadow:
+    0 24px 60px -8px rgba(0, 0, 0, 0.6),
+    0 0 24px rgba(56, 189, 248, 0.22);
+}
+
+.req-icon-wrapper {
+  width: 66px;
+  height: 66px;
+  border-radius: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: var(--card-gap);
+  border: 1px solid;
+  transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.req-card:hover .req-icon-wrapper {
+  transform: scale(1.08) rotate(3deg);
+}
+
+.req-card-title {
+  margin-bottom: var(--label-title-gap);
+  color: #ffffff;
+}
+
+.req-card-desc {
+  color: #cbd5e1;
+}
+
+.req-card-border-fx {
+  position: absolute;
+  bottom: 0;
+  left: 24px;
+  right: 24px;
+  height: 3px;
+  border-radius: 3px;
+  opacity: 0;
+  transition: opacity 0.35s ease;
+}
+
+.req-card:hover .req-card-border-fx {
+  opacity: 1;
+}
+
+/* Onboarding Banner (Frosted Dark Glass Strip) */
+.mechanic-onboarding-banner {
+  background: rgba(9, 15, 26, 0.95);
+  border: 1px solid rgba(56, 189, 248, 0.32);
+  border-radius: 22px;
+  padding: 26px 36px;
+  display: flex;
+  align-items: center;
+  gap: var(--card-gap);
+  box-shadow:
+    0 20px 50px -10px rgba(0, 0, 0, 0.5),
+    inset 0 1px 0 rgba(255, 255, 255, 0.1);
+  transition: all 0.3s ease;
+}
+
+.mechanic-onboarding-banner:hover {
+  border-color: rgba(56, 189, 248, 0.6);
+  box-shadow:
+    0 24px 60px -8px rgba(0, 0, 0, 0.6),
+    0 0 24px rgba(56, 189, 248, 0.2);
+  transform: translateY(-2px);
+}
+
+.banner-icon {
+  background: rgba(56, 189, 248, 0.15);
+  border: 1px solid rgba(56, 189, 248, 0.35);
+  color: #38bdf8;
+  width: 48px;
+  height: 48px;
+  border-radius: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.banner-text {
+  flex: 1;
+  font-size: var(--text-lead);
+  font-weight: var(--text-lead-weight);
+  color: #e2e8f0;
+  line-height: var(--text-lead-line-height);
+  margin: 0;
+}
+
+.banner-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: #38bdf8;
+  font-weight: var(--text-button-link-weight);
+  text-decoration: none;
+  font-size: var(--text-button-link);
+  white-space: nowrap;
+  transition: all 0.25s ease;
+}
+
+.banner-link:hover {
+  color: #FF5E00;
+  gap: 12px;
+}
+
+.banner-link-arrow {
+  transition: transform 0.25s ease;
+}
+
+.banner-link:hover .banner-link-arrow {
+  transform: translateX(4px);
+}
+
+/* ==========================================================================
+   SECTION 4: DOWNLOAD THE MECHANIC APP (DEEP DARK OBSIDIAN #060a12)
+   ========================================================================== */
+
+.mechanic-download-section {
+  position: relative;
+  z-index: 2;
+  background-color: #FFFFFF;
+  overflow: hidden;
+}
+
+/* Radiance Glows */
+.mechanic-download-glow {
+  position: absolute;
+  pointer-events: none;
+  border-radius: 50%;
+  filter: blur(120px);
+  z-index: 0;
+}
+
+.mechanic-download-glow--cyan {
+  width: 600px;
+  height: 600px;
+  background: radial-gradient(circle, rgba(56, 189, 248, 0.12) 0%, transparent 70%);
+  top: -100px;
+  right: 5%;
+}
+
+.mechanic-download-glow--orange {
+  width: 500px;
+  height: 500px;
+  background: radial-gradient(circle, rgba(255, 94, 0, 0.08) 0%, transparent 70%);
+  bottom: 0;
+  left: 5%;
+}
+
+/* Master Obsidian Card */
+.mechanic-download-card {
+  position: relative;
+  z-index: 1;
+  background-color: #060a12;
+  background-image:
+    radial-gradient(circle 950px at 50% 10%, rgba(18, 38, 58, 0.55) 0%, rgba(9, 20, 32, 0.85) 55%, #050912 100%),
+    linear-gradient(180deg, #070c18 0%, #060a12 50%, #03060a 100%);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(56, 189, 248, 0.28);
+  border-radius: 32px;
+  overflow: hidden;
+  box-shadow:
+    0 30px 80px -15px rgba(2, 6, 14, 0.35),
+    0 12px 30px -4px rgba(2, 6, 14, 0.2),
+    0 0 35px rgba(56, 189, 248, 0.12),
+    inset 0 1px 1px rgba(255, 255, 255, 0.12);
+}
+
+.mechanic-download-card__top-line {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: linear-gradient(90deg, #FF5E00 0%, #38bdf8 50%, #FF731D 100%);
+  box-shadow: 0 0 16px rgba(255, 94, 0, 0.6);
+}
+
+.download-split {
+  display: grid;
+  grid-template-columns: 0.95fr 1.05fr;
+  gap: var(--heading-content-gap);
+  align-items: center;
+  padding: clamp(36px, calc(36px + (34 * (100vw - 375px) / 1265)), 70px) clamp(24px, calc(24px + (40 * (100vw - 375px) / 1265)), 64px);
+}
+
+/* Phone Mockup Side */
+.download-visual {
+  display: flex;
+  justify-content: center;
+  position: relative;
+}
+
+.phone-mockup-wrapper {
+  position: relative;
+  width: 310px;
+  margin: 0 auto;
+  border-radius: 40px;
+  box-shadow: 0 30px 60px rgba(0, 0, 0, 0.6);
+  background: #111;
+  border: 10px solid #222;
+  padding: 8px;
+  overflow: hidden;
+  transition: transform 0.4s ease;
+}
+
+.phone-mockup-wrapper:hover {
+  transform: translateY(-6px);
+}
+
+.phone-notch {
+  position: absolute;
+  top: 12px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 90px;
+  height: 16px;
+  background: #0f172a;
+  border-radius: 12px;
+  z-index: 10;
+  box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.6);
+}
+
+.phone-mockup-img {
+  width: 100%;
+  border-radius: 26px;
+  display: block;
+}
+
+.phone-glow {
+  position: absolute;
+  top: 10%;
+  right: -20px;
+  width: 200px;
+  height: 200px;
+  background: radial-gradient(circle, rgba(56, 189, 248, 0.4) 0%, transparent 70%);
+  filter: blur(50px);
+  z-index: -1;
+}
+
+/* Content Side */
+.download-content {
+  display: flex;
+  flex-direction: column;
+}
+
+.download-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 16px;
+  border-radius: 999px;
+  background: rgba(14, 28, 44, 0.85);
+  border: 1px solid rgba(56, 189, 248, 0.35);
+  box-shadow: 0 0 16px rgba(56, 189, 248, 0.15);
+  font-size: var(--text-label);
+  font-weight: var(--text-label-weight);
+  line-height: var(--text-label-line-height);
+  letter-spacing: 0.15em;
+  color: #38bdf8;
+  margin-bottom: var(--label-title-gap);
+  align-self: flex-start;
+}
+
+.download-eyebrow__dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #38bdf8;
+  box-shadow: 0 0 8px #38bdf8;
+}
+
+.download-eyebrow__icon {
+  color: #38bdf8;
+}
+
+.download-title {
+  margin: 0 0 var(--title-lead-gap) 0;
+  color: #ffffff;
+}
+
+.download-subtitle {
+  color: #cbd5e1;
+  margin: 0 0 var(--heading-content-gap) 0;
+}
+
+.download-features-box {
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 24px;
+  padding: var(--card-padding);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.05);
+}
+
+.features-box-title {
+  color: #ffffff;
+  margin: 0 0 var(--label-title-gap) 0;
+}
+
+.features-box-desc {
+  color: #94a3b8;
+  margin: 0 0 var(--card-gap) 0;
+}
+
+.download-features-list {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 var(--heading-content-gap) 0;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.download-features-list li {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  font-size: var(--text-supporting);
+  font-weight: var(--text-supporting-weight);
+  color: #e2e8f0;
+  line-height: var(--text-supporting-line-height);
+}
+
+.check-icon-wrap {
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background: rgba(34, 197, 94, 0.15);
+  border: 1px solid rgba(34, 197, 94, 0.35);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  color: #22c55e;
+}
+
+.check-icon {
+  color: #22c55e;
+}
+
+/* Equal 2-Column Grid for Paired CTA Buttons */
+.download-store-buttons {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--card-gap);
+  margin-bottom: var(--card-gap);
+}
+
+.css-store-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: 14px;
+  padding: 12px 22px;
+  color: #ffffff;
+  text-decoration: none;
+  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+  min-height: var(--btn-large-min-height, 48px);
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.25);
+  box-sizing: border-box;
+}
+
+.css-store-btn:hover {
+  border-color: #FF5E00;
+  background: rgba(255, 94, 0, 0.14);
+  box-shadow: 0 10px 24px rgba(255, 94, 0, 0.28);
+  transform: translateY(-3px);
+}
+
+.css-store-btn.apple-btn:hover {
+  border-color: #ffffff;
+  background: rgba(255, 255, 255, 0.14);
+  box-shadow: 0 10px 24px rgba(255, 255, 255, 0.2);
+}
+
+.store-icon {
+  width: 26px;
+  height: 26px;
+  flex-shrink: 0;
+}
+
+.store-text-wrapper {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.store-small-text {
+  font-size: var(--text-micro);
+  font-weight: var(--text-micro-weight);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: #94a3b8;
+  line-height: 1;
+  margin-bottom: 3px;
+  display: block;
+}
+
+.store-large-text {
+  font-size: var(--text-button-link);
+  font-weight: 700;
+  color: #ffffff;
+  line-height: 1;
+  display: block;
+}
+
+.download-trust-hint {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: var(--text-supporting);
+  font-weight: var(--text-supporting-weight);
+  color: #94a3b8;
+  padding-top: 4px;
+}
+
+.download-trust-icon {
+  color: #22c55e;
+  flex-shrink: 0;
+}
+
+/* ==========================================================================
+   SCROLL REVEAL ANIMATIONS (MATCHING HOME & SERVICES)
+   ========================================================================== */
+
+.scroll-reveal-card {
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity 0.6s cubic-bezier(0.16, 1, 0.3, 1), transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+  will-change: opacity, transform;
+}
+
+.scroll-reveal-card.is-card-revealed {
+  opacity: 1;
+  transform: translateY(0);
+  transition-delay: var(--card-reveal-delay, 0s);
+}
+
+/* ==========================================================================
+   RESPONSIVE BREAKPOINTS (FLUID ADAPTATION)
+   ========================================================================== */
+
+@media (max-width: 1200px) {
+
+  .mechanic-earnings-grid,
+  .mechanic-req-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .earnings-connector {
+    display: none;
+  }
+}
+
+@media (max-width: 1024px) {
+  .mechanic-earnings-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .earnings-connector {
+    display: none;
+  }
+
+  .download-split {
+    grid-template-columns: 1fr;
+    text-align: center;
+  }
+
+  .download-eyebrow {
+    align-self: center;
+  }
+
+  .download-features-list li {
+    text-align: left;
+  }
+
+  .download-store-buttons {
+    justify-content: center;
+  }
+
+  .download-trust-hint {
+    justify-content: center;
+  }
+
+  .mechanic-onboarding-banner {
+    flex-direction: column;
+    text-align: center;
+  }
+}
+
+@media (max-width: 768px) {
+  .mechanic-page .services-hero {
+    padding-top: calc(var(--section-pad-top) + 40px);
+  }
+
+  .mechanic-earnings-grid,
+  .mechanic-req-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .mechanic-download-card {
+    border-radius: 24px;
+  }
+}
+
+@media (max-width: 640px) {
+  .download-store-buttons {
+    grid-template-columns: 1fr;
+  }
+
+  .css-store-btn {
+    width: 100%;
+  }
+}
+
+@media (max-width: 480px) {
+  .phone-mockup-wrapper {
+    width: 270px;
+  }
+}

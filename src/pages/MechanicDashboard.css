@@ -1,0 +1,3775 @@
+/* ═════════════════════════════════════════════════════════════════
+   WINGMAN MECHANIC PARTNER DASHBOARD STYLESHEET
+   Signature Palette: Cyan & Sky Blue (#0284C7, #0369A1, #38BDF8),
+   Obsidian (#060a12), Emerald (#10B981) for verification/earnings,
+   Glassmorphism (backdrop-filter 24px), High-Contrast Typography
+   ═════════════════════════════════════════════════════════════════ */
+
+.mech-page {
+  min-height: 100vh;
+  background-color: #060a12;
+  background-image:
+    radial-gradient(circle 950px at 50% 10%, rgba(18, 38, 58, 0.55) 0%, rgba(9, 20, 32, 0.85) 55%, #050912 100%),
+    linear-gradient(180deg, #070c18 0%, #060a12 50%, #03060a 100%);
+  color: #FFFFFF;
+  font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+  position: relative;
+  overflow-x: clip;
+  padding: 24px 28px 40px;
+}
+
+/* Background Atmosphere Glows (Matching User Dashboard & Footer) */
+.mech-mesh-glows {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  overflow: hidden;
+}
+
+.mech-glow-top-green {
+  position: absolute;
+  top: -150px;
+  right: 15%;
+  width: 650px;
+  height: 650px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(56, 189, 248, 0.14) 0%, rgba(14, 116, 144, 0.05) 45%, transparent 70%);
+  filter: blur(100px);
+}
+
+.mech-glow-orange {
+  position: absolute;
+  bottom: -200px;
+  left: 5%;
+  width: 750px;
+  height: 750px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(14, 42, 68, 0.45) 0%, rgba(8, 25, 42, 0.2) 50%, transparent 70%);
+  filter: blur(110px);
+}
+
+.mech-glow-bottom-blue {
+  position: absolute;
+  bottom: 10%;
+  right: -80px;
+  width: 600px;
+  height: 600px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(2, 132, 199, 0.16) 0%, transparent 70%);
+  filter: blur(110px);
+}
+
+/* Layout container */
+.mech-layout-container {
+  display: flex;
+  gap: 24px;
+  width: 100%;
+  max-width: 1480px;
+  margin: 0 auto;
+  position: relative;
+  z-index: 1;
+  align-items: flex-start;
+  min-height: calc(100vh - 48px);
+  transition: max-width 0.25s ease, gap 0.25s ease;
+}
+
+@media (min-width: 1536px) {
+  .mech-layout-container {
+    max-width: 1620px;
+    gap: 30px;
+  }
+}
+
+@media (min-width: 1750px) {
+  .mech-page {
+    padding: 28px 48px 56px;
+  }
+
+  .mech-layout-container {
+    max-width: 1760px;
+    gap: 34px;
+  }
+
+  .mech-sidebar {
+    width: 280px;
+  }
+}
+
+/* ─────────────────────────────────────────────────────────────
+   SIDEBAR
+   ───────────────────────────────────────────────────────────── */
+.mech-sidebar {
+  width: 270px;
+  flex-shrink: 0;
+  display: flex;
+  flex-direction: column;
+  background: rgba(14, 21, 37, 0.8);
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 24px;
+  padding: 24px 18px;
+  box-shadow: 0 12px 36px rgba(0, 0, 0, 0.45);
+  position: sticky;
+  top: 24px;
+  height: calc(100vh - 48px);
+  max-height: calc(100vh - 48px);
+  z-index: 50;
+  overflow-y: auto;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(2, 132, 199, 0.3) transparent;
+}
+
+.mech-sidebar::-webkit-scrollbar {
+  width: 4px;
+}
+
+.mech-sidebar::-webkit-scrollbar-thumb {
+  background: rgba(2, 132, 199, 0.3);
+  border-radius: 4px;
+}
+
+/* Profile Card in Sidebar */
+.mech-profile-card {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 16px;
+  margin-bottom: 16px;
+}
+
+.mech-avatar-wrap {
+  position: relative;
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  padding: 2px;
+  background: linear-gradient(135deg, #0284C7 0%, #10B981 100%);
+  flex-shrink: 0;
+}
+
+.mech-avatar {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  object-fit: cover;
+  display: block;
+}
+
+.mech-online-dot {
+  position: absolute;
+  bottom: 0;
+  right: 0;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  border: 2px solid #0e1525;
+  transition: background-color 0.3s;
+}
+
+.mech-online-dot.online {
+  background: #10B981;
+  box-shadow: 0 0 8px #10B981;
+}
+
+.mech-online-dot.offline {
+  background: #64748B;
+}
+
+.mech-meta {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.mech-name {
+  font-size: 14px;
+  font-weight: 700;
+  color: #FFFFFF;
+  margin: 0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.mech-badge-wrap {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 11px;
+  color: #38BDF8;
+  margin-top: 2px;
+}
+
+.mech-rating-star {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  font-size: 11px;
+  color: #FBBF24;
+  font-weight: 600;
+  margin-top: 2px;
+}
+
+/* Duty Toggle Box */
+.mech-duty-toggle-box {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 14px;
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.02);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  margin-bottom: 20px;
+  transition: all 0.25s ease;
+}
+
+.mech-duty-toggle-box.is-on {
+  background: rgba(16, 185, 129, 0.08);
+  border-color: rgba(16, 185, 129, 0.3);
+}
+
+.mech-duty-toggle-box.is-off {
+  background: rgba(239, 68, 68, 0.06);
+  border-color: rgba(239, 68, 68, 0.2);
+}
+
+.mech-duty-label-group {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.mech-pulse-circle {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #10B981;
+  box-shadow: 0 0 8px #10B981;
+  animation: mechPulse 1.6s infinite;
+}
+
+@keyframes mechPulse {
+  0% {
+    transform: scale(0.9);
+    opacity: 0.7;
+  }
+
+  50% {
+    transform: scale(1.3);
+    opacity: 1;
+  }
+
+  100% {
+    transform: scale(0.9);
+    opacity: 0.7;
+  }
+}
+
+.mech-pulse-circle.off {
+  background: #64748B;
+  box-shadow: none;
+  animation: none;
+}
+
+.mech-duty-text {
+  font-size: 12px;
+  font-weight: 700;
+  color: #FFFFFF;
+}
+
+.mech-switch-btn {
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 0;
+  display: flex;
+  align-items: center;
+}
+
+/* Navigation items */
+.mech-nav-menu {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  flex: 1;
+}
+
+.mech-nav-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 14px;
+  border-radius: 14px;
+  border: 1px solid transparent;
+  background: transparent;
+  color: rgba(255, 255, 255, 0.85);
+  font-size: 13.5px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+  width: 100%;
+  text-align: left;
+}
+
+.mech-nav-item:hover {
+  background: rgba(2, 132, 199, 0.12);
+  color: #FFFFFF;
+  transform: translateX(3px);
+}
+
+.mech-nav-item.is-active {
+  background: linear-gradient(135deg, rgba(2, 132, 199, 0.22) 0%, rgba(3, 105, 161, 0.15) 100%);
+  border-color: rgba(56, 189, 248, 0.45);
+  color: #38BDF8;
+  font-weight: 700;
+  box-shadow: 0 4px 16px rgba(2, 132, 199, 0.2);
+}
+
+.mech-nav-icon-wrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.mech-badge-pill {
+  position: absolute;
+  top: -6px;
+  right: -10px;
+  background: #0284C7;
+  color: #FFFFFF;
+  font-size: 10px;
+  font-weight: 800;
+  padding: 1px 5px;
+  border-radius: 999px;
+  box-shadow: 0 0 8px rgba(2, 132, 199, 0.5);
+}
+
+.mech-sidebar-footer {
+  margin-top: auto;
+  padding-top: 18px;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.mech-signout-btn {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  padding: 10px 14px;
+  border-radius: 12px;
+  background: rgba(239, 68, 68, 0.08);
+  border: 1px solid rgba(239, 68, 68, 0.2);
+  color: #F87171;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.mech-signout-btn:hover {
+  background: rgba(239, 68, 68, 0.16);
+  border-color: #EF4444;
+  color: #FFFFFF;
+}
+
+/* ─────────────────────────────────────────────────────────────
+   MAIN CONTENT AREA
+   ───────────────────────────────────────────────────────────── */
+.mech-main-area {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  min-width: 0;
+}
+
+/* ── Top Stat Strip ── */
+.mech-stats-strip {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+}
+
+.mech-stat-card {
+  background: rgba(14, 21, 37, 0.7);
+  backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 20px;
+  padding: 18px 20px;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  position: relative;
+  overflow: hidden;
+  transition: all 0.25s ease;
+}
+
+.mech-stat-card:hover {
+  border-color: rgba(255, 255, 255, 0.16);
+  transform: translateY(-2px);
+}
+
+.mech-stat-icon-wrap {
+  width: 48px;
+  height: 48px;
+  border-radius: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.mech-stat-content {
+  display: flex;
+  flex-direction: column;
+}
+
+.mech-stat-label {
+  font-size: 12px;
+  color: rgba(255, 255, 255, 0.55);
+  font-weight: 500;
+  margin-bottom: 2px;
+}
+
+.mech-stat-value {
+  font-size: 22px;
+  font-weight: 800;
+  color: #FFFFFF;
+  letter-spacing: -0.02em;
+}
+
+.mech-stat-sub {
+  font-size: 11px;
+  color: #10B981;
+  font-weight: 600;
+  margin-top: 2px;
+  display: flex;
+  align-items: center;
+  gap: 3px;
+}
+
+/* ── Active Job Banner / Spotlight Card ── */
+.mech-active-job-card {
+  background: linear-gradient(135deg, rgba(16, 185, 129, 0.1) 0%, rgba(14, 21, 37, 0.85) 100%);
+  border: 1.5px solid rgba(16, 185, 129, 0.35);
+  border-radius: 22px;
+  padding: 24px 26px;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.4), 0 0 24px rgba(16, 185, 129, 0.1);
+  position: relative;
+  overflow: hidden;
+}
+
+.mech-active-job-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 16px;
+}
+
+.mech-job-status-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: rgba(16, 185, 129, 0.18);
+  border: 1px solid rgba(16, 185, 129, 0.4);
+  color: #34D399;
+  font-size: 11px;
+  font-weight: 800;
+  padding: 4px 12px;
+  border-radius: 999px;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.mech-job-id-code {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 13px;
+  color: rgba(255, 255, 255, 0.6);
+}
+
+.mech-active-job-grid {
+  display: grid;
+  grid-template-columns: 1.4fr 1fr;
+  gap: 20px;
+}
+
+.mech-customer-details {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.mech-customer-title-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.mech-customer-avatar {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 2px solid rgba(255, 255, 255, 0.15);
+}
+
+.mech-customer-name {
+  font-size: 17px;
+  font-weight: 700;
+  color: #FFFFFF;
+  margin: 0;
+}
+
+.mech-customer-vehicle {
+  font-size: 12.5px;
+  color: #94A3B8;
+  margin: 2px 0 0 0;
+}
+
+.mech-job-problem-box {
+  background: rgba(0, 0, 0, 0.25);
+  border: 1px solid rgba(255, 255, 255, 0.07);
+  border-radius: 12px;
+  padding: 12px 14px;
+}
+
+.mech-problem-label {
+  font-size: 11px;
+  text-transform: uppercase;
+  color: #38BDF8;
+  font-weight: 700;
+  margin-bottom: 4px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.mech-problem-desc {
+  font-size: 13.5px;
+  color: #E2E8F0;
+  margin: 0;
+  line-height: 1.4;
+}
+
+.mech-active-location-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  color: #94A3B8;
+}
+
+.mech-active-job-actions {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 14px;
+  background: rgba(0, 0, 0, 0.2);
+  border-radius: 14px;
+  padding: 16px;
+  border: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.mech-action-eta-box {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.mech-eta-highlight {
+  font-size: 18px;
+  font-weight: 800;
+  color: #10B981;
+}
+
+.mech-comm-btn-row {
+  display: flex;
+  gap: 10px;
+}
+
+.mech-comm-btn {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 10px 14px;
+  border-radius: 10px;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  border: none;
+  transition: all 0.2s;
+}
+
+.mech-comm-btn.call {
+  background: #10B981;
+  color: #FFFFFF;
+}
+
+.mech-comm-btn.call:hover {
+  background: #059669;
+}
+
+.mech-comm-btn.chat {
+  background: rgba(255, 255, 255, 0.08);
+  color: #FFFFFF;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+}
+
+.mech-comm-btn.chat:hover {
+  background: rgba(255, 255, 255, 0.14);
+}
+
+.mech-finish-job-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 12px;
+  border-radius: 10px;
+  background: linear-gradient(135deg, #0284C7 0%, #0369A1 100%);
+  color: #FFFFFF;
+  font-weight: 700;
+  font-size: 13.5px;
+  border: none;
+  cursor: pointer;
+  transition: all 0.2s;
+  box-shadow: 0 4px 14px rgba(2, 132, 199, 0.35);
+}
+
+.mech-finish-job-btn:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 6px 18px rgba(2, 132, 199, 0.55);
+}
+
+/* ── Split Layout: Available Requests vs Wallet/Tools ── */
+.mech-dashboard-grid {
+  display: grid;
+  grid-template-columns: 1.4fr 1fr;
+  gap: 22px;
+}
+
+/* Request Cards Container */
+.mech-card-container {
+  background: rgba(14, 21, 37, 0.7);
+  backdrop-filter: blur(20px);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 22px;
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.mech-card-title-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.mech-card-title {
+  font-size: 17px;
+  font-weight: 800;
+  color: #FFFFFF;
+  margin: 0;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.mech-live-radar-tag {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 11px;
+  color: #10B981;
+  background: rgba(16, 185, 129, 0.12);
+  padding: 4px 10px;
+  border-radius: 999px;
+  border: 1px solid rgba(16, 185, 129, 0.3);
+  font-weight: 700;
+}
+
+.mech-jobs-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.mech-job-item {
+  background: rgba(255, 255, 255, 0.02);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  border-radius: 16px;
+  padding: 16px 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  transition: all 0.2s ease;
+}
+
+.mech-job-item:hover {
+  border-color: rgba(56, 189, 248, 0.4);
+  background: rgba(255, 255, 255, 0.04);
+}
+
+.mech-job-item-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.mech-job-badge-service {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  font-weight: 700;
+  color: #38BDF8;
+}
+
+.mech-job-dist-tag {
+  font-size: 12px;
+  color: #38BDF8;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.mech-job-desc-text {
+  font-size: 13.5px;
+  color: #E2E8F0;
+  margin: 0;
+  line-height: 1.4;
+}
+
+.mech-job-meta-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-top: 10px;
+  border-top: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.mech-job-price-est {
+  font-size: 15px;
+  font-weight: 800;
+  color: #10B981;
+}
+
+.mech-job-accept-btn {
+  background: linear-gradient(135deg, #0284C7 0%, #0369A1 100%);
+  color: #FFFFFF;
+  border: none;
+  border-radius: 8px;
+  padding: 8px 16px;
+  font-size: 12.5px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.2s;
+  box-shadow: 0 4px 12px rgba(2, 132, 199, 0.35);
+}
+
+.mech-job-accept-btn:hover {
+  background: linear-gradient(135deg, #0369A1 0%, #0284C7 100%);
+  transform: scale(1.02);
+  box-shadow: 0 6px 16px rgba(2, 132, 199, 0.5);
+}
+
+/* Right Column Cards */
+.mech-right-column {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+/* Wallet Card */
+.mech-wallet-card {
+  background: rgba(14, 21, 37, 0.7);
+  backdrop-filter: blur(20px);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 22px;
+  padding: 22px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.mech-wallet-balance-box {
+  background: linear-gradient(135deg, rgba(2, 132, 199, 0.18) 0%, rgba(16, 185, 129, 0.08) 100%);
+  border: 1px solid rgba(56, 189, 248, 0.3);
+  border-radius: 16px;
+  padding: 16px;
+}
+
+.mech-wallet-label {
+  font-size: 12px;
+  color: rgba(255, 255, 255, 0.6);
+  margin-bottom: 4px;
+}
+
+.mech-wallet-amount {
+  font-size: 26px;
+  font-weight: 800;
+  color: #FFFFFF;
+  letter-spacing: -0.02em;
+}
+
+.mech-payout-btn {
+  background: linear-gradient(135deg, #0284C7 0%, #0369A1 100%);
+  color: #FFFFFF;
+  border: none;
+  border-radius: 10px;
+  padding: 11px 16px;
+  font-size: 13.5px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  box-shadow: 0 4px 14px rgba(2, 132, 199, 0.35);
+}
+
+.mech-payout-btn:hover {
+  background: linear-gradient(135deg, #0369A1 0%, #0284C7 100%);
+  transform: translateY(-1px);
+  box-shadow: 0 6px 18px rgba(2, 132, 199, 0.55);
+}
+
+/* Tool Inventory Mini-Manager */
+.mech-tools-manager-card {
+  background: rgba(14, 21, 37, 0.7);
+  backdrop-filter: blur(20px);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 22px;
+  padding: 22px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.mech-tool-chip-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+/* Queue Filters (Emergency & Standard) */
+.mech-queue-filter-row {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  padding: 4px 0 8px;
+}
+
+.mech-filter-tab {
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  color: #94A3B8;
+  font-size: 12px;
+  font-weight: 600;
+  padding: 6px 14px;
+  border-radius: 999px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  transition: all 0.2s ease;
+}
+
+.mech-filter-tab:hover {
+  background: rgba(255, 255, 255, 0.09);
+  color: #FFFFFF;
+}
+
+.mech-filter-tab.active {
+  background: #0284C7;
+  border-color: #0284C7;
+  color: #FFFFFF;
+  box-shadow: 0 2px 10px rgba(2, 132, 199, 0.35);
+}
+
+.mech-filter-tab.emergency.active {
+  background: #EF4444;
+  border-color: #EF4444;
+  box-shadow: 0 2px 10px rgba(239, 68, 68, 0.35);
+}
+
+.mech-filter-tab.standard.active {
+  background: #0284C7;
+  border-color: #0284C7;
+  box-shadow: 0 2px 10px rgba(2, 132, 199, 0.35);
+}
+
+/* Request Type Badges */
+.mech-request-type-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 10.5px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  padding: 3px 9px;
+  border-radius: 6px;
+}
+
+.mech-request-type-badge.emergency {
+  background: rgba(239, 68, 68, 0.18);
+  border: 1px solid rgba(239, 68, 68, 0.4);
+  color: #F87171;
+}
+
+.mech-request-type-badge.standard {
+  background: rgba(2, 132, 199, 0.16);
+  border: 1px solid rgba(2, 132, 199, 0.35);
+  color: #38BDF8;
+}
+
+.mech-pulse-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  display: inline-block;
+}
+
+.mech-pulse-dot.red {
+  background: #EF4444;
+  box-shadow: 0 0 6px #EF4444;
+}
+
+.mech-pulse-dot.blue {
+  background: #0284C7;
+  box-shadow: 0 0 6px #0284C7;
+}
+
+/* Card item border highlights */
+.mech-job-item.is-emergency {
+  border-left: 3px solid #EF4444;
+}
+
+.mech-job-item.is-standard {
+  border-left: 3px solid #0284C7;
+}
+
+/* View Request Button - Signature Wingman Cyan */
+.mech-job-view-btn {
+  background: linear-gradient(135deg, #0284C7 0%, #0369A1 100%);
+  color: #FFFFFF;
+  border: none;
+  border-radius: 8px;
+  padding: 9px 18px;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.2s;
+  box-shadow: 0 4px 12px rgba(2, 132, 199, 0.35);
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.mech-job-view-btn:hover {
+  background: linear-gradient(135deg, #0369A1 0%, #0284C7 100%);
+  transform: translateY(-1px);
+  box-shadow: 0 6px 16px rgba(2, 132, 199, 0.55);
+}
+
+.mech-job-view-btn.emergency-glow {
+  background: #DC2626;
+  border: 1px solid rgba(239, 68, 68, 0.5);
+  box-shadow: 0 4px 14px rgba(220, 38, 38, 0.4);
+}
+
+.mech-job-view-btn.emergency-glow:hover {
+  background: #B91C1C;
+  box-shadow: 0 6px 18px rgba(220, 38, 38, 0.55);
+}
+
+/* Decline Button for Emergency Calls */
+.mech-job-decline-btn {
+  background: rgba(255, 255, 255, 0.05);
+  color: #94A3B8;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 8px;
+  padding: 8px 14px;
+  font-size: 12.5px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.mech-job-decline-btn:hover {
+  background: rgba(239, 68, 68, 0.15);
+  border-color: rgba(239, 68, 68, 0.4);
+  color: #F87171;
+}
+
+/* ─────────────────────────────────────────────────────────────
+   REQUEST DETAILS & SUBMIT OFFER MODAL
+   Light, clean, high-clarity container with Wingman Orange accents
+   ───────────────────────────────────────────────────────────── */
+/* ─────────────────────────────────────────────────────────────
+   DESKTOP DARK THEME OVERLAYS & PANELS (NO MOBILE FRAMES)
+   High-end Obsidian Glass + Wingman Electric Orange (#FF5E00)
+   ───────────────────────────────────────────────────────────── */
+.mech-dark-page-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(4, 7, 14, 0.82);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 999;
+  padding: 32px 24px;
+  overflow-y: auto;
+}
+
+/* 1. Request Detail & Submit Offer Desktop Panel */
+.mech-dark-detail-panel {
+  width: 100%;
+  max-width: 980px;
+  max-height: 90vh;
+  background: #0E1525;
+  border: 1px solid rgba(56, 189, 248, 0.25);
+  border-radius: 24px;
+  box-shadow: 0 30px 90px rgba(0, 0, 0, 0.8), 0 0 0 1px rgba(2, 132, 199, 0.2);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  animation: mechDarkPanelIn 0.22s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes mechDarkPanelIn {
+  0% {
+    opacity: 0;
+    transform: scale(0.97) translateY(10px);
+  }
+
+  100% {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+.mech-dark-panel-topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 20px 28px;
+  background: rgba(14, 21, 37, 0.95);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.mech-dark-back-btn,
+.mech-dark-close-btn {
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  color: #94A3B8;
+  width: 38px;
+  height: 38px;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  flex-shrink: 0;
+}
+
+.mech-dark-back-btn:hover,
+.mech-dark-close-btn:hover {
+  background: rgba(2, 132, 199, 0.18);
+  border-color: #0284C7;
+  color: #FFFFFF;
+}
+
+.mech-dark-panel-title {
+  margin: 0;
+  font-size: 20px;
+  font-weight: 800;
+  color: #FFFFFF;
+  letter-spacing: -0.01em;
+}
+
+.mech-dark-panel-subtitle {
+  font-size: 13px;
+  color: #94A3B8;
+  margin-top: 3px;
+  display: block;
+}
+
+.mech-dark-panel-body {
+  padding: 26px 28px;
+  overflow-y: auto;
+  display: grid;
+  grid-template-columns: 1.15fr 0.85fr;
+  gap: 24px;
+}
+
+.mech-dark-panel-col-left,
+.mech-dark-panel-col-right {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.mech-dark-card {
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.07);
+  border-radius: 18px;
+  padding: 20px;
+}
+
+.mech-dark-card-header {
+  margin-bottom: 14px;
+}
+
+.mech-dark-card-title {
+  font-size: 13px;
+  font-weight: 700;
+  color: #94A3B8;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.mech-dark-spec-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 16px 14px;
+}
+
+.mech-dark-spec-item {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.mech-dark-spec-label {
+  font-size: 12px;
+  color: #64748B;
+  font-weight: 500;
+}
+
+.mech-dark-spec-value {
+  font-size: 16px;
+  font-weight: 700;
+  color: #FFFFFF;
+}
+
+/* Problem Photo Dark Row */
+.mech-dark-photo-card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16px 20px;
+  transition: border-color 0.2s ease;
+}
+
+.mech-dark-photo-card:hover {
+  border-color: rgba(56, 189, 248, 0.4);
+}
+
+.mech-dark-photo-left {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.mech-dark-photo-icon-box {
+  width: 40px;
+  height: 40px;
+  border-radius: 10px;
+  background: rgba(2, 132, 199, 0.15);
+  border: 1px solid rgba(2, 132, 199, 0.35);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.mech-dark-photo-square {
+  width: 14px;
+  height: 14px;
+  border-radius: 3px;
+  border: 2px solid #0284C7;
+}
+
+.mech-dark-photo-label {
+  font-size: 11.5px;
+  color: #94A3B8;
+  display: block;
+}
+
+.mech-dark-photo-name {
+  font-size: 14.5px;
+  font-weight: 700;
+  color: #FFFFFF;
+}
+
+/* Map Dark Card */
+.mech-dark-map-card {
+  padding: 0;
+  overflow: hidden;
+}
+
+.mech-dark-map-graphic {
+  position: relative;
+  width: 100%;
+  height: 150px;
+  background: #0A0E1A;
+  overflow: hidden;
+}
+
+.mech-dark-map-svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.mech-dark-map-pin {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.mech-dark-pin-dot {
+  width: 14px;
+  height: 14px;
+  background: #0284C7;
+  border: 2.5px solid #FFFFFF;
+  border-radius: 50%;
+  box-shadow: 0 0 14px #0284C7;
+  position: relative;
+  z-index: 2;
+}
+
+.mech-dark-pin-pulse {
+  position: absolute;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: rgba(2, 132, 199, 0.3);
+  animation: mechPulseMap 2s infinite;
+  z-index: 1;
+}
+
+.mech-dark-map-footer {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 18px;
+  font-size: 12.5px;
+  color: #94A3B8;
+  background: rgba(14, 21, 37, 0.6);
+  border-top: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+/* Form Styles inside Dark Card */
+.mech-dark-offer-form-card {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  background: rgba(255, 255, 255, 0.02);
+}
+
+.mech-dark-form-heading {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 700;
+  color: #FFFFFF;
+}
+
+.mech-dark-form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.mech-dark-field-label {
+  font-size: 13px;
+  font-weight: 600;
+  color: #94A3B8;
+}
+
+.mech-dark-price-pills {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+}
+
+.mech-dark-price-pill {
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 12px;
+  padding: 12px 6px;
+  font-size: 15px;
+  font-weight: 700;
+  color: #E2E8F0;
+  cursor: pointer;
+  transition: all 0.15s ease;
+  text-align: center;
+}
+
+.mech-dark-price-pill:hover {
+  background: rgba(2, 132, 199, 0.15);
+  border-color: #0284C7;
+  color: #FFFFFF;
+}
+
+.mech-dark-price-pill.is-selected {
+  background: #0284C7;
+  border-color: #0284C7;
+  color: #FFFFFF;
+  box-shadow: 0 4px 16px rgba(2, 132, 199, 0.4);
+}
+
+.mech-dark-custom-price-wrap,
+.mech-dark-input-wrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.mech-dark-currency-tag {
+  position: absolute;
+  left: 14px;
+  font-size: 13px;
+  font-weight: 700;
+  color: #94A3B8;
+}
+
+.mech-dark-input-icon {
+  position: absolute;
+  left: 14px;
+}
+
+.mech-dark-input {
+  width: 100%;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 12px;
+  padding: 12px 16px;
+  font-size: 14px;
+  font-weight: 600;
+  color: #FFFFFF;
+  outline: none;
+  transition: all 0.2s ease;
+}
+
+.mech-dark-input.with-prefix {
+  padding-left: 44px;
+}
+
+.mech-dark-input.with-icon {
+  padding-left: 42px;
+}
+
+.mech-dark-input:focus,
+.mech-dark-textarea:focus {
+  border-color: #0284C7;
+  background: rgba(2, 132, 199, 0.05);
+  box-shadow: 0 0 0 3px rgba(2, 132, 199, 0.18);
+}
+
+.mech-dark-textarea {
+  width: 100%;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 12px;
+  padding: 12px 16px;
+  font-size: 13.5px;
+  color: #FFFFFF;
+  outline: none;
+  resize: vertical;
+  font-family: inherit;
+  transition: all 0.2s ease;
+}
+
+.mech-dark-primary-submit-btn {
+  width: 100%;
+  background: linear-gradient(135deg, #0284C7 0%, #0369A1 100%);
+  border: none;
+  border-radius: 14px;
+  padding: 15px;
+  color: #FFFFFF;
+  font-size: 15.5px;
+  font-weight: 800;
+  letter-spacing: -0.01em;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  box-shadow: 0 6px 20px rgba(2, 132, 199, 0.4);
+  margin-top: 6px;
+}
+
+.mech-dark-primary-submit-btn:hover {
+  background: linear-gradient(135deg, #0369A1 0%, #0284C7 100%);
+  transform: translateY(-1px);
+  box-shadow: 0 8px 24px rgba(2, 132, 199, 0.55);
+}
+
+/* Emergency Specific Panel Styles */
+.mech-dark-emergency-banner {
+  background: linear-gradient(135deg, rgba(239, 68, 68, 0.16) 0%, rgba(220, 38, 38, 0.08) 100%);
+  border: 1.5px solid rgba(239, 68, 68, 0.45);
+  border-radius: 18px;
+  padding: 18px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  box-shadow: 0 8px 24px rgba(239, 68, 68, 0.15);
+}
+
+.mech-dark-emergency-banner-top {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.mech-dark-emergency-icon-ring {
+  width: 42px;
+  height: 42px;
+  border-radius: 12px;
+  background: rgba(239, 68, 68, 0.2);
+  border: 1px solid rgba(239, 68, 68, 0.4);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.mech-dark-emergency-banner-title {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 800;
+  color: #FFFFFF;
+  letter-spacing: -0.01em;
+}
+
+.mech-dark-emergency-badge-tag {
+  display: inline-block;
+  font-size: 10.5px;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  color: #F87171;
+  text-transform: uppercase;
+  margin-top: 2px;
+}
+
+.mech-dark-emergency-reason {
+  margin: 0;
+  font-size: 13.5px;
+  line-height: 1.5;
+  color: #E2E8F0;
+  background: rgba(0, 0, 0, 0.25);
+  padding: 10px 14px;
+  border-radius: 10px;
+  border-left: 3px solid #EF4444;
+}
+
+.mech-dark-emergency-contact-pill {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 12.5px;
+  color: #94A3B8;
+}
+
+.mech-dark-emergency-contact-pill strong {
+  color: #FFFFFF;
+}
+
+.mech-dark-offer-form-card.emergency-border {
+  border-color: rgba(239, 68, 68, 0.35);
+  background: rgba(239, 68, 68, 0.03);
+}
+
+.mech-dark-emergency-rate-box {
+  background: rgba(239, 68, 68, 0.08);
+  border: 1px solid rgba(239, 68, 68, 0.25);
+  border-radius: 14px;
+  padding: 16px 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.mech-dark-emergency-rate-val {
+  font-size: 26px;
+  font-weight: 900;
+  color: #F87171;
+  letter-spacing: -0.02em;
+}
+
+.mech-dark-input.emergency-focus:focus,
+.mech-dark-textarea.emergency-focus:focus {
+  border-color: #EF4444;
+  background: rgba(239, 68, 68, 0.04);
+  box-shadow: 0 0 0 3px rgba(239, 68, 68, 0.15);
+}
+
+.mech-dark-emergency-action-row {
+  display: grid;
+  grid-template-columns: 1fr 2fr;
+  gap: 12px;
+  margin-top: 6px;
+}
+
+.mech-dark-decline-action-btn {
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 14px;
+  padding: 15px;
+  color: #94A3B8;
+  font-size: 14.5px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  text-align: center;
+}
+
+.mech-dark-decline-action-btn:hover {
+  background: rgba(239, 68, 68, 0.18);
+  border-color: rgba(239, 68, 68, 0.4);
+  color: #F87171;
+}
+
+.mech-dark-accept-emergency-btn {
+  background: #DC2626;
+  border: none;
+  border-radius: 14px;
+  padding: 15px;
+  color: #FFFFFF;
+  font-size: 15.5px;
+  font-weight: 800;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  transition: all 0.2s ease;
+  box-shadow: 0 6px 20px rgba(220, 38, 38, 0.4);
+}
+
+.mech-dark-accept-emergency-btn:hover {
+  background: #B91C1C;
+  transform: translateY(-1px);
+  box-shadow: 0 8px 24px rgba(220, 38, 38, 0.55);
+}
+
+.mech-dark-pin-pulse.red-pulse {
+  background: rgba(239, 68, 68, 0.4);
+}
+
+.mech-dark-pin-dot.red-dot {
+  background: #EF4444;
+  box-shadow: 0 0 14px #EF4444;
+}
+
+.mech-dark-flow-badge-step.emergency {
+  color: #F87171;
+}
+
+.mech-dark-eta-badge.emergency-eta {
+  background: rgba(239, 68, 68, 0.15);
+  border-color: rgba(239, 68, 68, 0.4);
+  color: #F87171;
+}
+
+/* ─────────────────────────────────────────────────────────────
+   2. Post-Submit Dispatch Console (Desktop Dark Workflow)
+   ───────────────────────────────────────────────────────────── */
+.mech-dark-workflow-panel {
+  width: 100%;
+  max-width: 960px;
+  background: #0E1525;
+  border: 1px solid rgba(56, 189, 248, 0.25);
+  border-radius: 24px;
+  box-shadow: 0 30px 90px rgba(0, 0, 0, 0.8), 0 0 0 1px rgba(2, 132, 199, 0.2);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  animation: mechDarkPanelIn 0.22s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.mech-dark-flow-container {
+  padding: 28px 32px 32px;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.mech-dark-flow-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  padding-bottom: 20px;
+}
+
+.mech-dark-flow-badge-step {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 11px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: #38BDF8;
+  margin-bottom: 6px;
+}
+
+.mech-dark-flow-title {
+  margin: 0;
+  font-size: 24px;
+  font-weight: 800;
+  color: #FFFFFF;
+  letter-spacing: -0.01em;
+}
+
+.mech-dark-flow-sub {
+  font-size: 13.5px;
+  color: #94A3B8;
+  margin-top: 4px;
+  display: block;
+}
+
+.mech-dark-eta-badge {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: rgba(2, 132, 199, 0.15);
+  border: 1px solid rgba(56, 189, 248, 0.35);
+  color: #FFFFFF;
+  padding: 8px 16px;
+  border-radius: 12px;
+  font-size: 16px;
+  font-weight: 800;
+}
+
+.mech-dark-inprogress-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: rgba(2, 132, 199, 0.15);
+  border: 1px solid rgba(56, 189, 248, 0.4);
+  color: #38BDF8;
+  padding: 6px 14px;
+  border-radius: 999px;
+  font-size: 12.5px;
+  font-weight: 700;
+}
+
+/* 2-Column Workflow Desktop Grid */
+.mech-dark-flow-grid {
+  display: grid;
+  grid-template-columns: 1.15fr 0.85fr;
+  gap: 24px;
+}
+
+.mech-dark-flow-map-card {
+  background: #0A0E1A;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 20px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+.mech-dark-flow-map-box {
+  position: relative;
+  width: 100%;
+  height: 280px;
+  background: #0A0E1A;
+}
+
+.mech-dark-flow-map-svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.mech-dark-flow-pin {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.mech-dark-flow-location-bar {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 14px 18px;
+  background: rgba(14, 21, 37, 0.8);
+  border-top: 1px solid rgba(255, 255, 255, 0.06);
+  font-size: 13px;
+  color: #E2E8F0;
+  font-weight: 500;
+}
+
+/* Right Column: Status Card & Progression Stepper */
+.mech-dark-flow-status-card {
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 20px;
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 20px;
+}
+
+.mech-dark-stepper-title {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 700;
+  color: #FFFFFF;
+}
+
+.mech-dark-stepper-list {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.mech-dark-step-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+}
+
+.mech-dark-step-circle-check {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: #0284C7;
+  color: #FFFFFF;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  box-shadow: 0 0 12px rgba(2, 132, 199, 0.5);
+}
+
+.mech-dark-step-circle-pending {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  border: 2px solid rgba(255, 255, 255, 0.15);
+  background: transparent;
+  flex-shrink: 0;
+}
+
+.mech-dark-step-info {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.mech-dark-step-name {
+  font-size: 14.5px;
+  font-weight: 600;
+  color: #94A3B8;
+}
+
+.mech-dark-step-name.is-active {
+  color: #FFFFFF;
+  font-weight: 800;
+}
+
+.mech-dark-step-desc {
+  font-size: 12px;
+  color: #64748B;
+}
+
+/* Customer Box inside Step 2 */
+.mech-dark-customer-box {
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 16px;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.mech-dark-cust-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.mech-dark-cust-name {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 800;
+  color: #FFFFFF;
+}
+
+.mech-dark-cust-vehicle {
+  margin: 3px 0 0;
+  font-size: 13.5px;
+  color: #94A3B8;
+}
+
+.mech-dark-cust-divider {
+  height: 1px;
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.mech-dark-payout-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.mech-dark-payout-label {
+  font-size: 13.5px;
+  color: #94A3B8;
+}
+
+.mech-dark-payout-amount {
+  font-size: 18px;
+  font-weight: 800;
+  color: #38BDF8;
+}
+
+.mech-dark-comm-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin-top: 4px;
+}
+
+.mech-dark-comm-btn {
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 12px;
+  padding: 10px 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  font-size: 14px;
+  font-weight: 700;
+  color: #FFFFFF;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.mech-dark-comm-btn:hover {
+  background: rgba(2, 132, 199, 0.18);
+  border-color: #0284C7;
+}
+
+/* Primary Action Buttons (Mark Arrived, Mark Complete) */
+.mech-dark-primary-flow-btn {
+  width: 100%;
+  background: linear-gradient(135deg, #0284C7 0%, #0369A1 100%);
+  border: none;
+  border-radius: 14px;
+  padding: 16px;
+  color: #FFFFFF;
+  font-size: 16px;
+  font-weight: 800;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  box-shadow: 0 6px 22px rgba(2, 132, 199, 0.4);
+  text-align: center;
+}
+
+.mech-dark-primary-flow-btn:hover {
+  background: linear-gradient(135deg, #0369A1 0%, #0284C7 100%);
+  transform: translateY(-1px);
+  box-shadow: 0 8px 26px rgba(2, 132, 199, 0.55);
+}
+
+/* ─────────────────────────────────────────────────────────────
+   3. SCREEN 3: Job Completed! Screen (Dark Theme Receipt)
+   ───────────────────────────────────────────────────────────── */
+.mech-dark-completed-view {
+  padding: 44px 32px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 22px;
+  text-align: center;
+}
+
+.mech-dark-success-ring {
+  width: 100px;
+  height: 100px;
+  border-radius: 50%;
+  background: rgba(16, 185, 129, 0.12);
+  border: 2px solid rgba(16, 185, 129, 0.35);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  animation: mechRingPop 0.35s ease;
+}
+
+.mech-dark-success-inner {
+  width: 72px;
+  height: 72px;
+  border-radius: 50%;
+  background: #10B981;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 0 24px rgba(16, 185, 129, 0.5);
+}
+
+.mech-dark-completed-title {
+  margin: 0;
+  font-size: 28px;
+  font-weight: 800;
+  color: #FFFFFF;
+  letter-spacing: -0.02em;
+}
+
+.mech-dark-completed-subtitle {
+  margin: -10px 0 0;
+  font-size: 14px;
+  color: #94A3B8;
+  max-width: 480px;
+  line-height: 1.5;
+}
+
+.mech-dark-receipt-card {
+  width: 100%;
+  max-width: 440px;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 20px;
+  padding: 22px 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  text-align: left;
+}
+
+.mech-dark-receipt-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-bottom: 12px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.mech-dark-receipt-row.total-row {
+  border-bottom: none;
+  padding-bottom: 0;
+  padding-top: 6px;
+}
+
+.mech-dark-receipt-label {
+  font-size: 14px;
+  color: #94A3B8;
+  font-weight: 500;
+}
+
+.mech-dark-receipt-label.earned-label {
+  font-size: 15px;
+  font-weight: 800;
+  color: #FFFFFF;
+}
+
+.mech-dark-receipt-val {
+  font-size: 15px;
+  font-weight: 700;
+  color: #FFFFFF;
+}
+
+.mech-dark-receipt-val.bold {
+  font-weight: 800;
+}
+
+.mech-dark-receipt-val.fee {
+  color: #F87171;
+  font-weight: 700;
+}
+
+.mech-dark-receipt-val.green-earned {
+  font-size: 19px;
+  font-weight: 800;
+  color: #10B981;
+}
+
+@media (max-width: 860px) {
+
+  .mech-dark-panel-body,
+  .mech-dark-flow-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ═════════════════════════════════════════════════════════════════
+   COMPREHENSIVE RESPONSIVE STYLING (TABLETS & MOBILE PHONES)
+   ═════════════════════════════════════════════════════════════════ */
+
+@media (max-width: 1080px) {
+  .mech-layout-container {
+    flex-direction: column;
+    gap: 18px;
+  }
+
+  .mech-sidebar {
+    width: 100%;
+    height: auto;
+    max-height: none;
+    position: relative;
+    top: 0;
+    padding: 16px;
+    border-radius: 20px;
+  }
+
+  /* Make nav menu horizontal scrollable pill bar on tablet/mobile */
+  .mech-nav-menu {
+    flex-direction: row;
+    overflow-x: auto;
+    padding-bottom: 6px;
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+    gap: 8px;
+  }
+
+  .mech-nav-menu::-webkit-scrollbar {
+    display: none;
+  }
+
+  .mech-nav-item {
+    width: auto;
+    white-space: nowrap;
+    padding: 10px 16px;
+    flex-shrink: 0;
+  }
+
+  .mech-stats-strip {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .mech-active-job-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .mech-dashboard-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .mech-wallet-split-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .mech-profile-split-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .mech-sidebar-footer {
+    display: none;
+  }
+}
+
+@media (max-width: 860px) {
+
+  .mech-dark-panel-body,
+  .mech-dark-flow-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .mech-stats-strip {
+    grid-template-columns: 1fr;
+  }
+
+  .mech-wallet-metrics-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .mech-history-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 640px) {
+  .mech-page {
+    padding: 12px 10px 32px;
+  }
+
+  .mech-layout-container {
+    gap: 14px;
+  }
+
+  .mech-sidebar {
+    padding: 14px 12px;
+    border-radius: 18px;
+  }
+
+  .mech-profile-card {
+    margin-bottom: 12px;
+    gap: 12px;
+  }
+
+  .mech-avatar-wrap {
+    width: 40px;
+    height: 40px;
+  }
+
+  .mech-duty-toggle-box {
+    padding: 10px 14px;
+    margin-bottom: 12px;
+  }
+
+  .mech-duty-text {
+    font-size: 11px;
+  }
+
+  .mech-screen-header {
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 18px 16px;
+    gap: 12px;
+  }
+
+  .mech-screen-title {
+    font-size: 19px;
+  }
+
+  .mech-screen-subtitle {
+    font-size: 12.5px;
+  }
+
+  .mech-screen-header-badge,
+  .mech-history-stats-pill {
+    width: 100%;
+    justify-content: center;
+    box-sizing: border-box;
+  }
+
+  .mech-verified-partner-badge {
+    width: 100%;
+    box-sizing: border-box;
+  }
+
+  /* Stat cards */
+  .mech-stat-card {
+    padding: 16px;
+  }
+
+  .mech-stat-value {
+    font-size: 24px;
+  }
+
+  /* Nearby Requests Queue Cards on Mobile */
+  .mech-card-container {
+    padding: 16px 14px;
+    border-radius: 18px;
+  }
+
+  .mech-card-title-bar {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+  }
+
+  .mech-queue-filter-row {
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+
+  .mech-filter-tab {
+    padding: 6px 12px;
+    font-size: 11.5px;
+  }
+
+  .mech-incoming-card-inner {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+  }
+
+  .mech-incoming-action-side {
+    width: 100%;
+    align-items: stretch;
+    border-top: 1px solid rgba(255, 255, 255, 0.06);
+    padding-top: 12px;
+  }
+
+  .mech-queue-btn-group {
+    width: 100%;
+    flex-direction: column;
+  }
+
+  .mech-emergency-accept-direct-btn,
+  .mech-emergency-view-btn,
+  .mech-job-view-btn {
+    width: 100%;
+    justify-content: center;
+  }
+
+  .mech-job-meta-row {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+  }
+
+  .mech-job-meta-row button {
+    width: 100%;
+  }
+
+  /* History Screen Mobile */
+  .mech-history-toolbar {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .mech-history-search-box {
+    min-width: 0;
+    width: 100%;
+    box-sizing: border-box;
+  }
+
+  .mech-history-card {
+    padding: 16px;
+    border-radius: 16px;
+  }
+
+  .mech-history-card-top {
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .mech-history-payout {
+    text-align: left;
+  }
+
+  .mech-history-card-footer {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 10px;
+  }
+
+  .mech-history-invoice-btn {
+    width: 100%;
+    justify-content: center;
+  }
+
+  /* Profile Screen Mobile */
+  .mech-profile-identity-card,
+  .mech-profile-form-card {
+    padding: 18px 16px;
+    border-radius: 18px;
+  }
+
+  .mech-form-grid-2 {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+
+  .mech-profile-stats-row {
+    grid-template-columns: repeat(3, 1fr);
+    padding: 10px 4px;
+  }
+
+  /* Wallet Screen Mobile */
+  .mech-wallet-withdraw-card,
+  .mech-wallet-ledger-card {
+    padding: 18px 16px;
+    border-radius: 18px;
+  }
+
+  .mech-payout-methods-toggle {
+    grid-template-columns: 1fr;
+  }
+
+  /* Modals & Overlays on Mobile */
+  .mech-dark-page-overlay {
+    padding: 12px 8px;
+    align-items: flex-end;
+  }
+
+  .mech-dark-detail-panel {
+    border-radius: 20px 20px 0 0;
+    max-height: 92vh;
+  }
+
+  .mech-dark-panel-topbar {
+    padding: 16px;
+  }
+
+  .mech-dark-panel-body {
+    padding: 16px;
+  }
+
+  .mech-dark-price-pill-row {
+    flex-wrap: wrap;
+  }
+
+  .mech-dark-spec-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+
+/* ═════════════════════════════════════════════════════════════════
+   DEDICATED FULL-SCREEN VIEWS: WALLET, HISTORY, PROFILE
+   ═════════════════════════════════════════════════════════════════ */
+
+.mech-screen-view {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  animation: mechFadeIn 0.25s ease-out;
+  min-width: 0;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+@keyframes mechFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Screen Header */
+.mech-screen-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  background: rgba(14, 21, 37, 0.7);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 20px;
+  padding: 24px 28px;
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+}
+
+.mech-screen-title {
+  margin: 0;
+  font-size: 24px;
+  font-weight: 800;
+  color: #FFFFFF;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  letter-spacing: -0.02em;
+}
+
+.mech-screen-subtitle {
+  margin: 6px 0 0;
+  font-size: 13.5px;
+  color: #94A3B8;
+  line-height: 1.5;
+}
+
+.mech-screen-header-badge {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: rgba(16, 185, 129, 0.12);
+  border: 1px solid rgba(16, 185, 129, 0.3);
+  color: #10B981;
+  font-size: 12.5px;
+  font-weight: 700;
+  padding: 8px 16px;
+  border-radius: 999px;
+  white-space: nowrap;
+}
+
+.mech-history-stats-pill {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: rgba(2, 132, 199, 0.15);
+  border: 1px solid rgba(56, 189, 248, 0.35);
+  color: #38BDF8;
+  font-size: 12.5px;
+  font-weight: 700;
+  padding: 8px 16px;
+  border-radius: 999px;
+  white-space: nowrap;
+}
+
+.mech-verified-partner-badge {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  background: rgba(16, 185, 129, 0.1);
+  border: 1px solid rgba(16, 185, 129, 0.25);
+  border-radius: 14px;
+  padding: 10px 18px;
+}
+
+.mech-verified-partner-badge strong {
+  display: block;
+  font-size: 13px;
+  color: #10B981;
+}
+
+.mech-verified-partner-badge span {
+  display: block;
+  font-size: 11px;
+  color: #94A3B8;
+  margin-top: 1px;
+}
+
+.mech-screen-alert-success {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  background: rgba(16, 185, 129, 0.15);
+  border: 1px solid rgba(16, 185, 129, 0.35);
+  color: #34D399;
+  padding: 14px 20px;
+  border-radius: 14px;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+/* ─────────────────────────────────────────────────────────────
+   1. WALLET SCREEN SPECIFICS
+   ───────────────────────────────────────────────────────────── */
+
+.mech-wallet-metrics-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 18px;
+}
+
+.mech-wallet-metric-card {
+  background: rgba(14, 21, 37, 0.7);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 20px;
+  padding: 22px 24px;
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  transition: transform 0.2s ease, border-color 0.2s ease;
+}
+
+.mech-wallet-metric-card:hover {
+  transform: translateY(-2px);
+  border-color: rgba(56, 189, 248, 0.3);
+}
+
+.mech-wallet-metric-card.primary-accent {
+  background: linear-gradient(135deg, rgba(2, 132, 199, 0.15) 0%, rgba(14, 21, 37, 0.8) 100%);
+  border-color: rgba(56, 189, 248, 0.35);
+}
+
+.mech-wallet-metric-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.mech-wallet-metric-label {
+  font-size: 13px;
+  color: #94A3B8;
+  font-weight: 600;
+}
+
+.mech-metric-chip {
+  font-size: 11px;
+  font-weight: 700;
+  padding: 4px 10px;
+  border-radius: 999px;
+}
+
+.mech-metric-chip.active {
+  background: rgba(2, 132, 199, 0.2);
+  color: #38BDF8;
+  border: 1px solid rgba(56, 189, 248, 0.4);
+}
+
+.mech-metric-chip.fee {
+  background: rgba(255, 255, 255, 0.08);
+  color: #fff;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+}
+
+.mech-wallet-metric-value {
+  font-size: 32px;
+  font-weight: 800;
+  color: #FFFFFF;
+  letter-spacing: -0.03em;
+}
+
+.mech-wallet-metric-footer {
+  font-size: 12px;
+  color: #64748B;
+  margin-top: auto;
+  line-height: 1.4;
+}
+
+.mech-wallet-split-layout {
+  display: grid;
+  grid-template-columns: 380px minmax(0, 1fr);
+  gap: 22px;
+  align-items: flex-start;
+  width: 100%;
+  min-width: 0;
+}
+
+/* Withdrawal Card */
+.mech-wallet-withdraw-card {
+  background: rgba(14, 21, 37, 0.7);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 20px;
+  padding: 24px;
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  min-width: 0;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.mech-withdraw-form {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  margin-top: 18px;
+}
+
+.mech-form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.mech-form-label {
+  font-size: 12.5px;
+  font-weight: 700;
+  color: #fff;
+  letter-spacing: 0.01em;
+}
+
+.mech-payout-methods-toggle {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+}
+
+.mech-method-tab {
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 12px;
+  padding: 10px 6px;
+  color: #94A3B8;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+  transition: all 0.2s ease;
+}
+
+.mech-method-tab strong {
+  font-size: 12.5px;
+  color: #FFFFFF;
+}
+
+.mech-method-tab span {
+  font-size: 10px;
+  color: #64748B;
+}
+
+.mech-method-tab:hover {
+  border-color: rgba(56, 189, 248, 0.4);
+}
+
+.mech-method-tab.is-selected {
+  background: rgba(2, 132, 199, 0.18);
+  border-color: #0284C7;
+  color: #FFFFFF;
+  box-shadow: 0 0 16px rgba(2, 132, 199, 0.25);
+}
+
+.mech-method-tab.is-selected strong {
+  color: #38BDF8;
+}
+
+.mech-form-input {
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 12px;
+  padding: 12px 16px;
+  color: #FFFFFF;
+  font-size: 13.5px;
+  outline: none;
+  font-family: inherit;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.mech-form-input:focus {
+  border-color: #0284C7;
+  box-shadow: 0 0 0 3px rgba(2, 132, 199, 0.18);
+}
+
+.mech-form-input.highlight {
+  font-size: 20px;
+  font-weight: 800;
+  color: #38BDF8;
+  letter-spacing: -0.01em;
+}
+
+.mech-quick-all-btn {
+  background: none;
+  border: none;
+  color: #38BDF8;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  padding: 0;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.mech-quick-all-btn:hover {
+  color: #0284C7;
+}
+
+.mech-input-hint {
+  font-size: 11px;
+  color: #64748B;
+  margin-top: 2px;
+}
+
+.mech-primary-orange-action-btn {
+  background: linear-gradient(135deg, #0284C7 0%, #0369A1 100%);
+  color: #FFFFFF;
+  border: none;
+  border-radius: 14px;
+  padding: 14px 24px;
+  font-size: 14px;
+  font-weight: 800;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+  box-shadow: 0 6px 20px rgba(2, 132, 199, 0.35);
+  width: 100%;
+}
+
+.mech-primary-orange-action-btn:hover {
+  background: linear-gradient(135deg, #0369A1 0%, #0284C7 100%);
+  transform: translateY(-1px);
+  box-shadow: 0 8px 24px rgba(2, 132, 199, 0.55);
+}
+
+/* Ledger Card & Table */
+.mech-wallet-ledger-card {
+  background: rgba(14, 21, 37, 0.7);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 20px;
+  padding: 24px;
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  min-width: 0;
+  width: 100%;
+  box-sizing: border-box;
+  overflow: hidden;
+}
+
+.mech-tx-filter-pills {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.mech-tx-pill {
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 999px;
+  padding: 6px 14px;
+  color: #94A3B8;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.mech-tx-pill:hover {
+  color: #FFFFFF;
+  border-color: rgba(255, 255, 255, 0.2);
+}
+
+.mech-tx-pill.active {
+  background: #0284C7;
+  border-color: #0284C7;
+  color: #FFFFFF;
+}
+
+.mech-tx-table-wrap {
+  width: 100%;
+  overflow-x: auto;
+  margin-top: 18px;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(2, 132, 199, 0.3) rgba(255, 255, 255, 0.04);
+}
+
+.mech-tx-table-wrap::-webkit-scrollbar {
+  height: 6px;
+}
+
+.mech-tx-table-wrap::-webkit-scrollbar-track {
+  background: rgba(255, 255, 255, 0.04);
+  border-radius: 4px;
+}
+
+.mech-tx-table-wrap::-webkit-scrollbar-thumb {
+  background: rgba(2, 132, 199, 0.4);
+  border-radius: 4px;
+}
+
+.mech-dark-table {
+  width: 100%;
+  min-width: 580px;
+  border-collapse: collapse;
+}
+
+.mech-dark-table th {
+  text-align: left;
+  font-size: 11.5px;
+  font-weight: 700;
+  color: #64748B;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  padding: 12px 14px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.mech-dark-table td {
+  padding: 14px 14px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+  font-size: 13px;
+  color: #fff;
+}
+
+.mech-dark-table tr:hover td {
+  background: rgba(255, 255, 255, 0.02);
+}
+
+.mech-tx-title-col {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.mech-tx-icon-dot {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 15px;
+  font-weight: 800;
+  flex-shrink: 0;
+}
+
+.mech-tx-icon-dot.credit {
+  background: rgba(16, 185, 129, 0.15);
+  color: #10B981;
+}
+
+.mech-tx-icon-dot.debit {
+  background: rgba(239, 68, 68, 0.15);
+  color: #EF4444;
+}
+
+.mech-tx-title {
+  font-size: 13px;
+  font-weight: 700;
+  color: #FFFFFF;
+}
+
+.mech-tx-id {
+  font-size: 11px;
+  color: #64748B;
+  margin-top: 2px;
+}
+
+.mech-tx-date {
+  font-size: 12px;
+  color: #94A3B8;
+  white-space: nowrap;
+}
+
+.mech-tx-method {
+  font-size: 12.5px;
+  color: #fff;
+}
+
+.mech-tx-status-badge {
+  font-size: 11px;
+  font-weight: 700;
+  padding: 4px 10px;
+  border-radius: 999px;
+  display: inline-block;
+  white-space: nowrap;
+}
+
+.mech-tx-status-badge.completed {
+  background: rgba(16, 185, 129, 0.15);
+  color: #10B981;
+  border: 1px solid rgba(16, 185, 129, 0.3);
+}
+
+.mech-tx-status-badge.paid-out {
+  background: rgba(56, 189, 248, 0.15);
+  color: #38BDF8;
+  border: 1px solid rgba(56, 189, 248, 0.3);
+}
+
+.mech-tx-status-badge.processing {
+  background: rgba(234, 179, 8, 0.15);
+  color: #EAB308;
+  border: 1px solid rgba(234, 179, 8, 0.3);
+}
+
+.mech-tx-amount {
+  font-size: 14.5px;
+  font-weight: 800;
+}
+
+.mech-tx-amount.credit {
+  color: #10B981;
+}
+
+.mech-tx-amount.debit {
+  color: #F8FAFC;
+}
+
+/* ─────────────────────────────────────────────────────────────
+   2. JOB HISTORY SCREEN SPECIFICS
+   ───────────────────────────────────────────────────────────── */
+
+.mech-history-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.mech-history-search-box {
+  flex: 1;
+  min-width: 280px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: rgba(14, 21, 37, 0.7);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 14px;
+  padding: 10px 16px;
+}
+
+.mech-history-search-box input {
+  flex: 1;
+  background: none;
+  border: none;
+  color: #FFFFFF;
+  font-size: 13.5px;
+  outline: none;
+  font-family: inherit;
+}
+
+.mech-history-search-box input::placeholder {
+  color: #64748B;
+}
+
+.mech-history-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(390px, 1fr));
+  gap: 20px;
+}
+
+.mech-history-card {
+  background: rgba(14, 21, 37, 0.75);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 20px;
+  padding: 22px;
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  transition: transform 0.2s ease, border-color 0.2s ease;
+}
+
+.mech-history-card:hover {
+  transform: translateY(-2px);
+  border-color: rgba(56, 189, 248, 0.4);
+}
+
+.mech-history-card-top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.mech-history-id-block {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.mech-history-id {
+  font-size: 12px;
+  font-weight: 700;
+  color: #94A3B8;
+  font-family: monospace;
+}
+
+.mech-history-type-chip {
+  font-size: 11px;
+  font-weight: 700;
+  padding: 3px 10px;
+  border-radius: 999px;
+}
+
+.mech-history-type-chip.emergency {
+  background: rgba(239, 68, 68, 0.15);
+  border: 1px solid rgba(239, 68, 68, 0.35);
+  color: #EF4444;
+}
+
+.mech-history-type-chip.standard {
+  background: rgba(56, 189, 248, 0.12);
+  border: 1px solid rgba(56, 189, 248, 0.28);
+  color: #38BDF8;
+}
+
+.mech-history-payout {
+  text-align: right;
+}
+
+.mech-history-payout-label {
+  display: block;
+  font-size: 10.5px;
+  color: #64748B;
+  text-transform: uppercase;
+  font-weight: 700;
+}
+
+.mech-history-payout-amount {
+  font-size: 18px;
+  font-weight: 800;
+  color: #10B981;
+  letter-spacing: -0.02em;
+}
+
+.mech-history-service {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 700;
+  color: #FFFFFF;
+  line-height: 1.4;
+}
+
+.mech-history-meta-details {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  background: rgba(255, 255, 255, 0.02);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  border-radius: 12px;
+  padding: 12px 14px;
+}
+
+.mech-history-meta-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12.5px;
+  color: #fff;
+}
+
+.mech-history-meta-row .bold {
+  font-weight: 700;
+  color: #FFFFFF;
+}
+
+.mech-history-meta-row .sep {
+  color: #475569;
+}
+
+.mech-history-meta-row .truncate {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.mech-history-review-box {
+  background: rgba(234, 179, 8, 0.06);
+  border: 1px solid rgba(234, 179, 8, 0.2);
+  border-radius: 12px;
+  padding: 12px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.mech-history-review-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.mech-history-stars {
+  display: flex;
+  align-items: center;
+  gap: 3px;
+}
+
+.mech-history-rating-num {
+  font-size: 12px;
+  font-weight: 700;
+  color: #EAB308;
+  margin-left: 4px;
+}
+
+.mech-history-verified-tag {
+  font-size: 10.5px;
+  color: #94A3B8;
+  font-weight: 600;
+}
+
+.mech-history-review-text {
+  margin: 0;
+  font-size: 12px;
+  color: #E2E8F0;
+  font-style: italic;
+  line-height: 1.45;
+}
+
+.mech-history-card-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  border-top: 1px solid rgba(255, 255, 255, 0.06);
+  padding-top: 14px;
+  margin-top: auto;
+}
+
+.mech-history-fee-breakdown {
+  display: flex;
+  flex-direction: column;
+  font-size: 11px;
+  color: #64748B;
+  gap: 2px;
+}
+
+.mech-history-invoice-btn {
+  background: rgba(2, 132, 199, 0.12);
+  border: 1px solid rgba(56, 189, 248, 0.35);
+  color: #38BDF8;
+  border-radius: 10px;
+  padding: 8px 14px;
+  font-size: 12.5px;
+  font-weight: 700;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  transition: all 0.2s ease;
+}
+
+.mech-history-invoice-btn:hover {
+  background: linear-gradient(135deg, #0284C7 0%, #0369A1 100%);
+  color: #FFFFFF;
+  border-color: #38BDF8;
+  box-shadow: 0 4px 14px rgba(2, 132, 199, 0.4);
+}
+
+/* ─────────────────────────────────────────────────────────────
+   3. MECHANIC PROFILE SCREEN SPECIFICS
+   ───────────────────────────────────────────────────────────── */
+
+.mech-profile-split-layout {
+  display: grid;
+  grid-template-columns: 380px 1fr;
+  gap: 24px;
+  align-items: flex-start;
+}
+
+.mech-profile-identity-card {
+  background: rgba(14, 21, 37, 0.7);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 20px;
+  padding: 28px 24px;
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.mech-profile-avatar-wrap {
+  position: relative;
+  width: 110px;
+  height: 110px;
+  margin-bottom: 16px;
+}
+
+.mech-profile-avatar-img {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 3px solid #0284C7;
+  box-shadow: 0 0 24px rgba(2, 132, 199, 0.4);
+}
+
+.mech-avatar-verified-tick {
+  position: absolute;
+  bottom: 2px;
+  right: 2px;
+  width: 28px;
+  height: 28px;
+  background: #10B981;
+  color: #FFFFFF;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 2px solid #0E1525;
+}
+
+.mech-profile-name {
+  margin: 0;
+  font-size: 20px;
+  font-weight: 800;
+  color: #FFFFFF;
+}
+
+.mech-profile-subtag {
+  margin: 4px 0 16px;
+  font-size: 12.5px;
+  color: #94A3B8;
+}
+
+.mech-profile-stats-row {
+  width: 100%;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  border-radius: 14px;
+  padding: 12px 8px;
+  margin-bottom: 20px;
+}
+
+.mech-profile-stat-box {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+}
+
+.mech-stat-val {
+  font-size: 15px;
+  font-weight: 800;
+  color: #FFFFFF;
+}
+
+.mech-stat-subtext {
+  font-size: 10.5px;
+  color: #64748B;
+}
+
+/* Vehicle Box */
+.mech-profile-vehicle-box {
+  width: 100%;
+  background: linear-gradient(135deg, rgba(2, 132, 199, 0.1) 0%, rgba(255, 255, 255, 0.02) 100%);
+  border: 1px solid rgba(56, 189, 248, 0.28);
+  border-radius: 16px;
+  padding: 16px;
+  text-align: left;
+  margin-bottom: 16px;
+}
+
+.mech-vehicle-box-header {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12.5px;
+  color: #38BDF8;
+  margin-bottom: 8px;
+}
+
+.mech-vehicle-spec-title {
+  font-size: 13.5px;
+  font-weight: 700;
+  color: #FFFFFF;
+  line-height: 1.4;
+  margin-bottom: 10px;
+}
+
+.mech-vehicle-number-plate {
+  display: inline-flex;
+  align-items: center;
+  background: #0F172A;
+  border: 2px solid #E2E8F0;
+  border-radius: 6px;
+  overflow: hidden;
+  margin-bottom: 12px;
+}
+
+.plate-flag {
+  background: #047857;
+  color: #FFFFFF;
+  font-size: 10px;
+  font-weight: 800;
+  padding: 4px 8px;
+}
+
+.plate-num {
+  color: #FFFFFF;
+  font-weight: 800;
+  font-size: 13px;
+  padding: 4px 10px;
+  letter-spacing: 0.08em;
+}
+
+.mech-vehicle-equip-list {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 11.5px;
+  color: #94A3B8;
+}
+
+/* Base Hub Box */
+.mech-profile-base-box {
+  width: 100%;
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  text-align: left;
+  background: rgba(255, 255, 255, 0.02);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  border-radius: 14px;
+  padding: 12px 14px;
+}
+
+.mech-base-title {
+  font-size: 11.5px;
+  font-weight: 700;
+  color: #fff;
+}
+
+.mech-base-desc {
+  font-size: 12px;
+  color: #94A3B8;
+  margin-top: 2px;
+  line-height: 1.4;
+}
+
+.mech-base-radius {
+  font-size: 11px;
+  color: #38BDF8;
+  margin-top: 4px;
+  font-weight: 600;
+}
+
+/* Right Profile Form Card */
+.mech-profile-form-card {
+  background: rgba(14, 21, 37, 0.7);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 20px;
+  padding: 28px;
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+}
+
+.mech-profile-form {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  margin-top: 18px;
+}
+
+.mech-form-grid-2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 18px;
+}
+
+.mech-specialties-wrap {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 6px;
+}
+
+.mech-specialty-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: rgba(2, 132, 199, 0.12);
+  border: 1px solid rgba(56, 189, 248, 0.3);
+  border-radius: 999px;
+  padding: 6px 14px;
+  font-size: 12px;
+  color: #F8FAFC;
+  font-weight: 600;
+}
+
+@media (max-width: 1024px) {
+  .mech-wallet-metrics-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .mech-wallet-split-layout,
+  .mech-profile-split-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .mech-history-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .mech-form-grid-2 {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ═════════════════════════════════════════════════════════════════
+   OFFLINE MODE STYLES
+   ═════════════════════════════════════════════════════════════════ */
+
+.mech-offline-status-banner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  background: linear-gradient(135deg, rgba(245, 158, 11, 0.12) 0%, rgba(14, 21, 37, 0.85) 100%);
+  border: 1px solid rgba(245, 158, 11, 0.35);
+  border-radius: 18px;
+  padding: 18px 24px;
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  box-shadow: 0 8px 30px rgba(245, 158, 11, 0.1);
+  animation: mechFadeIn 0.25s ease-out;
+  margin-bottom: 20px;
+}
+
+.mech-offline-banner-left {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.mech-offline-icon-pulse {
+  width: 44px;
+  height: 44px;
+  background: rgba(245, 158, 11, 0.18);
+  border: 1px solid rgba(245, 158, 11, 0.4);
+  border-radius: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.mech-offline-banner-title {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 800;
+  color: #FBBF24;
+  letter-spacing: -0.01em;
+}
+
+.mech-offline-banner-desc {
+  margin: 3px 0 0;
+  font-size: 13px;
+  color: #fff;
+  line-height: 1.45;
+}
+
+.mech-go-online-btn {
+  background: #10B981;
+  color: #FFFFFF;
+  border: none;
+  border-radius: 12px;
+  padding: 10px 20px;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  white-space: nowrap;
+  transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+  box-shadow: 0 4px 16px rgba(16, 185, 129, 0.35);
+}
+
+.mech-go-online-btn:hover {
+  background: #059669;
+  transform: translateY(-1px);
+  box-shadow: 0 6px 20px rgba(16, 185, 129, 0.5);
+}
+
+/* Offline Queue Placeholder Card */
+.mech-offline-queue-placeholder {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 48px 24px;
+  background: rgba(255, 255, 255, 0.02);
+  border: 1px dashed rgba(245, 158, 11, 0.3);
+  border-radius: 18px;
+  margin: 12px 0;
+}
+
+.mech-offline-radar-icon {
+  width: 72px;
+  height: 72px;
+  border-radius: 50%;
+  background: rgba(245, 158, 11, 0.12);
+  border: 1px solid rgba(245, 158, 11, 0.28);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 16px;
+}
+
+.mech-offline-queue-title {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 800;
+  color: #FFFFFF;
+}
+
+.mech-offline-queue-desc {
+  margin: 8px 0 16px;
+  font-size: 13.5px;
+  color: #94A3B8;
+  max-width: 440px;
+  line-height: 1.5;
+}
+
+.mech-offline-queue-desc strong {
+  color: #F59E0B;
+}
+
+.mech-offline-tips-box {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: rgba(2, 132, 199, 0.1);
+  border: 1px solid rgba(56, 189, 248, 0.28);
+  border-radius: 12px;
+  padding: 10px 16px;
+  font-size: 12.5px;
+  color: #E2E8F0;
+  max-width: 480px;
+  margin-bottom: 8px;
+  text-align: left;
+}
+
+@media (max-width: 768px) {
+  .mech-offline-status-banner {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
+
+/* ── Sidebar profile card: real user (initials + status) ── */
+.mech-profile-card {
+  height: auto;
+  min-height: 0;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 14px;
+}
+
+.mech-avatar.dashboard-avatar-initials {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  flex-shrink: 0;
+  font-size: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.mech-meta {
+  flex: 1;
+  min-width: 0;
+  /* lets long names shrink instead of overflowing */
+}
+
+.mech-name {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.mech-badge-wrap,
+.mech-rating-star {
+  white-space: nowrap;
+  font-size: 11.5px;
+}
+
+/* ═════════════════════════════════════════════════════════════════
+   ELEVATED 3D GLASSMORPHIC CARD ENHANCEMENTS (MATCHING /DASHBOARD)
+   ═════════════════════════════════════════════════════════════════ */
+
+.mech-stat-card,
+.mech-card-container,
+.mech-wallet-card,
+.mech-tools-manager-card,
+.mech-wallet-metric-card,
+.mech-wallet-withdraw-card,
+.mech-wallet-ledger-card,
+.mech-history-card,
+.mech-profile-identity-card,
+.mech-profile-form-card,
+.mech-profile-card,
+.mech-duty-toggle-box,
+.mech-offline-status-banner,
+.mech-dark-card,
+.mech-dark-detail-panel,
+.mech-dark-workflow-panel,
+.mech-dark-flow-map-card,
+.mech-dark-flow-status-card {
+  background: linear-gradient(180deg, rgba(16, 26, 46, 0.92) 0%, rgba(10, 16, 30, 0.96) 100%) !important;
+  border: 1px solid rgba(56, 189, 248, 0.22) !important;
+  border-top: 1px solid rgba(255, 255, 255, 0.28) !important;
+  box-shadow:
+    0 18px 45px -8px rgba(0, 0, 0, 0.75),
+    0 6px 18px -4px rgba(2, 132, 199, 0.16),
+    inset 0 1px 0 rgba(255, 255, 255, 0.12) !important;
+  backdrop-filter: blur(24px) !important;
+  -webkit-backdrop-filter: blur(24px) !important;
+  transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.25s ease, border-color 0.25s ease !important;
+}
+
+/* Active / On-Duty Spotlight Card Pop */
+.mech-duty-toggle-box.is-on {
+  background: linear-gradient(145deg, rgba(16, 38, 54, 0.95) 0%, rgba(8, 18, 30, 0.98) 100%) !important;
+  border: 1.5px solid rgba(56, 189, 248, 0.38) !important;
+  border-top: 2.5px solid #0284C7 !important;
+  box-shadow:
+    0 22px 55px -10px rgba(0, 0, 0, 0.8),
+    0 0 30px rgba(2, 132, 199, 0.22),
+    inset 0 1px 1px rgba(255, 255, 255, 0.2) !important;
+}
+
+/* Interactive Hover Lift */
+.mech-stat-card:hover,
+.mech-history-card:hover,
+.mech-wallet-metric-card:hover,
+.mech-profile-card:hover {
+  transform: translateY(-3px) !important;
+  border-color: rgba(56, 189, 248, 0.45) !important;
+  box-shadow:
+    0 24px 50px -8px rgba(0, 0, 0, 0.85),
+    0 8px 24px -2px rgba(2, 132, 199, 0.3),
+    inset 0 1px 1px rgba(255, 255, 255, 0.22) !important;
+}
+
+/* Inner containers pop cleanly */
+.mech-stat-icon-wrap,
+.mech-job-item,
+.mech-wallet-balance-box,
+.mech-profile-vehicle-box,
+.mech-profile-stats-row,
+.mech-profile-base-box,
+.mech-history-mid,
+.mech-dark-customer-box {
+  background: rgba(255, 255, 255, 0.05) !important;
+  border: 1px solid rgba(255, 255, 255, 0.12) !important;
+}
+
+/* Crisp Typography Contrast (Pure White primary titles, high visibility labels) */
+.mech-card-title,
+.mech-screen-title,
+.mech-stat-value,
+.mech-wallet-amount,
+.mech-profile-name,
+.mech-dark-flow-title,
+.mech-dark-cust-name {
+  color: #FFFFFF !important;
+}
+
+/* ═════════════════════════════════════════════════════════════════
+   COMMUNICATION MODALS: CALL & CHAT POPUPS (CYAN & SKY BLUE THEME)
+   ═════════════════════════════════════════════════════════════════ */
+
+/* 1. Voice Call Popup Modal */
+.gh-call-card {
+  background: linear-gradient(180deg, rgba(16, 26, 46, 0.96) 0%, rgba(10, 16, 30, 0.98) 100%) !important;
+  border: 1px solid rgba(56, 189, 248, 0.35) !important;
+  box-shadow:
+    0 24px 70px rgba(0, 0, 0, 0.85),
+    0 0 50px rgba(2, 132, 199, 0.22),
+    inset 0 1px 0 rgba(255, 255, 255, 0.18) !important;
+}
+
+.gh-call-card::before {
+  background: radial-gradient(circle, rgba(56, 189, 248, 0.3) 0%, rgba(2, 132, 199, 0) 70%) !important;
+}
+
+.gh-call-ripple-ring {
+  border-color: rgba(56, 189, 248, 0.45) !important;
+}
+
+.gh-call-avatar-frame {
+  background: linear-gradient(135deg, #0284C7 0%, #0369A1 50%, #38BDF8 100%) !important;
+  box-shadow: 0 0 35px rgba(2, 132, 199, 0.45) !important;
+}
+
+.gh-call-timer-badge {
+  background: rgba(2, 132, 199, 0.15) !important;
+  border: 1px solid rgba(56, 189, 248, 0.35) !important;
+  color: #38BDF8 !important;
+  box-shadow: 0 0 15px rgba(2, 132, 199, 0.2) !important;
+}
+
+.gh-call-eq-bar {
+  background: linear-gradient(180deg, #38BDF8 0%, #0284C7 100%) !important;
+}
+
+.gh-call-ctrl-btn.is-active-ctrl {
+  background: rgba(2, 132, 199, 0.25) !important;
+  border-color: rgba(56, 189, 248, 0.6) !important;
+  color: #38BDF8 !important;
+  box-shadow: 0 0 16px rgba(2, 132, 199, 0.35) !important;
+}
+
+/* 2. Slide-out Chat Drawer */
+.gh-chat-drawer {
+  background: linear-gradient(180deg, rgba(13, 20, 36, 0.98) 0%, rgba(9, 14, 26, 0.99) 100%) !important;
+  border-left: 1px solid rgba(56, 189, 248, 0.35) !important;
+  box-shadow:
+    -20px 0 60px rgba(0, 0, 0, 0.85),
+    -5px 0 30px rgba(2, 132, 199, 0.2) !important;
+}
+
+.gh-chat-drawer-header {
+  background: linear-gradient(180deg, rgba(2, 132, 199, 0.12) 0%, rgba(255, 255, 255, 0.02) 100%) !important;
+  border-bottom: 1px solid rgba(56, 189, 248, 0.2) !important;
+}
+
+.gh-chat-drawer-badge {
+  background: rgba(2, 132, 199, 0.15) !important;
+  border: 1px solid rgba(56, 189, 248, 0.4) !important;
+  color: #38BDF8 !important;
+}
+
+.gh-chat-radar-ping {
+  background: #38BDF8 !important;
+  box-shadow: 0 0 8px #38BDF8 !important;
+}
+
+.gh-chat-action-call {
+  background: linear-gradient(135deg, #0284C7 0%, #0369A1 100%) !important;
+  box-shadow: 0 4px 14px rgba(2, 132, 199, 0.4) !important;
+}
+
+.gh-chat-action-call:hover {
+  background: linear-gradient(135deg, #0369A1 0%, #0284C7 100%) !important;
+}
+
+.gh-chat-drawer-avatar-wrap {
+  background: linear-gradient(135deg, #0284C7 0%, #38BDF8 100%) !important;
+  box-shadow: 0 0 16px rgba(2, 132, 199, 0.4) !important;
+}
+
+.gh-chat-verified {
+  color: #38BDF8 !important;
+}
+
+.gh-chat-ticket-item strong {
+  color: #38BDF8 !important;
+}
+
+.gh-chat-chip:hover {
+  background: rgba(2, 132, 199, 0.2) !important;
+  border-color: rgba(56, 189, 248, 0.5) !important;
+  color: #38BDF8 !important;
+}
+
+.gh-msg-sender-pic {
+  border: 1px solid rgba(56, 189, 248, 0.35) !important;
+}
+
+/* User / Mechanic outgoing chat bubble */
+.gh-msg-bubble-wrap.is-user .gh-msg-text {
+  background: linear-gradient(135deg, #0284C7 0%, #0369A1 100%) !important;
+  border: 1px solid rgba(56, 189, 248, 0.35) !important;
+  box-shadow: 0 6px 20px rgba(2, 132, 199, 0.38) !important;
+}
+
+.gh-chat-input-wrapper:focus-within {
+  border-color: #0284C7 !important;
+  box-shadow: 0 0 20px rgba(2, 132, 199, 0.3) !important;
+}
+
+.gh-chat-submit-btn.is-ready {
+  background: linear-gradient(135deg, #0284C7 0%, #0369A1 100%) !important;
+  box-shadow: 0 4px 16px rgba(2, 132, 199, 0.45) !important;
+}
+
+.gh-chat-submit-btn.is-ready:hover {
+  background: linear-gradient(135deg, #0369A1 0%, #0284C7 100%) !important;
+}
+
+@media (max-width: 768px) {
+  .gh-chat-drawer {
+    width: 100% !important;
+    max-width: 100% !important;
+    height: 100% !important;
+    height: 100dvh !important;
+    max-height: 100dvh !important;
+    border-radius: 0 !important;
+  }
+
+  .gh-chat-drawer-footer {
+    padding: 12px 14px max(calc(18px + env(safe-area-inset-bottom, 0px)), 40px) !important;
+    position: relative !important;
+    z-index: 20 !important;
+    flex-shrink: 0 !important;
+  }
+}

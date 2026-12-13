@@ -1,0 +1,430 @@
+/* ==========================================================================
+   PROVEN RELIABILITY — EXACT STAGGERED PILLAR LAYOUT (MATCHING SCREENSHOT)
+   - Clean, light airy background (#dbe7f0 / #e5eff7) matching reference screenshot
+   - 4 tall, pill-rounded vertical cards with ascending staggered heights
+   - High-definition photography with smooth gradient overlays
+   - Crisp white typography anchored at bottom of each card
+   - Smooth hover micro-animations & elevation shadows
+   ========================================================================== */
+
+.honk-solutions-section {
+  position: relative;
+  width: 100%;
+  background: linear-gradient(180deg, #d8e5f0 0%, #e1edf5 50%, #d4e2ed 100%);
+  padding-top: var(--section-padding-top);
+  padding-bottom: var(--section-padding-bottom);
+  overflow: hidden;
+  box-sizing: border-box;
+  font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+}
+
+.honk-solutions-container {
+  width: min(100% - 2 * var(--container-pad), 1640px);
+  margin-inline: auto;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+/* ── Section Header ── */
+.honk-solutions-header {
+  text-align: center;
+  margin-bottom: var(--heading-content-gap);
+  max-width: 780px;
+}
+
+.honk-solutions-title {
+  font-size: var(--text-section-title);
+  font-weight: 600;
+  line-height: 1.15;
+  letter-spacing: -0.025em;
+  color: #1e293b;
+  margin: 0 0 var(--title-lead-gap) 0;
+}
+
+.honk-solutions-subtitle {
+  font-size: var(--text-lead);
+  font-weight: 400;
+  line-height: 1.6;
+  color: #000;
+  margin: 0 auto;
+  max-width: 620px;
+}
+
+/* ── 4 Staggered Pillar Grid ── */
+.honk-solutions-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: var(--card-grid-gap);
+  width: 100%;
+  align-items: end;
+  /* Aligns cards to bottom so the staggered tops create the ascending staircase */
+  box-sizing: border-box;
+}
+
+/* Base Card */
+.honk-solutions-card {
+  position: relative;
+  border-radius: 26px;
+  overflow: hidden;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: var(--card-inner-padding);
+  box-sizing: border-box;
+  box-shadow:
+    0 18px 45px rgba(15, 23, 42, 0.16),
+    0 4px 16px rgba(15, 23, 42, 0.08);
+  transition: transform 0.45s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.4s ease;
+  user-select: none;
+  will-change: transform;
+}
+
+/* Staggered Ascending Heights */
+.honk-solutions-card--step-1 {
+  height: 440px;
+}
+
+.honk-solutions-card--step-2 {
+  height: 520px;
+}
+
+.honk-solutions-card--step-3 {
+  height: 480px;
+}
+
+.honk-solutions-card--step-4 {
+  height: 600px;
+}
+
+/* Subtle continuous ambient float once revealed on screen */
+.honk-solutions-card.is-card-revealed {
+  animation-duration: 5s;
+  animation-timing-function: ease-in-out;
+  animation-iteration-count: infinite;
+  animation-direction: alternate;
+}
+
+.honk-solutions-card--step-1.is-card-revealed {
+  animation-name: cardGentleFloat1;
+  animation-duration: 4.8s;
+  animation-delay: 0.1s;
+}
+
+.honk-solutions-card--step-2.is-card-revealed {
+  animation-name: cardGentleFloat2;
+  animation-duration: 5.4s;
+  animation-delay: 0.7s;
+}
+
+.honk-solutions-card--step-3.is-card-revealed {
+  animation-name: cardGentleFloat3;
+  animation-duration: 5.1s;
+  animation-delay: 1.3s;
+}
+
+.honk-solutions-card--step-4.is-card-revealed {
+  animation-name: cardGentleFloat4;
+  animation-duration: 5.6s;
+  animation-delay: 1.9s;
+}
+
+/* Organic Continuous Floating Keyframes (subtle, elegant, non-distracting) */
+@keyframes cardGentleFloat1 {
+  0% {
+    transform: translateY(0px) rotate(0deg);
+  }
+
+  50% {
+    transform: translateY(-8px) rotate(-0.3deg);
+  }
+
+  100% {
+    transform: translateY(3px) rotate(0.2deg);
+  }
+}
+
+@keyframes cardGentleFloat2 {
+  0% {
+    transform: translateY(0px) rotate(0deg);
+  }
+
+  50% {
+    transform: translateY(-10px) rotate(0.4deg);
+  }
+
+  100% {
+    transform: translateY(4px) rotate(-0.2deg);
+  }
+}
+
+@keyframes cardGentleFloat3 {
+  0% {
+    transform: translateY(0px) rotate(0deg);
+  }
+
+  50% {
+    transform: translateY(-9px) rotate(-0.4deg);
+  }
+
+  100% {
+    transform: translateY(3px) rotate(0.3deg);
+  }
+}
+
+@keyframes cardGentleFloat4 {
+  0% {
+    transform: translateY(0px) rotate(0deg);
+  }
+
+  50% {
+    transform: translateY(-11px) rotate(0.3deg);
+  }
+
+  100% {
+    transform: translateY(4px) rotate(-0.3deg);
+  }
+}
+
+/* Interactive Mouse-Tracking Spotlight Overlay */
+.honk-solutions-card__spotlight {
+  position: absolute;
+  inset: 0;
+  border-radius: 26px;
+  background: radial-gradient(420px circle at var(--spotlight-x, 50%) var(--spotlight-y, 50%),
+      rgba(56, 189, 248, 0.28),
+      transparent 65%);
+  opacity: 0;
+  pointer-events: none;
+  z-index: 3;
+  transition: opacity 0.35s ease;
+  mix-blend-mode: screen;
+}
+
+.honk-solutions-card:hover .honk-solutions-card__spotlight {
+  opacity: 1;
+}
+
+/* Hover elevation overrides the float with smooth pop */
+.honk-solutions-card:hover {
+  animation-play-state: paused;
+  transform: translateY(-14px) scale(1.02) !important;
+  box-shadow:
+    0 30px 75px rgba(15, 23, 42, 0.28),
+    0 10px 28px rgba(56, 189, 248, 0.16);
+}
+
+/* ── Background Image Layer ── */
+.honk-solutions-card__img-wrap {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 0;
+  overflow: hidden;
+}
+
+.honk-solutions-card__img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.65s cubic-bezier(0.16, 1, 0.3, 1), filter 0.4s ease;
+}
+
+.honk-solutions-card:hover .honk-solutions-card__img {
+  transform: scale(1.07);
+}
+
+/* Clean dark gradient overlay (fades from subtle tint at top to dark contrast at bottom) */
+.honk-solutions-card__overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg,
+      rgba(10, 15, 25, 0.25) 0%,
+      rgba(10, 15, 25, 0.1) 35%,
+      rgba(8, 14, 24, 0.7) 65%,
+      rgba(5, 10, 18, 0.94) 100%);
+  transition: background 0.4s ease;
+}
+
+.honk-solutions-card:hover .honk-solutions-card__overlay {
+  background: linear-gradient(180deg,
+      rgba(10, 15, 25, 0.15) 0%,
+      rgba(10, 15, 25, 0.1) 30%,
+      rgba(8, 14, 24, 0.65) 60%,
+      rgba(5, 10, 18, 0.96) 100%);
+}
+
+/* ── Top Status Tag ── */
+.honk-solutions-card__top {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  justify-content: flex-start;
+}
+
+.honk-solutions-card__status {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 5px 12px;
+  background: rgba(10, 18, 28, 0.65);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1.3;
+  letter-spacing: 0.08em;
+  color: #e2e8f0;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+}
+
+.honk-solutions-card__status-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background-color: #38bdf8;
+  box-shadow: 0 0 8px #38bdf8;
+}
+
+/* ── Bottom Content Area ── */
+.honk-solutions-card__bottom {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+/* Metric Row */
+.honk-solutions-card__metric-row {
+  display: flex;
+  align-items: baseline;
+  gap: 4px;
+  margin-bottom: 6px;
+}
+
+.honk-solutions-card__metric {
+  font-size: 2.3rem;
+  font-weight: 800;
+  color: #ffffff;
+  line-height: 1;
+  letter-spacing: -0.02em;
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.5);
+}
+
+.honk-solutions-card__unit {
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: #38bdf8;
+  letter-spacing: 0.04em;
+}
+
+/* Title */
+.honk-solutions-card__title {
+  font-size: 20px;
+  font-weight: 700;
+  line-height: 1.3;
+  color: #ffffff;
+  margin: 0 0 8px 0;
+  letter-spacing: -0.01em;
+  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.6);
+}
+
+/* Description */
+.honk-solutions-card__desc {
+  font-size: 14.1px;
+  font-weight: 400;
+  line-height: 1.55;
+  color: #fff;
+  margin: 0 0 14px 0;
+  opacity: 0.9;
+  transition: opacity 0.3s ease;
+}
+
+/* Hover Action / Arrow Icon */
+.honk-solutions-card__arrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 12px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.12);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  color: #ffffff;
+  font-size: 11px;
+  font-weight: 600;
+  transition: all 0.3s ease;
+}
+
+.honk-solutions-card__icon {
+  color: #38bdf8;
+}
+
+.honk-solutions-card__arrow-icon {
+  transition: transform 0.3s ease;
+}
+
+.honk-solutions-card:hover .honk-solutions-card__arrow {
+  background: #38bdf8;
+  color: #0b1a2a;
+  border-color: #38bdf8;
+  box-shadow: 0 4px 16px rgba(56, 189, 248, 0.4);
+}
+
+.honk-solutions-card:hover .honk-solutions-card__icon {
+  color: #0b1a2a;
+}
+
+.honk-solutions-card:hover .honk-solutions-card__arrow-icon {
+  transform: translate(2px, -2px);
+}
+
+/* ── Responsive Breakpoints ── */
+@media (max-width: 1024px) {
+  .honk-solutions-grid {
+    grid-template-columns: repeat(2, 1fr);
+    align-items: stretch;
+  }
+
+  .honk-solutions-card--step-1,
+  .honk-solutions-card--step-2,
+  .honk-solutions-card--step-3,
+  .honk-solutions-card--step-4 {
+    height: 480px;
+  }
+}
+
+@media (max-width: 640px) {
+  .honk-solutions-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .honk-solutions-card--step-1,
+  .honk-solutions-card--step-2,
+  .honk-solutions-card--step-3,
+  .honk-solutions-card--step-4 {
+    height: 400px;
+  }
+
+}
+
+@media (max-width: 480px) {
+
+  .honk-solutions-card--step-1,
+  .honk-solutions-card--step-2,
+  .honk-solutions-card--step-3,
+  .honk-solutions-card--step-4 {
+    height: 380px;
+  }
+
+  .honk-solutions-card__metric {
+    font-size: 2rem;
+  }
+}

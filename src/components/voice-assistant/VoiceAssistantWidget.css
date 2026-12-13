@@ -1,0 +1,1305 @@
+/* ==========================================================================
+   WINGMAN AI VOICE ASSISTANT WIDGET
+   - Dark Navy & Cyan Accent Design matching Wingman aesthetic
+   - Mobile: Full-Screen Overlay (100vw x 100dvh)
+   - Desktop: ~380px Floating Card anchored bottom-right
+   - RTL Layout Support for Urdu
+   - Audio Waveform Micro-Animations (150-250ms)
+   - Reduced Motion & Accessibility Compliant
+   ========================================================================== */
+
+/* ── 1. Floating Launcher Button (Fixed Bottom-Right) ── */
+.wm-voice-launcher-wrap {
+  position: fixed;
+  bottom: 24px;
+  right: 24px;
+  z-index: 9999;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+/* Hide launcher when live chat drawer is open */
+body:has(.gh-chat-drawer) .wm-voice-launcher-wrap,
+body:has(.gh-chat-drawer-backdrop) .wm-voice-launcher-wrap {
+  display: none !important;
+  opacity: 0 !important;
+  pointer-events: none !important;
+}
+
+.wm-voice-launcher {
+  position: relative;
+  width: 58px;
+  height: 58px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #0284c7 0%, #0369a1 100%);
+  border: 1px solid rgba(56, 189, 248, 0.45);
+  color: #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  box-shadow:
+    0 10px 28px rgba(2, 132, 199, 0.42),
+    0 4px 12px rgba(2, 6, 23, 0.6);
+  transition: transform 0.22s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.22s ease, background 0.22s ease;
+  outline: none;
+}
+
+.wm-voice-launcher:hover {
+  transform: translateY(-3px) scale(1.05);
+  box-shadow:
+    0 16px 36px rgba(2, 132, 199, 0.55),
+    0 0 24px rgba(56, 189, 248, 0.35);
+  background: linear-gradient(135deg, #0ea5e9 0%, #0284c7 100%);
+}
+
+.wm-voice-launcher:focus-visible {
+  outline: 2px solid #38bdf8;
+  outline-offset: 4px;
+}
+
+.wm-voice-launcher.is-active {
+  background: #0f172a;
+  border-color: rgba(255, 255, 255, 0.2);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4);
+}
+
+.wm-launcher-pulse-ring {
+  position: absolute;
+  inset: -6px;
+  border-radius: 50%;
+  border: 2px solid rgba(56, 189, 248, 0.4);
+  animation: wmRingPulse 2.4s infinite cubic-bezier(0.25, 1, 0.5, 1);
+  pointer-events: none;
+}
+
+@keyframes wmRingPulse {
+  0% {
+    transform: scale(0.92);
+    opacity: 0.8;
+  }
+
+  70% {
+    transform: scale(1.35);
+    opacity: 0;
+  }
+
+  100% {
+    transform: scale(1.35);
+    opacity: 0;
+  }
+}
+
+.wm-launcher-badge {
+  position: absolute;
+  top: -2px;
+  right: -2px;
+  background: #ff5e00;
+  color: #ffffff;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.05em;
+  padding: 2px 6px;
+  border-radius: 999px;
+  border: 2px solid #070d1d;
+  box-shadow: 0 2px 8px rgba(255, 94, 0, 0.5);
+}
+
+.wm-voice-launcher-tooltip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: rgba(9, 21, 34, 0.92);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(56, 189, 248, 0.3);
+  padding: 6px 14px;
+  border-radius: 999px;
+  color: #e2e8f0;
+  font-size: 12px;
+  font-weight: 700;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.35);
+  pointer-events: none;
+  animation: wmFadeIn 0.25s ease;
+}
+
+.wm-tooltip-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #38bdf8;
+  box-shadow: 0 0 8px #38bdf8;
+}
+
+/* ── 2. Assistant Panel Card (Desktop: 380px, Mobile: Full-Screen) ── */
+.wm-voice-panel {
+  position: fixed;
+  bottom: 94px;
+  right: 24px;
+  width: 384px;
+  max-width: calc(100vw - 32px);
+  height: 640px;
+  max-height: calc(100vh - 120px);
+  background: #091522;
+  border-radius: 24px;
+  border: 1px solid rgba(56, 189, 248, 0.22);
+  box-shadow:
+    0 24px 64px rgba(2, 6, 23, 0.75),
+    0 6px 20px rgba(0, 0, 0, 0.4),
+    inset 0 1px 0 rgba(255, 255, 255, 0.1);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  overscroll-behavior: contain;
+  z-index: 9999;
+  font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+  color: #e2e8f0;
+  animation: wmPanelSlideUp 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@keyframes wmPanelSlideUp {
+  from {
+    opacity: 0;
+    transform: translateY(18px) scale(0.97);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes wmFadeIn {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+/* RTL Support */
+.wm-voice-panel[dir='rtl'] {
+  text-align: right;
+  font-family: 'Plus Jakarta Sans', 'Segoe UI', Tahoma, sans-serif;
+}
+
+/* ── 3. Panel Header ── */
+.wm-voice-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16px 18px;
+  background: #0a1320;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.wm-voice-header__info {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.wm-voice-avatar-wrap {
+  position: relative;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, rgba(2, 132, 199, 0.25), rgba(56, 189, 248, 0.15));
+  border: 1px solid rgba(56, 189, 248, 0.35);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #38bdf8;
+  flex-shrink: 0;
+}
+
+.wm-voice-online-dot {
+  position: absolute;
+  bottom: 0px;
+  right: 0px;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: #10b981;
+  border: 2px solid #091522;
+  box-shadow: 0 0 6px #10b981;
+}
+
+.wm-voice-title {
+  font-size: 14.5px;
+  font-weight: 700;
+  color: #ffffff;
+  margin: 0;
+  line-height: 1.25;
+}
+
+.wm-voice-subtitle {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 11px;
+  color: #94a3b8;
+  margin-top: 2px;
+}
+
+.wm-status-indicator {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #38bdf8;
+  animation: wmBlink 1.6s infinite ease-in-out;
+}
+
+@keyframes wmBlink {
+
+  0%,
+  100% {
+    opacity: 1;
+  }
+
+  50% {
+    opacity: 0.3;
+  }
+}
+
+.wm-voice-header__actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.wm-voice-btn-icon {
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  color: #cbd5e1;
+  width: 32px;
+  height: 32px;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.wm-voice-btn-icon:hover {
+  background: rgba(255, 255, 255, 0.12);
+  color: #ffffff;
+  border-color: rgba(255, 255, 255, 0.25);
+}
+
+.wm-voice-btn-icon.is-muted {
+  color: #ef4444;
+  border-color: rgba(239, 68, 68, 0.35);
+}
+
+/* Language Switcher Pill */
+.wm-lang-switch-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: rgba(2, 132, 199, 0.15);
+  border: 1px solid rgba(56, 189, 248, 0.3);
+  color: #94a3b8;
+  font-size: 11px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.wm-lang-switch-btn:hover {
+  background: rgba(2, 132, 199, 0.28);
+  border-color: #38bdf8;
+}
+
+.wm-lang-switch-btn span.active-lang {
+  color: #38bdf8;
+}
+
+.wm-lang-sep {
+  opacity: 0.4;
+}
+
+/* ── 4. Disclaimer Banner ── */
+.wm-voice-disclaimer {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  background: rgba(220, 38, 38, 0.12);
+  border-bottom: 1px solid rgba(220, 38, 38, 0.25);
+  padding: 8px 16px;
+  font-size: 11.5px;
+  line-height: 1.4;
+  color: #fca5a5;
+}
+
+.wm-disclaimer-icon {
+  color: #ef4444;
+  flex-shrink: 0;
+  margin-top: 1px;
+}
+
+.wm-disclaimer-text {
+  margin: 0;
+}
+
+.wm-disclaimer-link {
+  color: #ffffff;
+  font-weight: 700;
+  text-decoration: underline;
+  transition: color 0.18s ease;
+}
+
+.wm-disclaimer-link:hover {
+  color: #f87171;
+}
+
+/* ── 5. Quick Contacts (WhatsApp & Call Now) ── */
+.wm-voice-quick-contacts {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 16px;
+  background: #0b1726;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.wm-quick-contact-btn {
+  flex: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 7px 10px;
+  border-radius: 8px;
+  font-size: 11px;
+  font-weight: 600;
+  text-decoration: none;
+  transition: all 0.2s ease;
+  white-space: nowrap;
+}
+
+.wm-contact-whatsapp {
+  background: rgba(34, 197, 94, 0.12);
+  border: 1px solid rgba(34, 197, 94, 0.28);
+  color: #4ade80;
+}
+
+.wm-contact-whatsapp:hover {
+  background: rgba(34, 197, 94, 0.22);
+  border-color: #4ade80;
+}
+
+.wm-contact-call {
+  background: rgba(56, 189, 248, 0.12);
+  border: 1px solid rgba(56, 189, 248, 0.28);
+  color: #38bdf8;
+}
+
+.wm-contact-call:hover {
+  background: rgba(56, 189, 248, 0.22);
+  border-color: #38bdf8;
+}
+
+/* ── 6. Alert Boxes (Permission & Error) ── */
+.wm-mic-permission-prompt {
+  background: #0f2238;
+  border: 1px solid #0284c7;
+  padding: 12px 14px;
+  margin: 10px 14px 0 14px;
+  border-radius: 12px;
+  font-size: 12px;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.3);
+  animation: wmFadeIn 0.2s ease;
+}
+
+.wm-prompt-content {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  color: #e0f2fe;
+}
+
+.wm-prompt-icon {
+  color: #38bdf8;
+  flex-shrink: 0;
+  margin-top: 1px;
+}
+
+.wm-prompt-actions {
+  display: flex;
+  gap: 8px;
+  margin-top: 10px;
+  justify-content: flex-end;
+}
+
+.wm-prompt-btn {
+  padding: 6px 12px;
+  border-radius: 6px;
+  font-size: 11.5px;
+  font-weight: 600;
+  cursor: pointer;
+  border: none;
+  transition: all 0.18s ease;
+}
+
+.wm-prompt-btn--confirm {
+  background: #0284c7;
+  color: #ffffff;
+}
+
+.wm-prompt-btn--confirm:hover {
+  background: #0369a1;
+}
+
+.wm-prompt-btn--cancel {
+  background: rgba(255, 255, 255, 0.08);
+  color: #94a3b8;
+}
+
+.wm-prompt-btn--cancel:hover {
+  background: rgba(255, 255, 255, 0.15);
+  color: #ffffff;
+}
+
+.wm-voice-alert-box {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  margin: 10px 14px 0 14px;
+  padding: 10px 12px;
+  border-radius: 10px;
+  font-size: 11.5px;
+}
+
+.wm-alert-denied {
+  background: rgba(245, 158, 11, 0.12);
+  border: 1px solid rgba(245, 158, 11, 0.3);
+  color: #fde68a;
+}
+
+.wm-alert-error {
+  background: rgba(239, 68, 68, 0.12);
+  border: 1px solid rgba(239, 68, 68, 0.3);
+  color: #fca5a5;
+}
+
+.wm-alert-action-btn,
+.wm-alert-retry-btn,
+.wm-alert-call-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  margin-top: 8px;
+  padding: 5px 10px;
+  border-radius: 6px;
+  font-size: 11px;
+  font-weight: 600;
+  cursor: pointer;
+  text-decoration: none;
+}
+
+.wm-alert-action-btn {
+  background: rgba(245, 158, 11, 0.25);
+  border: 1px solid rgba(245, 158, 11, 0.5);
+  color: #ffffff;
+}
+
+.wm-alert-btns-row {
+  display: flex;
+  gap: 8px;
+}
+
+.wm-alert-retry-btn {
+  background: rgba(239, 68, 68, 0.25);
+  border: 1px solid rgba(239, 68, 68, 0.45);
+  color: #ffffff;
+}
+
+.wm-alert-call-btn {
+  background: #38bdf8;
+  color: #0b1a2a;
+  border: none;
+}
+
+/* ── 7. Messages Scroll Area ── */
+.wm-voice-messages {
+  flex: 1 1 0%;
+  min-height: 0;
+  overflow-y: auto;
+  overflow-x: hidden;
+  overscroll-behavior-y: contain;
+  -webkit-overflow-scrolling: touch;
+  touch-action: pan-y;
+  padding: 35px 14px 28px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(255, 255, 255, 0.2) transparent;
+}
+
+/* Custom Scrollbar */
+.wm-voice-messages::-webkit-scrollbar {
+  width: 5px;
+}
+
+.wm-voice-messages::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.wm-voice-messages::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.15);
+  border-radius: 999px;
+}
+
+.wm-msg-row {
+  display: flex;
+  width: 100%;
+}
+
+.wm-msg-user {
+  justify-content: flex-end;
+}
+
+.wm-msg-assistant {
+  justify-content: flex-start;
+}
+
+.wm-msg-bubble {
+  max-width: 86%;
+  padding: 12px 14px;
+  border-radius: 16px;
+  font-size: 13px;
+  line-height: 1.5;
+  word-break: break-word;
+  position: relative;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.2);
+}
+
+.wm-msg-user .wm-msg-bubble {
+  background: #0284c7;
+  color: #ffffff;
+  border-bottom-right-radius: 4px;
+}
+
+.wm-voice-panel[dir='rtl'] .wm-msg-user .wm-msg-bubble {
+  border-bottom-right-radius: 16px;
+  border-bottom-left-radius: 4px;
+}
+
+.wm-msg-assistant .wm-msg-bubble {
+  background: #111f31;
+  color: #e2e8f0;
+  border: 1px solid rgba(56, 189, 248, 0.15);
+  border-bottom-left-radius: 4px;
+}
+
+.wm-voice-panel[dir='rtl'] .wm-msg-assistant .wm-msg-bubble {
+  border-bottom-left-radius: 16px;
+  border-bottom-right-radius: 4px;
+}
+
+.wm-msg-time {
+  font-size: 10px;
+  opacity: 0.6;
+  margin-top: 5px;
+  text-align: right;
+}
+
+.wm-voice-panel[dir='rtl'] .wm-msg-time {
+  text-align: left;
+}
+
+/* Emergency Badge */
+.wm-msg-emergency-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: rgba(220, 38, 38, 0.25);
+  border: 1px solid #ef4444;
+  color: #fca5a5;
+  padding: 3px 8px;
+  border-radius: 999px;
+  font-size: 10.5px;
+  font-weight: 700;
+  margin-bottom: 8px;
+}
+
+/* Location Share Helper Button */
+.wm-msg-action-chip-wrap {
+  margin-top: 10px;
+}
+
+.wm-location-share-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: rgba(56, 189, 248, 0.15);
+  border: 1px solid rgba(56, 189, 248, 0.4);
+  color: #38bdf8;
+  padding: 8px 14px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.wm-location-share-btn:hover:not(:disabled) {
+  background: #38bdf8;
+  color: #0b1a2a;
+}
+
+/* Editable Step Chip */
+.wm-msg-chip-wrap {
+  margin-top: 8px;
+}
+
+.wm-editable-step-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: rgba(56, 189, 248, 0.12);
+  border: 1px solid rgba(56, 189, 248, 0.35);
+  color: #38bdf8;
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-size: 11.5px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  outline: none;
+}
+
+.wm-editable-step-chip:hover {
+  background: rgba(56, 189, 248, 0.25);
+  border-color: #38bdf8;
+  color: #ffffff;
+  transform: translateY(-1px);
+}
+
+.wm-chip-edit-icon {
+  opacity: 0.75;
+}
+
+/* Fallback & Emergency Actions */
+.wm-fallback-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 10px;
+  flex-wrap: wrap;
+}
+
+.wm-fallback-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 12px;
+  border-radius: 999px;
+  font-size: 11.5px;
+  font-weight: 700;
+  text-decoration: none;
+  transition: all 0.2s ease;
+  border: none;
+  cursor: pointer;
+}
+
+.wm-fallback-btn--call {
+  background: linear-gradient(135deg, #0284c7 0%, #0369a1 100%);
+  color: #ffffff;
+  border: 1px solid rgba(56, 189, 248, 0.4);
+}
+
+.wm-fallback-btn--call:hover {
+  background: linear-gradient(135deg, #0ea5e9 0%, #0284c7 100%);
+  transform: translateY(-1px);
+}
+
+.wm-fallback-btn--whatsapp {
+  background: #10b981;
+  color: #ffffff;
+}
+
+.wm-fallback-btn--whatsapp:hover {
+  background: #059669;
+  transform: translateY(-1px);
+}
+
+.wm-fallback-btn--emergency {
+  background: #dc2626;
+  color: #ffffff;
+  box-shadow: 0 2px 10px rgba(220, 38, 38, 0.4);
+}
+
+.wm-fallback-btn--emergency:hover {
+  background: #ef4444;
+  transform: translateY(-1px);
+}
+
+.wm-fallback-btn--police {
+  background: #1e3a8a;
+  border: 1px solid #3b82f6;
+  color: #ffffff;
+}
+
+.wm-fallback-btn--police:hover {
+  background: #2563eb;
+  transform: translateY(-1px);
+}
+
+/* Live Transcript Bubble */
+.wm-live-transcript-bubble {
+  background: rgba(2, 132, 199, 0.25) !important;
+  border: 1px dashed #38bdf8 !important;
+  color: #e0f2fe !important;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.wm-live-pulsing-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #ef4444;
+  animation: wmBlink 0.8s infinite;
+  flex-shrink: 0;
+}
+
+/* Thinking Bubble */
+.wm-thinking-bubble {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 10px 14px;
+}
+
+.wm-thinking-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #38bdf8;
+  animation: wmDotBounce 1.2s infinite ease-in-out;
+}
+
+.wm-thinking-dot:nth-child(2) {
+  animation-delay: 0.2s;
+}
+
+.wm-thinking-dot:nth-child(3) {
+  animation-delay: 0.4s;
+}
+
+@keyframes wmDotBounce {
+
+  0%,
+  80%,
+  100% {
+    transform: translateY(0);
+    opacity: 0.4;
+  }
+
+  40% {
+    transform: translateY(-6px);
+    opacity: 1;
+  }
+}
+
+/* ── 8. Summary Card Component ── */
+.wm-msg-row--summary {
+  width: 100%;
+  margin: 4px 0 8px 0;
+}
+
+.wm-summary-card {
+  width: 100%;
+  box-sizing: border-box;
+  background: #0b1728;
+  border: 1px solid rgba(56, 189, 248, 0.4);
+  border-radius: 18px;
+  padding: 26px 14px;
+  box-shadow:
+    0 10px 30px rgba(2, 6, 23, 0.65),
+    0 0 20px rgba(56, 189, 248, 0.12);
+  animation: wmFadeIn 0.25s ease;
+}
+
+.wm-summary-card__header {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 14px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.wm-summary-check-wrap {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: rgba(16, 185, 129, 0.15);
+  border: 1px solid rgba(16, 185, 129, 0.4);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.wm-summary-check-icon {
+  color: #10b981;
+}
+
+.wm-summary-card__header h4 {
+  font-size: 14px;
+  font-weight: 700;
+  color: #ffffff;
+  margin: 0;
+  line-height: 1.25;
+}
+
+.wm-summary-card__subtitle {
+  display: block;
+  font-size: 11px;
+  color: #94a3b8;
+  margin-top: 2px;
+}
+
+.wm-summary-details {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-bottom: 16px;
+  margin-top: 2em;
+}
+
+.wm-summary-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 12px;
+  font-size: 12px;
+  border-bottom: 1px dashed rgba(255, 255, 255, 0.08);
+  padding-bottom: 7px;
+}
+
+.wm-summary-item-left {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  flex-shrink: 0;
+}
+
+.wm-summary-field-icon {
+  color: #38bdf8;
+  flex-shrink: 0;
+}
+
+.wm-summary-lbl {
+  color: #94a3b8;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.wm-summary-val {
+  color: #ffffff;
+  font-weight: 700;
+  text-align: right;
+  word-break: break-word;
+  line-height: 1.4;
+  flex: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 6px;
+}
+
+.wm-voice-panel[dir='rtl'] .wm-summary-val {
+  text-align: left;
+  justify-content: flex-start;
+}
+
+.wm-summary-edit-btn {
+  background: rgba(56, 189, 248, 0.12);
+  border: 1px solid rgba(56, 189, 248, 0.3);
+  color: #38bdf8;
+  border-radius: 6px;
+  padding: 3px 6px;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.18s ease;
+  flex-shrink: 0;
+}
+
+.wm-summary-edit-btn:hover {
+  background: #38bdf8;
+  color: #0b1a2a;
+}
+
+.wm-voice-panel[dir='rtl'] .wm-summary-item-left {
+  flex-direction: row-reverse;
+}
+
+.wm-summary-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 14px;
+}
+
+.wm-summary-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 11px 16px;
+  border-radius: 12px;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+  border: none;
+  width: 100%;
+}
+
+.wm-summary-btn--confirm {
+  background: linear-gradient(135deg, #0284c7 0%, #0369a1 100%);
+  color: #ffffff;
+  box-shadow: 0 4px 16px rgba(2, 132, 199, 0.45);
+}
+
+.wm-summary-btn--confirm:hover {
+  background: linear-gradient(135deg, #0ea5e9 0%, #0284c7 100%);
+  transform: translateY(-1px);
+  box-shadow: 0 6px 20px rgba(2, 132, 199, 0.55);
+}
+
+.wm-summary-btn--edit {
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  color: #cbd5e1;
+}
+
+.wm-summary-btn--edit:hover {
+  background: rgba(255, 255, 255, 0.14);
+  color: #ffffff;
+  border-color: rgba(255, 255, 255, 0.3);
+}
+
+.wm-summary-time {
+  margin-top: 8px;
+  text-align: center;
+  font-size: 10px;
+  opacity: 0.5;
+}
+
+/* ── 9. Quick Replies Tray ── */
+.wm-quick-replies-tray {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  overflow-x: auto;
+  padding: 6px 14px 10px 14px;
+  background: transparent;
+  white-space: nowrap;
+}
+
+.wm-quick-replies-tray::-webkit-scrollbar {
+  display: none;
+}
+
+.wm-quick-reply-chip {
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(56, 189, 248, 0.25);
+  color: #e2e8f0;
+  padding: 6px 12px;
+  border-radius: 999px;
+  font-size: 11.5px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.18s ease;
+  flex-shrink: 0;
+}
+
+.wm-quick-reply-chip:hover {
+  background: rgba(56, 189, 248, 0.2);
+  border-color: #38bdf8;
+  color: #ffffff;
+  transform: translateY(-1px);
+}
+
+/* ── 10. Footer & Voice Controls ── */
+.wm-voice-controls {
+  padding: 12px 14px 14px 14px;
+  background: #091320;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+/* Audio Visualizer Waveform Bar */
+.wm-audio-visualizer-bar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  padding: 4px;
+  background: rgba(2, 132, 199, 0.15);
+  border-radius: 8px;
+  border: 1px solid rgba(56, 189, 248, 0.25);
+}
+
+.wm-wave-bar {
+  width: 4px;
+  height: 18px;
+  background: #38bdf8;
+  border-radius: 2px;
+  animation: wmWaveBounce 0.8s infinite ease-in-out alternate;
+}
+
+.wm-wave-bar:nth-child(1) {
+  animation-delay: 0.1s;
+  height: 12px;
+}
+
+.wm-wave-bar:nth-child(2) {
+  animation-delay: 0.25s;
+  height: 22px;
+}
+
+.wm-wave-bar:nth-child(3) {
+  animation-delay: 0.4s;
+  height: 16px;
+}
+
+.wm-wave-bar:nth-child(4) {
+  animation-delay: 0.15s;
+  height: 26px;
+}
+
+.wm-wave-bar:nth-child(5) {
+  animation-delay: 0.3s;
+  height: 14px;
+}
+
+@keyframes wmWaveBounce {
+  0% {
+    transform: scaleY(0.4);
+  }
+
+  100% {
+    transform: scaleY(1.3);
+  }
+}
+
+.wm-wave-status-text {
+  margin-left: 8px;
+  font-size: 11px;
+  font-weight: 600;
+  color: #38bdf8;
+}
+
+/* Large Center Mic Button */
+.wm-mic-control-bar {
+  display: flex;
+  justify-content: center;
+}
+
+.wm-mic-button {
+  width: 100%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 12px 18px;
+  border-radius: 999px;
+  background: linear-gradient(135deg, #0284c7 0%, #0369a1 100%);
+  border: 1px solid rgba(56, 189, 248, 0.5);
+  color: #ffffff;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+  cursor: pointer;
+  box-shadow: 0 4px 16px rgba(2, 132, 199, 0.35);
+  transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.wm-mic-button:hover {
+  transform: translateY(-1px);
+  background: linear-gradient(135deg, #0ea5e9 0%, #0284c7 100%);
+  box-shadow: 0 6px 20px rgba(2, 132, 199, 0.48);
+}
+
+.wm-mic-button--listening {
+  background: linear-gradient(135deg, #ef4444 0%, #b91c1c 100%);
+  border-color: #f87171;
+  box-shadow: 0 4px 20px rgba(239, 68, 68, 0.45);
+  animation: wmMicListeningGlow 1.4s infinite alternate;
+}
+
+@keyframes wmMicListeningGlow {
+  0% {
+    box-shadow: 0 0 10px rgba(239, 68, 68, 0.4);
+  }
+
+  100% {
+    box-shadow: 0 0 24px rgba(239, 68, 68, 0.8);
+  }
+}
+
+.wm-mic-button--speaking {
+  background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%);
+  border-color: #fbbf24;
+  box-shadow: 0 4px 16px rgba(245, 158, 11, 0.4);
+}
+
+.wm-mic-unsupported-note {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: #94a3b8;
+  font-size: 11.5px;
+  padding: 6px;
+}
+
+/* Fallback Text Input */
+.wm-text-input-form {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.wm-text-input {
+  width: 100%;
+  background: #0f1c2d;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 999px;
+  padding: 10px 44px 10px 16px;
+  font-size: 12.5px;
+  color: #ffffff;
+  outline: none;
+  font-family: inherit;
+  transition: all 0.2s ease;
+}
+
+.wm-voice-panel[dir='rtl'] .wm-text-input {
+  padding: 10px 16px 10px 44px;
+}
+
+.wm-text-input::placeholder {
+  color: #64748b;
+}
+
+.wm-text-input:focus {
+  border-color: #38bdf8;
+  box-shadow: 0 0 14px rgba(56, 189, 248, 0.25);
+  background: #112237;
+}
+
+.wm-send-btn {
+  position: absolute;
+  right: 6px;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: #0284c7;
+  border: none;
+  color: #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.18s ease;
+}
+
+.wm-voice-panel[dir='rtl'] .wm-send-btn {
+  right: auto;
+  left: 6px;
+}
+
+.wm-send-btn:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+  background: #334155;
+}
+
+.wm-send-btn:not(:disabled):hover {
+  background: #0ea5e9;
+  transform: scale(1.05);
+}
+
+/* Privacy Note */
+.wm-privacy-note {
+  text-align: center;
+  font-size: 10px;
+  color: #64748b;
+  line-height: 1.3;
+}
+
+/* ── 11. Responsive Breakpoints ── */
+/* Tablet & Small Desktop (768px - 1024px) */
+@media (max-width: 1024px) {
+  .wm-voice-panel {
+    width: 360px;
+    height: 580px;
+  }
+}
+
+/* Mobile Screens (< 640px): Full-Screen Panel */
+@media (max-width: 640px) {
+  .wm-voice-launcher-wrap {
+    bottom: 16px;
+    right: 16px;
+  }
+
+  .wm-voice-launcher-tooltip {
+    display: none;
+    /* Hide tooltip on small mobile screens */
+  }
+
+  .wm-voice-panel {
+    position: fixed;
+    inset: 0;
+    width: 100vw;
+    max-width: 100vw;
+    height: 100vh;
+    height: 100dvh;
+    max-height: 100dvh;
+    border-radius: 0;
+    border: none;
+    bottom: 0;
+    right: 0;
+    box-shadow: none;
+  }
+
+  .wm-voice-header {
+    padding-top: max(16px, env(safe-area-inset-top));
+  }
+
+  .wm-voice-controls {
+    padding-bottom: max(16px, env(safe-area-inset-bottom));
+  }
+}
+
+/* ── 12. Accessibility: Reduced Motion ── */
+@media (prefers-reduced-motion: reduce) {
+
+  .wm-voice-launcher,
+  .wm-voice-panel,
+  .wm-wave-bar,
+  .wm-status-indicator,
+  .wm-launcher-pulse-ring,
+  .wm-thinking-dot {
+    animation: none !important;
+    transition: none !important;
+  }
+}
